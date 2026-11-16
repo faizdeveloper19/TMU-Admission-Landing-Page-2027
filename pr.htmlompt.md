@@ -1,0 +1,1 @@
+I need allthese dynamic sections I didn't like all these sections I want some functionality in each section like section should be look morden and have auto craousal in needed secton and I don't need plan section kindly check video testimonial section in https://admissions.tmu.ac.in/, I need these type of creative section also create gallery section.
