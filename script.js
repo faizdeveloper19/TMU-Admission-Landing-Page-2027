@@ -441,36 +441,340 @@ if (awardDialog) {
   }));
 }
 
-const testimonialDialog = document.querySelector('#testimonial-dialog');
-if (testimonialDialog) {
-  const player = testimonialDialog.querySelector('iframe');
-  const openTestimonial = prepareMediaDialog(testimonialDialog, () => player.removeAttribute('src'));
-  document.querySelectorAll('[data-youtube]').forEach((button) => button.addEventListener('click', () => {
-    const videoId = button.dataset.youtube;
-    if (!/^[\w-]{11}$/.test(videoId)) return;
-    testimonialDialog.querySelector('#testimonial-video-title').textContent = `${button.dataset.student} · Student story`;
-    player.title = `${button.dataset.student} — TMU video testimonial`;
-    player.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1`;
-    testimonialDialog.querySelector('#testimonial-youtube-link').href = `https://www.youtube.com/watch?v=${videoId}`;
-    openTestimonial(button);
-  }));
-}
+const storiesSection = document.querySelector('#testimonials');
+if (storiesSection) {
+  /* Replace the instagram / linkedin links per student whenever you are ready. */
+  const stories = [
+    {
+      name: 'Aarav Sharma', url: 'https://www.youtube.com/watch?v=2YsMcRR8szk', img: 'vid-banner-1.webp',
+      socials: { instagram: 'https://www.instagram.com/', linkedin: 'https://www.linkedin.com/' }
+    },
+    {
+      name: 'Ananya Verma', url: 'https://www.youtube.com/watch?v=att24uD3XQE', img: 'vid-banner-2.webp',
+      socials: { instagram: 'https://www.instagram.com/', linkedin: 'https://www.linkedin.com/' }
+    },
+    {
+      name: 'Rohan Mehta', url: 'https://www.youtube.com/watch?v=NL8D4wwUXaA', img: 'vid-banner-3.webp',
+      socials: { instagram: 'https://www.instagram.com/', linkedin: 'https://www.linkedin.com/' }
+    },
+    {
+      name: 'Priya Singh', url: 'https://www.youtube.com/watch?v=tmzjg4HDQAI', img: 'vid-banner-4.webp',
+      socials: { instagram: 'https://www.instagram.com/', linkedin: 'https://www.linkedin.com/' }
+    },
+    {
+      name: 'Arjun Malhotra', url: 'https://www.youtube.com/watch?v=b4ZBeRQvVgM', img: 'vid-banner-5.webp',
+      socials: { instagram: 'https://www.instagram.com/', linkedin: 'https://www.linkedin.com/' }
+    }
+  ];
+  const storyCount = stories.length;
+  let activeStory = 0;
+  const storyMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const storyReduce = () => storyMotionQuery.matches;
+  const byId = (id) => document.getElementById(id);
+  const pad2 = (value) => String(value).padStart(2, '0');
+  const wrapIndex = (value) => ((value % storyCount) + storyCount) % storyCount;
 
-const testimonialRail = document.querySelector('#testimonial-rail');
-if (testimonialRail) {
-  const previous = document.querySelector('#testimonials-prev');
-  const next = document.querySelector('#testimonials-next');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  function updateTestimonialControls() {
-    previous.disabled = testimonialRail.scrollLeft <= 1;
-    next.disabled = testimonialRail.scrollLeft + testimonialRail.clientWidth >= testimonialRail.scrollWidth - 2;
+  function youTubeId(url) {
+    try {
+      const parsed = new URL(url);
+      return parsed.hostname.includes('youtu.be') ? parsed.pathname.slice(1) : (parsed.searchParams.get('v') || '');
+    } catch (error) {
+      return '';
+    }
   }
-  function scrollTestimonials(direction) {
-    testimonialRail.scrollBy({ left: direction * testimonialRail.clientWidth * .85, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+  stories.forEach((story) => { story.id = youTubeId(story.url); });
+
+  const nameEl = byId('ts-name');
+  const kickerEl = byId('ts-kicker');
+  const subEl = byId('ts-sub');
+  const stripEl = byId('ts-strip');
+  const switcherEl = byId('ts-sw');
+  const lensEl = byId('ts-sel');
+  const stageEl = byId('ts-stage');
+  const posterEl = byId('ts-poster');
+  const layersEl = byId('ts-layers');
+  const playButton = byId('ts-play');
+  const fallbackEl = byId('ts-fallback');
+  const fallbackMessage = byId('ts-fbmsg');
+  const fallbackLink = byId('ts-fblink');
+  const socialButton = byId('ts-socbtn');
+  const socialPanel = byId('ts-panel');
+  const socialTitle = byId('ts-ptitle');
+  const instagramLink = byId('ts-iglink');
+  const linkedinLink = byId('ts-lilink');
+  const tiles = [];
+
+  stories.forEach((story, index) => {
+    const item = document.createElement('li');
+    item.style.setProperty('--ts-i', index);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'ts-tile';
+    button.setAttribute('aria-label', `Story ${index + 1}: ${story.name}`);
+    const thumb = document.createElement('span');
+    thumb.className = 'ts-thumb';
+    const image = new Image();
+    image.alt = '';
+    image.draggable = false;
+    image.loading = 'lazy';
+    image.src = story.img;
+    thumb.appendChild(image);
+    const label = document.createElement('span');
+    label.className = 'ts-lab';
+    const number = document.createElement('b');
+    number.textContent = pad2(index + 1);
+    const firstName = document.createElement('span');
+    firstName.textContent = story.name.split(' ')[0];
+    label.append(number, firstName);
+    button.append(thumb, label);
+    button.addEventListener('click', () => selectStory(index));
+    item.appendChild(button);
+    stripEl.appendChild(item);
+    tiles.push({ item, button, thumb });
+  });
+
+  /* coordinated info swap: old text eases out, new text slides in together */
+  let infoTimer = 0;
+  function swapInfo(story, index, first) {
+    const apply = () => {
+      const [given, ...rest] = story.name.split(' ');
+      nameEl.textContent = '';
+      nameEl.append(given);
+      if (rest.length) nameEl.append(document.createElement('br'), rest.join(' '));
+      kickerEl.textContent = `Story ${index + 1} of ${storyCount}`;
+    };
+    window.clearTimeout(infoTimer);
+    const els = [nameEl, kickerEl, subEl];
+    if (first || storyReduce()) { apply(); return; }
+    els.forEach((el) => { el.classList.remove('ts-in'); el.classList.add('ts-out'); });
+    infoTimer = window.setTimeout(() => {
+      apply();
+      els.forEach((el) => { el.classList.remove('ts-out'); void el.offsetWidth; el.classList.add('ts-in'); });
+    }, 260);
   }
-  previous.addEventListener('click', () => scrollTestimonials(-1));
-  next.addEventListener('click', () => scrollTestimonials(1));
-  testimonialRail.addEventListener('scroll', updateTestimonialControls, { passive: true });
-  window.addEventListener('resize', updateTestimonialControls);
-  updateTestimonialControls();
+
+  /* Position of an element inside the switcher from layout offsets, so running
+     entrance animations (which use transforms) never skew the gold lens. */
+  function offsetWithin(container, element) {
+    let left = 0;
+    let top = 0;
+    let node = element;
+    while (node && node !== container) {
+      left += node.offsetLeft;
+      top += node.offsetTop;
+      node = node.offsetParent;
+    }
+    return node === container ? { left, top } : null;
+  }
+
+  /* gold lens */
+  function placeLens() {
+    const thumb = tiles[activeStory].thumb;
+    lensEl.style.width = `${thumb.offsetWidth}px`;
+    lensEl.style.height = `${thumb.offsetHeight}px`;
+    let position = offsetWithin(switcherEl, thumb);
+    if (!position) {
+      const switcherRect = switcherEl.getBoundingClientRect();
+      const thumbRect = thumb.getBoundingClientRect();
+      position = { left: thumbRect.left - switcherRect.left + switcherEl.scrollLeft, top: thumbRect.top - switcherRect.top + switcherEl.scrollTop };
+    }
+    lensEl.style.transform = `translate(${position.left}px, ${position.top}px)`;
+  }
+
+  function revealActiveTile(smooth) {
+    if (switcherEl.scrollWidth > switcherEl.clientWidth + 1) {
+      const thumb = tiles[activeStory].thumb;
+      const position = offsetWithin(switcherEl, thumb);
+      const thumbLeft = position ? position.left : thumb.offsetLeft;
+      switcherEl.scrollTo({ left: thumbLeft - (switcherEl.clientWidth - thumb.offsetWidth) / 2, behavior: smooth && !storyReduce() ? 'smooth' : 'auto' });
+    }
+  }
+
+  function setPoster(index, direction, first) {
+    const story = stories[index];
+    const image = new Image();
+    image.alt = `${story.name} video thumbnail`;
+    image.draggable = false;
+    image.src = story.img;
+    layersEl.classList.toggle('ts-rev', direction < 0);
+    /* settle any in-flight transition so nothing overlaps or flickers */
+    while (layersEl.children.length > 1) layersEl.removeChild(layersEl.firstChild);
+    const previous = layersEl.lastElementChild;
+    layersEl.appendChild(image);
+    playButton.setAttribute('aria-label', `Play video: ${story.name}`);
+    if (first || storyReduce()) {
+      while (image.previousSibling) layersEl.removeChild(image.previousSibling);
+      return;
+    }
+    if (previous) previous.classList.add('ts-out');
+    image.classList.add('ts-in');
+    let done = false;
+    const clean = () => {
+      if (done) return;
+      done = true;
+      while (image.previousSibling) layersEl.removeChild(image.previousSibling);
+      image.classList.remove('ts-in');
+    };
+    image.addEventListener('animationend', clean);
+    window.setTimeout(clean, 1150);
+  }
+
+  function resetVideo() {
+    stageEl.innerHTML = '';
+    fallbackEl.hidden = true;
+    posterEl.classList.remove('ts-hidden');
+  }
+
+  function selectStory(index, direction, first) {
+    index = wrapIndex(index);
+    if (index === activeStory && !first) return;
+    direction = direction || (index > activeStory ? 1 : -1);
+    activeStory = index;
+    const story = stories[index];
+    swapInfo(story, index, first);
+    tiles.forEach((tile, tileIndex) => {
+      tile.item.classList.toggle('ts-on', tileIndex === index);
+      if (tileIndex === index) tile.button.setAttribute('aria-current', 'true');
+      else tile.button.removeAttribute('aria-current');
+    });
+    placeLens();
+    revealActiveTile(!first);
+    resetVideo();
+    setPoster(index, direction, first);
+    /* socials follow the selected student */
+    instagramLink.href = story.socials.instagram;
+    linkedinLink.href = story.socials.linkedin;
+    socialTitle.textContent = `Connect with ${story.name.split(' ')[0]}`;
+    socialButton.setAttribute('aria-label', `Socials for ${story.name}`);
+    instagramLink.setAttribute('aria-label', `${story.name} on Instagram (opens in a new tab)`);
+    linkedinLink.setAttribute('aria-label', `${story.name} on LinkedIn (opens in a new tab)`);
+    if (isPanelOpen()) window.requestAnimationFrame(placePanel);
+  }
+
+  /* ---------- socials panel ---------- */
+  function isPanelOpen() { return socialPanel.classList.contains('ts-open'); }
+  function placePanel() {
+    const rect = socialButton.getBoundingClientRect();
+    const panelWidth = socialPanel.offsetWidth;
+    const panelHeight = socialPanel.offsetHeight;
+    const margin = 12;
+    const left = Math.min(Math.max(margin, rect.left), window.innerWidth - panelWidth - margin);
+    const below = window.innerHeight - rect.bottom - margin - 8;
+    const above = rect.top - margin - 8;
+    const up = below < panelHeight && above > below;
+    let top = up ? rect.top - 8 - panelHeight : rect.bottom + 8;
+    top = Math.min(Math.max(margin, top), Math.max(margin, window.innerHeight - panelHeight - margin));
+    socialPanel.style.left = `${left}px`;
+    socialPanel.style.top = `${top}px`;
+    socialPanel.setAttribute('data-side', up ? 'up' : 'down');
+    socialPanel.style.transformOrigin = up ? 'left bottom' : 'left top';
+  }
+  function openPanel() {
+    placePanel();
+    socialPanel.classList.add('ts-open');
+    socialButton.setAttribute('aria-expanded', 'true');
+  }
+  function closePanel(refocus) {
+    if (!isPanelOpen()) return;
+    socialPanel.classList.remove('ts-open');
+    socialButton.setAttribute('aria-expanded', 'false');
+    if (refocus) socialButton.focus();
+  }
+  socialButton.addEventListener('click', (event) => {
+    event.stopPropagation();
+    if (isPanelOpen()) closePanel();
+    else {
+      openPanel();
+      if (event.detail === 0) instagramLink.focus();
+    }
+  });
+  document.addEventListener('click', (event) => {
+    if (isPanelOpen() && !socialPanel.contains(event.target) && !socialButton.contains(event.target)) closePanel();
+  });
+  [instagramLink, linkedinLink].forEach((link) => link.addEventListener('click', () => window.setTimeout(() => closePanel(), 120)));
+  window.addEventListener('resize', () => {
+    if (isPanelOpen()) placePanel();
+    placeLens();
+    revealActiveTile(false);
+  });
+  window.addEventListener('scroll', () => { if (isPanelOpen()) placePanel(); }, { passive: true });
+  window.addEventListener('load', placeLens);
+  if ('ResizeObserver' in window) new ResizeObserver(placeLens).observe(switcherEl);
+
+  /* ---------- video ---------- */
+  function playStory() {
+    const story = stories[activeStory];
+    /* Embeds need http(s); on file:// open YouTube instead */
+    if (location.protocol !== 'http:' && location.protocol !== 'https:') {
+      window.open(story.url, '_blank', 'noopener');
+      fallbackMessage.textContent = 'Embedded playback needs the page served over http(s). The video opened on YouTube.';
+      fallbackLink.href = story.url;
+      fallbackEl.hidden = false;
+      return;
+    }
+    stageEl.innerHTML = '';
+    const frame = document.createElement('iframe');
+    frame.src = `https://www.youtube.com/embed/${story.id}?autoplay=1&rel=0&playsinline=1&modestbranding=1`;
+    frame.title = `Student story: ${story.name}`;
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.allowFullscreen = true;
+    stageEl.appendChild(frame);
+    posterEl.classList.add('ts-hidden');
+    fallbackLink.href = story.url;
+  }
+
+  posterEl.addEventListener('click', playStory);
+  byId('ts-prev').addEventListener('click', () => selectStory(activeStory - 1, -1));
+  byId('ts-next').addEventListener('click', () => selectStory(activeStory + 1, 1));
+
+  /* Arrow keys work while this section is on screen, but never steal them from the
+     admission form, the programme filters, open dialogs or other widgets. */
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') { closePanel(true); return; }
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (!storiesSection.contains(event.target)) {
+      const bounds = storiesSection.getBoundingClientRect();
+      const middle = window.innerHeight / 2;
+      if (bounds.top > middle || bounds.bottom < middle) return;
+      if (document.querySelector('dialog[open]')) return;
+      if (event.target.closest && event.target.closest('input, select, textarea, summary, [contenteditable], [role="tab"], [role="slider"]')) return;
+    }
+    if (event.key === 'ArrowRight') selectStory(activeStory + 1, 1);
+    else selectStory(activeStory - 1, -1);
+  });
+
+  /* touch swipe on the thumbnail */
+  let swipeStartX = 0;
+  let swipeStartY = 0;
+  posterEl.addEventListener('touchstart', (event) => {
+    swipeStartX = event.touches[0].clientX;
+    swipeStartY = event.touches[0].clientY;
+  }, { passive: true });
+  posterEl.addEventListener('touchend', (event) => {
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - swipeStartX;
+    const dy = touch.clientY - swipeStartY;
+    if (Math.abs(dx) > 56 && Math.abs(dy) < 40) selectStory(activeStory + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+  }, { passive: true });
+
+  /* Entrance animations were designed for page load; this section sits far down the page,
+     so they start when it first scrolls into view. */
+  storiesSection.classList.add('ts-js');
+  selectStory(0, 1, true);
+  const startStories = () => {
+    storiesSection.classList.add('ts-inview');
+    window.setTimeout(() => { placeLens(); lensEl.classList.add('ts-ready'); }, 900);
+  };
+  if ('IntersectionObserver' in window) {
+    const storiesObserver = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        storiesObserver.disconnect();
+        startStories();
+      }
+    }, { threshold: 0.15 });
+    storiesObserver.observe(storiesSection);
+  } else {
+    startStories();
+  }
 }
