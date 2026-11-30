@@ -15,8 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="sections.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
@@ -296,81 +295,134 @@
           <p class="section-eyebrow">01 / Awards &amp; recognition</p>
           <h2 id="awards-title">Recognition that<br><span>speaks for itself.</span></h2>
         </div>
-        <p>Accreditations, rankings and milestones from TMU?s journey. Select a recognition to see the full
-          announcement.</p>
+        <p>Accreditations, rankings and milestones from TMU’s journey. Pick any certificate to bring it into the spotlight, or click it to inspect the full announcement.</p>
       </div>
-      <div class="recognition-grid"><button type="button" class="recognition-card" data-award="0" aria-haspopup="dialog"
-          aria-controls="award-dialog" aria-label="View NAAC A Grade recognition"><span class="recognition-image"><img
-              src="assets/awards/naac-accreditation.jpg" alt="TMU NAAC A Grade" loading="lazy"><span
-              class="recognition-expand" aria-hidden="true">?</span></span><span class="recognition-year">A
-            Grade</span><strong>NAAC</strong><span class="recognition-label">Accreditation</span></button><button
-          type="button" class="recognition-card" data-award="1" aria-haspopup="dialog" aria-controls="award-dialog"
-          aria-label="View THE World University Rankings 2027 recognition"><span class="recognition-image"><img
-              src="assets/awards/the-ranking.jpeg" alt="TMU THE World University Rankings 2027" loading="lazy"><span
-              class="recognition-expand" aria-hidden="true">?</span></span><span
-            class="recognition-year">2027</span><strong>THE World University Rankings</strong><span
-            class="recognition-label">Global recognition</span></button><button type="button" class="recognition-card"
-          data-award="2" aria-haspopup="dialog" aria-controls="award-dialog"
-          aria-label="View QS Asia University Rankings 2027 recognition"><span class="recognition-image"><img
-              src="assets/awards/qs-ranking.jpg" alt="TMU QS Asia University Rankings 2027" loading="lazy"><span
-              class="recognition-expand" aria-hidden="true">?</span></span><span
-            class="recognition-year">2027</span><strong>QS Asia University Rankings</strong><span
-            class="recognition-label">Asia rankings</span></button><button type="button" class="recognition-card"
-          data-award="3" aria-haspopup="dialog" aria-controls="award-dialog"
-          aria-label="View NIRF Engineering 2025 recognition"><span class="recognition-image"><img
-              src="assets/awards/nirf-ranking.jpg" alt="TMU NIRF Engineering 2025" loading="lazy"><span
-              class="recognition-expand" aria-hidden="true">?</span></span><span
-            class="recognition-year">2025</span><strong>NIRF Engineering</strong><span
-            class="recognition-label">Engineering recognition</span></button><button type="button"
-          class="recognition-card" data-award="4" aria-haspopup="dialog" aria-controls="award-dialog"
-          aria-label="View Institution of Happiness 2025?26 recognition"><span class="recognition-image"><img
-              src="assets/awards/institution-of-happiness.png" alt="TMU Institution of Happiness 2025?26"
-              loading="lazy"><span class="recognition-expand" aria-hidden="true">?</span></span><span
-            class="recognition-year">2025?26</span><strong>Institution of Happiness</strong><span
-            class="recognition-label">QS I-GAUGE certification</span></button></div>
+
+      <div class="aw-vault-wrap"><div class="aw-vault">
+        <!-- A. Featured certificate (clean, no controls) -->
+        <div class="aw-stage" id="aw-stage">
+          <div class="aw-area" id="aw-area">
+            <button type="button" class="aw-frame" id="aw-frame" aria-haspopup="dialog" aria-controls="aw-lb" aria-label="Enlarge certificate">
+              <span class="aw-cert" id="aw-cert"><img id="aw-img" src="assets/awards/1.webp" alt="" width="800" height="800" decoding="async"></span>
+              <span class="aw-zoom" aria-hidden="true">⤢</span>
+            </button>
+          </div>
+          <div class="aw-bar" aria-hidden="true"><i id="aw-bar"></i></div>
+        </div>
+
+        <!-- B. Award information & navigation panel -->
+        <div class="aw-panel" id="aw-panel">
+          <img class="aw-trophy" src="assets/awards/award.png" alt="" aria-hidden="true" width="1129" height="1393" loading="lazy" decoding="async">
+
+          <div class="aw-cnt" aria-label="Certificate position">
+            <span class="aw-cnt-pill"><b id="aw-cur">01</b><i id="aw-all">/ 01</i></span>
+            <span class="aw-cnt-line" aria-hidden="true"></span>
+          </div>
+
+          <div class="aw-txt" aria-live="polite">
+            <h3 class="aw-name" id="aw-name"></h3>
+            <p class="aw-sub" id="aw-sub"></p>
+            <span class="aw-accent" aria-hidden="true"></span>
+            <p class="aw-desc" id="aw-desc"></p>
+          </div>
+
+          <div class="aw-actions">
+            <button type="button" class="aw-explore" id="aw-explore">
+              <span>Explore Awards</span>
+              <span class="aw-explore-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </button>
+            <div class="aw-nav">
+              <button type="button" class="aw-c-btn aw-is-prev" id="aw-prev" aria-label="Previous award"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <button type="button" class="aw-c-btn aw-is-next" id="aw-next" aria-label="Next award"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div></div>
     </section>
 
     <section class="recruiters-section" id="recruiters" aria-labelledby="recruiters-title">
-      <div class="content-section">
-        <div class="section-heading">
-          <div>
-            <p class="section-eyebrow">02 / Recruiters &amp; career connections</p>
-            <h2 id="recruiters-title">From campus.<br><span>Towards your career.</span></h2>
+      <div class="rcr-stage" id="rcr-stage">
+        <div class="rcr-arc" id="rcr-arc">
+          <svg class="rcr-scene" id="rcr-scene" viewBox="0 0 1672 941" preserveAspectRatio="none" aria-hidden="true"
+            focusable="false">
+            <defs>
+              <linearGradient id="rcr-halo" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#dfe6f4" />
+                <stop offset="1" stop-color="#eef2f9" stop-opacity=".6" />
+              </linearGradient>
+              <linearGradient id="rcr-g5" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0" stop-color="#17366f" />
+                <stop offset="1" stop-color="#2c4e92" />
+              </linearGradient>
+              <linearGradient id="rcr-g4" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0" stop-color="#112b63" />
+                <stop offset="1" stop-color="#1d3f80" />
+              </linearGradient>
+              <linearGradient id="rcr-g3" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0" stop-color="#0d2453" />
+                <stop offset="1" stop-color="#173472" />
+              </linearGradient>
+              <linearGradient id="rcr-g2" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0" stop-color="#0a1f4d" />
+                <stop offset="1" stop-color="#112c63" />
+              </linearGradient>
+              <linearGradient id="rcr-hubg" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0" stop-color="#061841" />
+                <stop offset="1" stop-color="#0a2257" />
+              </linearGradient>
+              <linearGradient id="rcr-navyband" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#143f86" />
+                <stop offset="1" stop-color="#0a2152" />
+              </linearGradient>
+              <linearGradient id="rcr-navyband-r" x1="1" y1="0" x2="0" y2="0">
+                <stop offset="0" stop-color="#143f86" />
+                <stop offset="1" stop-color="#0a2152" />
+              </linearGradient>
+              <linearGradient id="rcr-floor" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fff" stop-opacity="0" />
+                <stop offset=".35" stop-color="#e9eff9" stop-opacity=".85" />
+                <stop offset="1" stop-color="#fff" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <g id="rcr-comp">
+              <!-- Outer light navy halo: upper half-ellipse only (same cx=836, cy=770, rx=760, ry=690 as before),
+                   closed along its horizontal diameter at y=770 so nothing extends below it -->
+              <path d="M76 770A760 690 0 0 1 1596 770Z" fill="url(#rcr-halo)" opacity=".75" />
+              <!-- floor reflection + sweeping curves -->
+              <path d="M-93 594L0 640C260 760 560 800 836 800C1110 800 1420 770 1672 670L1765 633V941H-93Z"
+                fill="url(#rcr-floor)" opacity=".7" />
+              <g id="rcr-bands"></g>
+              <path class="rcr-hub-dome" d="M636 770A200 180 0 0 1 1036 770Z" fill="url(#rcr-hubg)" stroke="#f1b92e"
+                stroke-width="3" />
+              <path d="M-93 533L0 598C140 692 340 768 600 820C340 800 130 770 0 738L-93 715Z" fill="url(#rcr-navyband)" />
+              <path d="M-93 531L0 596C140 690 340 766 600 818" fill="none" stroke="#f0b52a" stroke-width="4"
+                stroke-linecap="round" />
+              <path d="M1765 600L1672 648C1530 722 1330 792 1075 826C1330 810 1540 780 1672 745L1765 720Z"
+                fill="url(#rcr-navyband-r)" />
+              <path d="M1765 592L1672 640C1530 716 1330 786 1075 822" fill="none" stroke="#f0b52a" stroke-width="4"
+                stroke-linecap="round" />
+              <g id="rcr-rings"></g>
+            </g>
+          </svg>
+          <ul class="rcr-orbit" id="rcr-orbit" aria-label="Recruiter logos"></ul>
+          <div class="rcr-hub" id="rcr-hub" aria-hidden="true">
+            <p class="rcr-k rcr-swap" id="rcr-hub-k"><span class="rcr-sw">Featured recruiters</span></p>
+            <p class="rcr-n rcr-swap" id="rcr-hub-name"><span class="rcr-sw">12 organisations</span></p>
+            <div class="rcr-rule"></div>
           </div>
-          <p>Meet some of the organisations featured in TMU?s recruiter network, across technology, business and
-            industry.</p>
         </div>
-        <div class="recruiters-grid">
-          <div class="recruiter-logo"><img src="assets/recruiters/recruiter-01.webp" alt="Infosys" loading="lazy"
-              width="180" height="90"></div>
-          <div class="recruiter-logo"><img src="assets/recruiters/recruiter-02.webp" alt="Tata Consultancy Services"
-              loading="lazy" width="180" height="90"></div>
-          <div class="recruiter-logo"><img src="assets/recruiters/recruiter-03.webp" alt="Wipro" loading="lazy"
-              width="180" height="90"></div>
-          <div class="recruiter-logo"><img src="assets/recruiters/recruiter-04.webp" alt="HCL" loading="lazy"
-              width="180" height="90"></div>
-          <div class="recruiter-logo"><img src="assets/recruiters/recruiter-05.webp" alt="Tech Mahindra" loading="lazy"
-              width="180" height="90"></div>
-          <div class="recruiter-logo"><img src="assets/recruiters/recruiter-06.webp" alt="Justdial" loading="lazy"
-              width="180" height="90"></div>
-          <div class="recruiter-logo"><img src="assets/recruiters/recruiter-07.webp" alt="Lenskart" loading="lazy"
-              width="180" height="90"></div>
-          <div class="recruiter-logo"><img src="assets/recruiters/recruiter-08.webp" alt="ITC" loading="lazy"
-              width="180" height="90"></div>
-          <div class="recruiter-logo"><img src="assets/recruiters/recruiter-18.webp" alt="ICICI Securities"
-              loading="lazy" width="180" height="90"></div>
-          <div class="recruiter-logo"><img src="assets/recruiters/recruiter-10.webp" alt="KENT" loading="lazy"
-              width="180" height="90"></div>
-          <div class="recruiter-logo"><img src="assets/recruiters/recruiter-11.webp" alt="Vivo" loading="lazy"
-              width="180" height="90"></div>
-          <div class="recruiter-logo"><img src="assets/recruiters/recruiter-09.webp" alt="Yokohama" loading="lazy"
-              width="180" height="90"></div>
+        <div class="rcr-head">
+          <p class="rcr-eyebrow">02 / RECRUITERS &amp; CAREER CONNECTIONS</p>
+          <h2 id="recruiters-title">From campus.<span>Towards your career.</span></h2>
+          <i></i>
         </div>
-        <div class="recruiters-note">
-          <p>Build your confidence through career guidance, training and industry exposure.</p><a
-            href="https://www.tmu.ac.in/tmu/corporate-resource-centre" target="_blank" rel="noopener">Meet the Corporate
-            Resource Centre <span aria-hidden="true">?</span></a>
-        </div>
+        <a class="rcr-cta" href="https://www.tmu.ac.in/tmu/corporate-resource-centre" target="_blank" rel="noopener">
+          Meet the Corporate Resource Centre
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ffd044" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 12h15M13 6l6 6-6 6" />
+          </svg>
+        </a>
       </div>
     </section>
 
@@ -541,26 +593,20 @@
     </section>
 
     <section class="ts-section" id="testimonials" aria-labelledby="ts-title">
+      <div class="ts-rings" aria-hidden="true">
+        <span class="ts-ring-set ts-ring-l"></span>
+        <span class="ts-ring-set ts-ring-r"></span>
+      </div>
       <div class="ts-copy">
-        <div class="ts-brand">TMU</div>
 
         <div class="ts-headline">
           <h2 class="ts-title" id="ts-title"><span class="ts-l"><span>Every journey</span></span><span class="ts-l"><span>has a story.</span></span></h2>
-          <p class="ts-intro">Five students, five paths. Choose a face, press play, and hear how each one found their way in
-            their own words.</p>
         </div>
 
         <div class="ts-now">
           <div class="ts-kicker" id="ts-kicker" aria-live="polite">Story 1 of 5</div>
           <div class="ts-namerow">
             <h3 class="ts-name" id="ts-name"></h3>
-            <button type="button" class="ts-socbtn" id="ts-socbtn" aria-haspopup="true" aria-expanded="false"
-              aria-controls="ts-panel">
-              <span>Socials</span>
-              <i><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M7 17 17 7M8 7h9v9" />
-                </svg></i>
-            </button>
           </div>
           <p class="ts-sub" id="ts-sub">Student story</p>
           <div class="ts-nav">
@@ -599,30 +645,6 @@
         </div>
       </div>
 
-      <div class="ts-panel" id="ts-panel" role="group" aria-label="Social profiles">
-        <p class="ts-ptitle" id="ts-ptitle">Connect</p>
-        <a class="ts-row" id="ts-iglink" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
-          <span class="ts-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="5" />
-              <circle cx="12" cy="12" r="4" />
-              <circle class="ts-f" cx="17.4" cy="6.6" r="1.1" />
-            </svg></span>
-          <span class="ts-rl"><b>Instagram</b><small>Open profile</small></span>
-          <svg class="ts-go" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M7 17 17 7M8 7h9v9" />
-          </svg>
-        </a>
-        <a class="ts-row" id="ts-lilink" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
-          <span class="ts-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-              <path class="ts-f"
-                d="M3 9h4v12H3zM5 3a2.1 2.1 0 1 1 0 4.2A2.1 2.1 0 0 1 5 3zM10 9h3.8v1.7c.6-1.1 2-2 3.9-2 4 0 4.3 2.6 4.3 5.2V21h-4v-6.2c0-1.5-.1-2.9-1.8-2.9S14 13.200 14 14.700V21h-4z" />
-            </svg></span>
-          <span class="ts-rl"><b>LinkedIn</b><small>Open profile</small></span>
-          <svg class="ts-go" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M7 17 17 7M8 7h9v9" />
-          </svg>
-        </a>
-      </div>
     </section>
 
     <section class="questions-section content-section" id="faq" aria-labelledby="questions-title">
@@ -697,13 +719,72 @@
         aria-label="Previous campus photograph">←</button><span id="gallery-count" role="status">01 / 05</span><button
         type="button" id="gallery-next" aria-label="Next campus photograph">→</button></div>
   </dialog>
-  <dialog class="award-detail-dialog" id="award-dialog" aria-labelledby="award-detail-title">
-    <div class="media-dialog-heading">
-      <h2 id="award-detail-title">TMU recognition</h2><button type="button" class="media-close"
-        aria-label="Close award announcement">?</button>
-    </div><img id="award-detail-image" src="assets/awards/naac-accreditation.jpg" alt="TMU accreditation announcement">
+  <dialog class="aw-lb" id="aw-lb" aria-label="Certificate viewer">
+    <button type="button" class="aw-c-btn aw-lb-btn aw-lb-prev aw-is-prev" data-step="-1" aria-label="Previous certificate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="aw-lb-frame">
+      <img id="aw-lb-img" src="assets/awards/1.webp" alt="" width="800" height="800" decoding="async" draggable="false">
+      <button type="button" class="aw-c-btn aw-lb-btn aw-lb-x" id="aw-lb-x" aria-label="Close viewer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <button type="button" class="aw-c-btn aw-lb-btn aw-lb-next aw-is-next" data-step="1" aria-label="Next certificate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </dialog>
-  <script src="script.js" defer></script>
+
+  <div class="ts-modal" id="ts-modal" role="dialog" aria-modal="true" aria-label="Student video" aria-hidden="true">
+    <div class="ts-modal-card">
+      <button type="button" class="ts-modal-close" id="ts-modal-close" aria-label="Close video"><svg viewBox="0 0 24 24"
+          aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg></button>
+      <button type="button" class="ts-arrow ts-prev ts-modal-nav" id="ts-modal-prev" aria-label="Previous video"><svg viewBox="0 0 24 24"
+          aria-hidden="true">
+          <path d="M4 12h16M14 6l6 6-6 6" />
+        </svg></button>
+      <button type="button" class="ts-arrow ts-next ts-modal-nav" id="ts-modal-next" aria-label="Next video"><svg viewBox="0 0 24 24"
+          aria-hidden="true">
+          <path d="M4 12h16M14 6l6 6-6 6" />
+        </svg></button>
+      <div class="ts-modal-video" id="ts-modal-video">
+        <div class="ts-player-host" id="ts-player-host"></div>
+        <button type="button" class="ts-player-tap" id="ts-player-tap" tabindex="-1" aria-label="Play or pause"></button>
+        <div class="ts-controls" id="ts-controls">
+          <input type="range" class="ts-seek" id="ts-seek" min="0" max="1000" step="1" value="0" aria-label="Seek video">
+          <div class="ts-ctl-row">
+            <div class="ts-ctl-group">
+              <button type="button" class="ts-cbtn" id="ts-c-back" aria-label="Back 10 seconds"><svg viewBox="0 0 24 24"
+                  aria-hidden="true">
+                  <path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z" />
+                  <text x="12" y="16.2" text-anchor="middle" font-size="7" font-weight="700">10</text>
+                </svg></button>
+              <button type="button" class="ts-cbtn ts-cplay" id="ts-c-play" aria-label="Play"><svg class="ts-ic-play"
+                  viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 5v14l11-7z" />
+                </svg><svg class="ts-ic-pause" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z" />
+                </svg></button>
+              <button type="button" class="ts-cbtn" id="ts-c-fwd" aria-label="Forward 10 seconds"><svg viewBox="0 0 24 24"
+                  aria-hidden="true">
+                  <path d="M12 5V2l5 4-5 4V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z" />
+                  <text x="12" y="16.2" text-anchor="middle" font-size="7" font-weight="700">10</text>
+                </svg></button>
+            </div>
+            <div class="ts-ctl-group">
+              <div class="ts-speed" id="ts-speed">
+                <button type="button" class="ts-cbtn ts-cspeed" id="ts-c-speed" aria-haspopup="true" aria-expanded="false"
+                  aria-label="Playback speed">1x</button>
+                <div class="ts-speed-menu" id="ts-speed-menu" role="menu" aria-label="Playback speed" hidden></div>
+              </div>
+              <button type="button" class="ts-cbtn" id="ts-c-fs" aria-label="Fullscreen"><svg class="ts-ic-enter"
+                  viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+                </svg><svg class="ts-ic-exit" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />
+                </svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/script.js" defer></script>
 </body>
 
 </html>

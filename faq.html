@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ · TMU Admissions 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* PREVIEW SHELL ONLY (same as the site's body) – drop these two rules when merging */
+*{box-sizing:border-box}
+body{margin:0;min-width:320px;color:#172444;font-family:"DM Sans","Segoe UI",sans-serif;background:radial-gradient(ellipse at 0 42%,#ffe9a32b,transparent 48%),#f8f7f2}
+
+/* ================= FAQ SECTION – every selector is scoped to .faq-section / prefixed faq- ================= */
+.faq-section{
+  --navy:#071d50;--yellow:#ffd044;--gold:#e9a81f;--amber:#c98a00;--slate:#6c7a99;--line:#dce0e4;--ease:cubic-bezier(.2,.8,.2,1);
+  --faq-h:470px; /* fixed height shared by the list and the side panel: nothing can jump or overflow */
+  /* row grid: [pad][number][gap][title/answer axis][gap][toggle][inset]; inset is equal on top and right */
+  --row:56px;--pad:24px;--num:28px;--gap:14px;--tog:36px;--inset:calc((var(--row) - var(--tog)) / 2);
+  width:min(calc(100% - 80px),1280px);margin-inline:auto;padding-block:clamp(24px,4.5vh,48px);
+  font-family:"DM Sans","Segoe UI",sans-serif;color:#172444;position:relative}
+.faq-section *,.faq-section *::before,.faq-section *::after{box-sizing:border-box}
+.faq-section button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
+.faq-section h2,.faq-section h3,.faq-section p,.faq-section ol{margin:0;padding:0}
+.faq-section ol{list-style:none}
+.faq-section button:focus-visible,.faq-section a:focus-visible{outline:3px solid #9c6c00;outline-offset:4px}
+
+/* ---- Shared section heading (identical values to .section-heading / .section-eyebrow on the site) ---- */
+.faq-section .section-heading{display:flex;justify-content:space-between;align-items:end;gap:48px;margin-bottom:40px}
+.faq-section .section-eyebrow{margin:0 0 18px;color:#8b752f;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.faq-section .section-heading h2{margin:0;color:var(--navy);font-size:clamp(34px,3.5vw,49px);line-height:1.06;font-weight:600;letter-spacing:-.05em}
+.faq-section .section-heading h2>span{color:#7b89a0}
+
+/* ---- Layout: list and panel share one fixed-height row ---- */
+.faq-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.8fr);gap:56px;height:var(--faq-h)}
+.faq-list{position:relative;display:flex;flex-direction:column;height:100%}
+.faq-list::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--line);transform-origin:left;transition:opacity .4s}
+.faq-list:has(.faq-item:last-child.is-open)::after{opacity:0}
+
+/* ---- Item: rows share the fixed height; opening one gently takes space from the others ---- */
+.faq-item{position:relative;display:flex;flex-direction:column;justify-content:center;flex:1 1 auto;min-height:0;border-radius:16px;transition:background .5s var(--ease),box-shadow .5s var(--ease)}
+.faq-item::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:var(--line);transform-origin:left;transition:opacity .4s}
+.faq-item:first-child::before{opacity:0}
+.faq-item.is-open::before,.faq-item.is-open+.faq-item::before{opacity:0}
+.faq-item.is-open{justify-content:flex-start;background:#fff;box-shadow:0 24px 48px -28px #071d5040,0 0 0 1px #e8ecf2}
+.faq-glow{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),#ffd04433,transparent 70%)}
+@media (hover:hover){.faq-item:hover .faq-glow{opacity:1}.faq-item.is-open .faq-glow{opacity:.5}}
+
+.faq-item>h3{display:flex;flex:0 0 auto}
+/* .faq-section prefix is required: the button reset above (.faq-section button) would otherwise win on specificity and zero this padding */
+.faq-section .faq-q{position:relative;display:grid;grid-template-columns:var(--num) minmax(0,1fr) var(--tog);align-items:center;gap:var(--gap);width:100%;min-height:var(--row);padding:0 var(--inset) 0 var(--pad);border-radius:16px}
+.faq-no{color:#a9751a;font-size:11px;font-weight:700;letter-spacing:.14em;font-variant-numeric:tabular-nums;line-height:1;transition:color .4s,transform .5s var(--ease)}
+.faq-title{display:block;color:#233e60;font-size:clamp(16px,1.4vw,19px);font-weight:600;line-height:1.3;letter-spacing:-.02em;transition:transform .5s var(--ease),color .4s}
+.faq-q:hover .faq-title{transform:translateX(6px);color:var(--navy)}
+.faq-item.is-open .faq-title{color:var(--navy);transform:none}
+.faq-item.is-open .faq-no,.faq-q:hover .faq-no{color:var(--amber)}
+
+.faq-icon{position:relative;width:var(--tog);height:var(--tog);border:1px solid #cfd6e1;border-radius:50%;transition:background .45s var(--ease),border-color .45s,transform .7s var(--ease)}
+.faq-icon::before,.faq-icon::after{content:"";position:absolute;left:50%;top:50%;width:13px;height:1.6px;margin:-.8px 0 0 -6.5px;border-radius:2px;background:var(--navy);transition:transform .6s var(--ease),background .4s}
+.faq-icon::after{transform:rotate(90deg)}
+.faq-q:hover .faq-icon{background:var(--yellow);border-color:var(--yellow)}
+.faq-item.is-open .faq-icon{background:var(--navy);border-color:var(--navy);transform:rotate(180deg)}
+.faq-item.is-open .faq-icon::before,.faq-item.is-open .faq-icon::after{background:#fff}
+.faq-item.is-open .faq-icon::after{transform:rotate(0)}
+
+/* ---- Answer panel: grid-rows 0fr→1fr (no height measuring, no layout jump) ---- */
+.faq-a{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .65s var(--ease),visibility 0s linear .65s}
+.faq-item.is-open .faq-a{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .65s var(--ease),visibility 0s}
+.faq-a-clip{min-height:0;overflow:hidden}
+.faq-a-in{padding:0 calc(var(--inset) + var(--tog) + var(--gap)) 16px calc(var(--pad) + var(--num) + var(--gap))}
+.faq-a-in>*{color:#5d6b82;font-size:14.5px;line-height:1.7;opacity:0;transform:translateY(12px);transition:opacity .25s,transform .25s}
+.faq-item.is-open .faq-a-in>*{opacity:1;transform:none;transition:opacity .55s ease .2s,transform .7s var(--ease) .2s}
+.faq-ph{display:inline-block;margin-right:8px;padding:2px 8px;border:1px dashed var(--amber);border-radius:20px;color:#8b752f;font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;vertical-align:1px}
+
+/* ---- Aside: live "reading" card (same gradient + rings as .form-card-header) ---- */
+.faq-aside{position:relative;display:flex;flex-direction:column;height:100%;padding:28px 28px 26px;border-radius:18px;overflow:hidden;isolation:isolate;color:#fff;
+  background:radial-gradient(circle at 0 100%,#ffd04424,transparent 55%),linear-gradient(115deg,#0b214e 15%,#1d4372)}
+.faq-rings{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.faq-rings i{position:absolute;border:1px solid #ffffff17;border-radius:50%}
+.faq-rings i:nth-child(1){width:220px;height:220px;top:-8px;right:-97px}
+.faq-rings i:nth-child(2){width:360px;height:360px;top:-78px;right:-167px}
+.faq-rings i:nth-child(2)::after{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--yellow);box-shadow:0 0 14px 2px #ffd04499}
+.faq-section.is-live .faq-rings i:nth-child(2){animation:faq-spin 26s linear infinite}
+.faq-section.is-live .faq-rings i:nth-child(1){animation:faq-spin 40s linear infinite reverse}
+.faq-meta{display:flex;align-items:center;gap:9px;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#ffffffb0}
+.faq-meta b{width:7px;height:7px;border-radius:50%;background:var(--yellow);animation:faq-pulse 2.4s ease-in-out infinite}
+.faq-big{display:flex;align-items:baseline;gap:10px;margin-top:auto;transition:opacity .5s}
+.faq-win{height:1em;overflow:hidden;font-size:clamp(84px,8vw,118px);line-height:1;font-weight:600;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.faq-roll{display:block;transform:translateY(calc(var(--idx,0)*-1em));transition:transform .8s var(--ease)}
+.faq-roll span{display:block;height:1em}
+.faq-of{color:#ffffff80;font-size:15px;font-weight:500;letter-spacing:.04em}
+.faq-aside.is-idle .faq-big{opacity:.42}
+.faq-lbl{margin-top:22px;color:var(--yellow);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.faq-twin{height:1.5em;margin-top:6px;overflow:hidden;font-size:22px;font-weight:600;letter-spacing:-.02em}
+.faq-troll{display:block;transform:translateY(calc(var(--idx,0)*-1.5em));transition:transform .8s var(--ease)}
+.faq-troll span{display:block;height:1.5em;line-height:1.5em}
+.faq-segs{display:flex;gap:6px;margin-top:22px}
+.faq-segs i{flex:1;height:3px;border-radius:3px;background:#ffffff26;position:relative;overflow:hidden}
+.faq-segs i::after{content:"";position:absolute;inset:0;background:var(--yellow);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.faq-segs i.is-on::after{transform:scaleX(1)}
+.faq-foot{margin-top:auto;padding-top:34px}
+.faq-foot p{max-width:240px;margin-bottom:20px;color:#ffffffb8;font-size:13px;line-height:1.7}
+.faq-section .faq-cta{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;align-self:flex-start;gap:24px;padding:8px 8px 8px 26px;border-radius:999px;color:var(--navy);background:var(--yellow);font-size:15px;font-weight:700;line-height:1;letter-spacing:-.01em;text-decoration:none;box-shadow:0 12px 26px -12px #ffd044b3,inset 0 1px 0 #ffffff70;transition:background .3s,transform .5s var(--ease),box-shadow .5s var(--ease)}
+.faq-cta::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,#ffffff80,transparent);transform:skewX(-18deg);transition:left .9s var(--ease)}
+.faq-cta>span{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--navy);color:var(--yellow);font-size:18px;transition:transform .55s var(--ease)}
+.faq-section .faq-cta:hover{color:var(--navy);background:#ffdb6b;transform:translateY(-2px);box-shadow:0 18px 32px -12px #ffd044d9,inset 0 1px 0 #ffffff80}
+.faq-cta:hover::before{left:130%}
+.faq-cta:hover>span{transform:rotate(45deg)}
+.faq-cta:active{transform:translateY(0) scale(.98)}
+
+/* ---- Motion ---- */
+@keyframes faq-rise{from{opacity:0;transform:translateY(24px)}}
+@keyframes faq-draw{from{transform:scaleX(0)}}
+@keyframes faq-spin{to{transform:rotate(360deg)}}
+@keyframes faq-pulse{50%{box-shadow:0 0 0 6px #ffd04426;opacity:.7}}
+.faq-js:not(.is-in) :is(.section-heading>div,.faq-item,.faq-aside){opacity:0}
+.is-in .section-heading>div{animation:faq-rise .9s var(--ease) backwards}
+.is-in .faq-item{animation:faq-rise .85s var(--ease) calc(.25s + var(--i)*.075s) backwards}
+.is-in .faq-item::before,.is-in .faq-list::after{animation:faq-draw 1s var(--ease) calc(.3s + var(--i,7)*.075s) backwards}
+.is-in .faq-aside{animation:faq-rise 1s var(--ease) .35s backwards}
+
+/* ---- Responsive ---- */
+@media (min-width:961px) and (max-width:1200px){.faq-section{--row:52px}} /* keeps 7 rows + open answer inside the fixed height on smaller desktops */
+@media (max-width:960px){
+  .faq-section{width:min(calc(100% - 48px),680px);padding-block:64px}
+  .faq-section .section-heading{gap:30px}
+  .faq-grid{grid-template-columns:1fr;gap:28px;height:auto}
+  .faq-list,.faq-aside{height:auto}
+  .faq-item{flex:0 0 auto}
+  .faq-big{margin-top:28px}
+}
+@media (max-width:600px){
+  .faq-section{width:calc(100% - 32px);padding-block:52px 64px}
+  .faq-section .section-heading{flex-direction:column;align-items:start;gap:20px;margin-bottom:28px}
+  .faq-section .section-eyebrow{font-size:8px}
+  .faq-section{--row:54px;--pad:14px;--num:22px;--gap:10px;--tog:34px}
+  .faq-no{font-size:10px}
+  .faq-a-in>*{font-size:14px}
+  }
+@media (prefers-reduced-motion:reduce){
+  .faq-section *,.faq-section *::before,.faq-section *::after{animation:none!important;transition:none!important}
+  .faq-js:not(.is-in) :is(.section-heading>div,.faq-item,.faq-aside){opacity:1}
+}
+/* Without JavaScript every answer stays open and readable */
+.faq-section:not(.faq-js) .faq-a{grid-template-rows:1fr;visibility:visible}
+.faq-section:not(.faq-js) .faq-a-in>*{opacity:1;transform:none}
+.faq-section:not(.faq-js) .faq-grid,.faq-section:not(.faq-js) .faq-aside{height:auto}
+</style>
+</head>
+<body>
+<section class="faq-section" id="faq" aria-labelledby="faq-title" data-faq>
+  <div class="section-heading">
+    <div>
+      <p class="section-eyebrow">05 / Frequently asked questions</p>
+      <h2 id="faq-title">Questions worth asking.<br><span>Answers worth knowing.</span></h2>
+    </div>
+  </div>
+
+  <div class="faq-grid">
+    <ol class="faq-list">
+      <li class="faq-item" style="--i:0">
+        <h3><button type="button" class="faq-q" id="faq-q1" aria-expanded="false" aria-controls="faq-a1">
+          <span class="faq-no" aria-hidden="true">01</span>
+          <span class="faq-title">How do I find a programme that suits me?</span>
+          <span class="faq-icon" aria-hidden="true"></span></button></h3>
+        <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div class="faq-a-clip"><div class="faq-a-in">
+          <p>Use the programme explorer to search all listed courses and filter by study level or academic area. Select Course details to check the official programme information.</p></div></div></div>
+        <span class="faq-glow" aria-hidden="true"></span>
+      </li>
+      <li class="faq-item" style="--i:1">
+        <h3><button type="button" class="faq-q" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">
+          <span class="faq-no" aria-hidden="true">02</span>
+          <span class="faq-title">What information should I have ready?</span>
+          <span class="faq-icon" aria-hidden="true"></span></button></h3>
+        <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2"><div class="faq-a-clip"><div class="faq-a-in">
+          <p>Keep your name, email address and mobile number handy. The form also asks for your location, programme type, stream and preferred specialisation.</p></div></div></div>
+        <span class="faq-glow" aria-hidden="true"></span>
+      </li>
+      <li class="faq-item" style="--i:2">
+        <h3><button type="button" class="faq-q" id="faq-q3" aria-expanded="false" aria-controls="faq-a3">
+          <span class="faq-no" aria-hidden="true">03</span>
+          <span class="faq-title">What documents do I need to apply?</span>
+          <span class="faq-icon" aria-hidden="true"></span></button></h3>
+        <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3"><div class="faq-a-clip"><div class="faq-a-in">
+          <p><span class="faq-ph">Placeholder</span>[Replace with the official list of documents required for 2027 admission once confirmed by TMU.]</p></div></div></div>
+        <span class="faq-glow" aria-hidden="true"></span>
+      </li>
+      <li class="faq-item" style="--i:3">
+        <h3><button type="button" class="faq-q" id="faq-q4" aria-expanded="false" aria-controls="faq-a4">
+          <span class="faq-no" aria-hidden="true">04</span>
+          <span class="faq-title">Where can I check eligibility and fees?</span>
+          <span class="faq-icon" aria-hidden="true"></span></button></h3>
+        <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4"><div class="faq-a-clip"><div class="faq-a-in">
+          <p>Entry requirements and fees depend on the course. Open its official page using Course details in the programme explorer for the latest information.</p></div></div></div>
+        <span class="faq-glow" aria-hidden="true"></span>
+      </li>
+      <li class="faq-item" style="--i:4">
+        <h3><button type="button" class="faq-q" id="faq-q5" aria-expanded="false" aria-controls="faq-a5">
+          <span class="faq-no" aria-hidden="true">05</span>
+          <span class="faq-title">Are scholarships or financial assistance available?</span>
+          <span class="faq-icon" aria-hidden="true"></span></button></h3>
+        <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5"><div class="faq-a-clip"><div class="faq-a-in">
+          <p><span class="faq-ph">Placeholder</span>[Replace with the official scholarship and financial assistance details, eligibility and how to apply, once confirmed by TMU.]</p></div></div></div>
+        <span class="faq-glow" aria-hidden="true"></span>
+      </li>
+      <li class="faq-item" style="--i:5">
+        <h3><button type="button" class="faq-q" id="faq-q6" aria-expanded="false" aria-controls="faq-a6">
+          <span class="faq-no" aria-hidden="true">06</span>
+          <span class="faq-title">When do admissions for 2027 open and close?</span>
+          <span class="faq-icon" aria-hidden="true"></span></button></h3>
+        <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6"><div class="faq-a-clip"><div class="faq-a-in">
+          <p><span class="faq-ph">Placeholder</span>[Replace with the official 2027 admission opening date, deadlines and counselling schedule once confirmed by TMU.]</p></div></div></div>
+        <span class="faq-glow" aria-hidden="true"></span>
+      </li>
+      <li class="faq-item" style="--i:6">
+        <h3><button type="button" class="faq-q" id="faq-q7" aria-expanded="false" aria-controls="faq-a7">
+          <span class="faq-no" aria-hidden="true">07</span>
+          <span class="faq-title">Can I see more of campus?</span>
+          <span class="faq-icon" aria-hidden="true"></span></button></h3>
+        <div class="faq-a" id="faq-a7" role="region" aria-labelledby="faq-q7"><div class="faq-a-clip"><div class="faq-a-in">
+          <p>Yes. Browse the campus photo gallery, play the campus-life video in the hero, or watch the video testimonials to hear from current students.</p></div></div></div>
+        <span class="faq-glow" aria-hidden="true"></span>
+      </li>
+    </ol>
+
+    <aside class="faq-aside is-idle" aria-label="Admissions 2027 help">
+      <div class="faq-rings" aria-hidden="true"><i></i><i></i></div>
+      <div class="faq-meta" aria-hidden="true"><b></b><span>Admissions 2027</span></div>
+      <div class="faq-big" aria-hidden="true">
+        <div class="faq-win"><span class="faq-roll"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><span>07</span></span></div>
+        <span class="faq-of">/ 07</span>
+      </div>
+      <p class="faq-lbl" aria-hidden="true">Now reading</p>
+      <div class="faq-twin" aria-hidden="true"><span class="faq-troll"><span>Programmes</span><span>Application</span><span>Documents</span><span>Eligibility &amp; fees</span><span>Scholarships</span><span>Key dates</span><span>Campus life</span></span></div>
+      <div class="faq-segs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="faq-foot" style="display:flex;flex-direction:column">
+        <p>Ready when you are. Start your application whenever it suits you.</p>
+        <a href="#apply" class="faq-cta" data-apply-mode="register">Begin your application <span aria-hidden="true">↗</span></a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<script>
+(() => {
+  'use strict';
+  const root = document.querySelector('[data-faq]');
+  if (!root) return;
+  const items = [...root.querySelectorAll('.faq-item')];
+  const btns = items.map((i) => i.querySelector('.faq-q'));
+  const aside = root.querySelector('.faq-aside');
+  const segs = [...root.querySelectorAll('.faq-segs i')];
+  const list = root.querySelector('.faq-list');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let open = -1, touched = false;
+
+  root.classList.add('faq-js');
+
+  const sync = (i) => {                       // keep the side card in step with the open question
+    aside.style.setProperty('--idx', i);
+    segs.forEach((s, k) => s.classList.toggle('is-on', k <= i));
+  };
+  const set = (i, on) => {
+    items[i].classList.toggle('is-open', on);
+    btns[i].setAttribute('aria-expanded', String(on));
+  };
+  const toggle = (i, user) => {
+    if (user) touched = true;
+    const closing = open === i;
+    if (open > -1) set(open, false);
+    open = closing ? -1 : i;
+    if (!closing) { set(i, true); sync(i); }
+    aside.classList.toggle('is-idle', open === -1);
+    if (!closing && user) {                   // stacked (mobile) layout: bring the opened row back into view if needed
+      setTimeout(() => {
+        const top = btns[i].getBoundingClientRect().top;
+        if (top < 16) window.scrollTo({ top: window.scrollY + top - 96, behavior: reduce.matches ? 'auto' : 'smooth' });
+      }, reduce.matches ? 0 : 660);
+    }
+  };
+  sync(0);
+
+  btns.forEach((b, i) => {
+    b.addEventListener('click', () => toggle(i, true));
+    b.addEventListener('keydown', (e) => {    // WAI-ARIA accordion keyboard pattern
+      const n = btns.length;
+      const to = { ArrowDown: (i + 1) % n, ArrowUp: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      btns[to].focus();
+    });
+  });
+
+  // Cursor-following glow on rows (fine pointers only, one write per frame)
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let raf = 0, p = null;
+    list.addEventListener('pointermove', (e) => {
+      const it = e.target.closest('.faq-item');
+      if (!it) return;
+      p = { it, x: e.clientX, y: e.clientY };
+      raf = raf || requestAnimationFrame(() => {
+        const r = p.it.getBoundingClientRect();
+        p.it.style.setProperty('--mx', (p.x - r.left) + 'px');
+        p.it.style.setProperty('--my', (p.y - r.top) + 'px');
+        raf = 0;
+      });
+    }, { passive: true });
+  }
+
+  // Entrance choreography + pause decorative motion when off-screen
+  const enter = () => {
+    if (root.classList.contains('is-in')) return;
+    root.classList.add('is-in');
+    if (!touched) setTimeout(() => { if (!touched && open === -1) toggle(0, false); }, reduce.matches ? 0 : 1100);
+  };
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((es) => es.forEach((e) => {
+      root.classList.toggle('is-live', e.isIntersecting);
+      if (e.isIntersecting) enter();
+    }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }).observe(root);
+  } else { root.classList.add('is-live'); enter(); }
+})();
+</script>
+</body>
+</html>
