@@ -117,20 +117,18 @@ button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 .more{display:flex;justify-content:center;max-height:120px;margin-top:clamp(24px,4svh,42px);
   transition:opacity .5s var(--ease) .35s,transform .6s var(--ease) .35s,max-height .5s var(--ease),margin .5s var(--ease)}
 .more.off{opacity:0;transform:translateY(12px);max-height:0;margin-top:0;pointer-events:none;visibility:hidden;transition:opacity .35s ease,transform .35s ease,max-height .5s var(--ease),margin .5s var(--ease),visibility 0s .5s}
-.more-btn{display:inline-flex;align-items:center;gap:14px;height:58px;padding:0 30px 0 8px;border-radius:999px;color:#fff;font-weight:700;font-size:15px;
-  background:linear-gradient(180deg,#0c2663,var(--navy-deep));border:2px solid #e2a92b;
-  box-shadow:0 0 0 4px #f6d98a40,0 16px 28px -14px #071d50b8;
-  transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .3s}
-.more-btn .plus{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--yellow);color:var(--navy);transition:transform .55s var(--ease)}
-.more-btn .plus svg{width:20px;height:20px}
-.more-btn .lbl{display:grid;text-align:left;line-height:1.15}
-.more-btn small{font-size:11px;font-weight:600;letter-spacing:.08em;color:#aebbdb;font-variant-numeric:tabular-nums}
-.more-btn:hover:not(:disabled){transform:translateY(-3px);border-color:var(--orange);box-shadow:0 0 0 5px #ffd0444d,0 22px 30px -14px #071d50c4}
-.more-btn:hover:not(:disabled) .plus{transform:rotate(90deg)}
-.more-btn:active:not(:disabled){transform:translateY(-1px) scale(.98)}
+.more-btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 28px 0 22px;border-radius:999px;color:var(--navy);font-weight:600;font-size:15px;letter-spacing:-.01em;
+  background:#fff;box-shadow:0 0 0 1px #071d5029,0 12px 24px -16px #071d5059;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .3s ease,color .3s ease}
+.more-btn .plus{display:grid;place-items:center;width:18px;height:18px;color:var(--orange);transition:transform .55s var(--ease),color .3s ease}
+.more-btn .plus svg{width:18px;height:18px}
+.more-btn .lbl{line-height:1.15}
+.more-btn:hover:not(:disabled){transform:translateY(-2px);background:var(--navy);color:#fff;box-shadow:0 0 0 1px var(--navy),0 16px 26px -14px #071d50b3}
+.more-btn:hover:not(:disabled) .plus{transform:rotate(90deg);color:var(--yellow)}
+.more-btn:active:not(:disabled){transform:translateY(0) scale(.98)}
 .more-btn.busy{cursor:progress}
 .more-btn.busy .plus svg{display:none}
-.more-btn.busy .plus::after{content:"";width:18px;height:18px;border-radius:50%;border:2.5px solid #07194f33;border-top-color:var(--navy);animation:spin .7s linear infinite}
+.more-btn.busy .plus::after{content:"";width:16px;height:16px;border-radius:50%;border:2px solid #103d8326;border-top-color:var(--orange);animation:spin .7s linear infinite}
 
 /* ---------- Lightbox ---------- */
 html.lb-lock{overflow:hidden}
@@ -176,7 +174,7 @@ html.lb-lock{overflow:hidden}
   .lb-btn{width:44px;height:44px}
   .lb-prev,.lb-next{margin-top:-22px;background:#04123899}
   .lb-prev{left:8px}.lb-next{right:8px}
-  .more-btn{height:54px}
+  .more-btn{height:46px}
 }
 @media (prefers-reduced-motion:reduce){
   .grid,.tile-in,.tile-in img,.tile-in .cap,.more,.more-btn,.more-btn .plus,.tab,.tab::before,.lb,.lb-stage,.lb-btn{transition-duration:.01s!important;transition-delay:0s!important}
@@ -230,7 +228,7 @@ html.lb-lock{overflow:hidden}
     <div class="more off" id="more">
       <button class="more-btn" id="moreBtn" type="button">
         <span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-        <span class="lbl"><span>See More</span><small id="moreCount"></small></span>
+        <span class="lbl">See More</span>
       </button>
     </div>
   </div>
@@ -262,8 +260,8 @@ html.lb-lock{overflow:hidden}
   const CONFIG = {
     dir: 'assets/gallery/',
     manifest: 'manifest.json',            // written by generate-gallery-manifest.js (only needed on hosts with no folder listing)
-    exts: ['jpg', 'jpeg', 'png', 'webp'],
-    probeGap: 3,                          // stop probing after this many missing numbers in a row
+    exts: ['jpg', 'jpeg', 'png', 'webp', 'avif', 'gif', 'jfif', 'bmp', 'svg', 'apng'],   // priority order if a number exists in several formats
+    probeGap: 5,                          // stop probing after this many missing numbers in a row
     probeMax: 400
   };
   const CATEGORIES = [
@@ -276,7 +274,7 @@ html.lb-lock{overflow:hidden}
   const RM = matchMedia('(prefers-reduced-motion: reduce)');
   const pad = (n) => String(n).padStart(2, '0');
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const FILE_RE = /^(\d+)\.(png|jpe?g|webp)$/i;
+  const FILE_RE = new RegExp('^(\\d+)\\.(' + CONFIG.exts.join('|') + ')$', 'i');
   const encPath = (p) => p.split('/').map(encodeURIComponent).join('/');
   const isAbs = (f) => /^(https?:)?\/\//.test(f) || f.startsWith('/');
 
@@ -362,17 +360,19 @@ html.lb-lock{overflow:hidden}
     return per.find(Boolean) || null;
   }
 
-  /* Ask for start.*, start+1.* … until `gap` numbers in a row are missing. */
-  async function probeFrom(base, start, hint, gap, full) {
-    const variants = full ? [...CONFIG.exts, ...CONFIG.exts.map((e) => e.toUpperCase())] : CONFIG.exts;
+  /* Ask for start.*, start+1.* … (every supported extension, tried in parallel) until `gap` numbers in a row are missing.
+     `known` (optional) maps numbers already listed in a manifest, so they count as hits without being requested again. */
+  async function probeFrom(base, start, hint, gap, known) {
+    const variants = [...CONFIG.exts, ...['jpg', 'jpeg', 'png', 'webp'].map((e) => e.toUpperCase())];
     let last = hint || null;                                          // try the extension that worked last first
     const one = async (n) => {
+      if (known && known.has(n)) return known.get(n);
       const order = last ? [last, ...variants.filter((v) => v !== last)] : variants;
-      for (const ext of order) {
-        const src = `${base}${n}.${ext}`, d = await probeImg(src);
-        if (d) { last = ext; return { n, file: `${n}.${ext}`, src, ar: d.w / d.h }; }
-      }
-      return null;
+      const res = await Promise.all(order.map((ext) => probeImg(`${base}${n}.${ext}`)));
+      const i = res.findIndex(Boolean);
+      if (i < 0) return null;
+      last = order[i];
+      return { n, file: `${n}.${order[i]}`, src: `${base}${n}.${order[i]}`, ar: res[i].w / res[i].h };
     };
     const found = []; let miss = 0, n = start;
     while (miss < gap && n <= CONFIG.probeMax) {
@@ -390,16 +390,16 @@ html.lb-lock{overflow:hidden}
     if (live) return live;
 
     const man = await fromManifest(cat, bases);
-    if (man) {
-      const last = man.items[man.items.length - 1];
-      const more = await probeFrom(man.base, last.n + 1, last.file.split('.').pop(), 2, false);   // catches photos added after the manifest was built
-      return normalise([...man.items, ...more], man.base);
+    if (man) {                                                         // manifest + probing, so photos added later (any number / extension) are still found
+      const known = new Map(man.items.map((e) => [e.n, e]));
+      const found = await probeFrom(man.base, 1, man.items[0].file.split('.').pop(), CONFIG.probeGap, known);
+      return normalise([...man.items, ...found], man.base);
     }
 
-    const seeds = await Promise.all(bases.map(async (b) => ({ b, hit: (await probeFrom(b, 1, null, 1, true))[0] })));
+    const seeds = await Promise.all(bases.map(async (b) => ({ b, hit: (await probeFrom(b, 1, null, 2))[0] })));
     const seed = seeds.find((s) => s.hit);
     if (!seed) return [];
-    return normalise(await probeFrom(seed.b, 1, seed.hit.file.split('.').pop(), CONFIG.probeGap, true));
+    return normalise(await probeFrom(seed.b, 1, seed.hit.file.split('.').pop(), CONFIG.probeGap), seed.b);
   }
 
   /* =====================================================================
@@ -414,7 +414,7 @@ html.lb-lock{overflow:hidden}
   function metrics(W) {
     const mobile = W < 560, tablet = W < 900;
     const target = mobile ? W * 0.62 : tablet ? W * 0.27 : Math.min(300, Math.max(190, W * 0.225));
-    return { g: mobile ? 8 : tablet ? 10 : 12, kmax: mobile ? 2 : 3, target, maxH: target * 1.75, batch: mobile ? 4 : 6 };
+    return { g: mobile ? 8 : tablet ? 10 : 12, kmax: mobile ? 2 : 3, target, maxH: target * 1.75, batch: 5 };
   }
 
   function partition(ars, W, m) {
@@ -464,7 +464,7 @@ html.lb-lock{overflow:hidden}
      STATE + DOM
      ===================================================================== */
   const grid = $('grid'), track = $('track'), filters = $('filters'), thumb = $('thumb'), face = $('face');
-  const more = $('more'), moreBtn = $('moreBtn'), moreCount = $('moreCount'), live = $('live');
+  const more = $('more'), moreBtn = $('moreBtn'), live = $('live');
 
   const cats = CATEGORIES.map((c, i) => ({ ...c, i, items: [], cursor: 0, loaded: false, ready: null }));
   let active = -1, token = 0;
@@ -567,9 +567,7 @@ html.lb-lock{overflow:hidden}
 
   /* ---------- batches ---------- */
   async function takeBatch(cat) {
-    let size = metrics(gridW()).batch;
-    const left = cat.items.length - cat.cursor;
-    if (left - size > 0 && left - size <= 2) size = left;                 // never leave 1–2 orphans behind a See More
+    const size = metrics(gridW()).batch;
     const out = []; let p = cat.cursor;
     while (out.length < size && p < cat.items.length) {
       const slice = cat.items.slice(p, p + (size - out.length));
@@ -635,7 +633,6 @@ html.lb-lock{overflow:hidden}
     const total = cat.items.length, left = total - cat.cursor;
     more.classList.toggle('off', left <= 0);
     moreBtn.disabled = left <= 0;
-    moreCount.textContent = `${pad(Math.min(cat.cursor, total))} / ${pad(total)}`;
   }
 
   let moreBusy = false;

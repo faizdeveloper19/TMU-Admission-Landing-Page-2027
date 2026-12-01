@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071d50">
+  <title>All Programmes | TMU Admissions 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* PREVIEW SHELL ONLY (identical to the main site's body) – drop these rules when merging */
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:24px}
+    body{margin:0;min-width:320px;color:#172444;font-family:"DM Sans","Segoe UI",sans-serif;background:radial-gradient(ellipse at 0 42%,#ffe9a32b,transparent 48%),#f8f7f2}
+    [hidden]{display:none!important}
+
+    /* =====================================================================
+       03 / ALL PROGRAMMES — "The Direction Board"
+       Every selector is scoped to .ap / prefixed ap- so it can be merged into the main stylesheet safely.
+       ===================================================================== */
+    .ap{
+      --navy:#071d50;--navy-deep:#041238;--blue:#103d83;--yellow:#ffd044;--gold:#e9a81f;--amber:#c98a00;--orange:#FF7900;
+      --ink:#172444;--slate:#6c7a99;--line:#dce0e4;--muted:#738096;
+      --c-ug:#e9a81f;--c-pg:#103d83;--c-dip:#FF7900;          /* study-level colours on light surfaces */
+      --ease:cubic-bezier(.2,.8,.2,1);
+      position:relative;isolation:isolate;width:min(calc(100% - 80px),1280px);margin-inline:auto;
+      padding-block:clamp(25px,3.15vw,42px) clamp(56px,7vw,92px);font-family:"DM Sans","Segoe UI",sans-serif;color:var(--ink)}
+    :where(.ap) *,:where(.ap) *::before,:where(.ap) *::after{box-sizing:border-box}
+    :where(.ap) :is(h2,h3,p,ol,ul,dl,dd){margin:0;padding:0}
+    :where(.ap) :is(ol,ul){list-style:none}
+    :where(.ap) button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
+    :where(.ap) a{color:inherit;-webkit-tap-highlight-color:transparent}
+    :where(.ap) :focus-visible{outline:3px solid #9c6c00;outline-offset:3px}
+    .ap-stage :focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+    .ap-vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+
+    /* ---------- decorative backdrop ---------- */
+    .ap-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+    .ap-bg svg{position:absolute;top:-230px;right:-190px;width:640px;height:640px;opacity:.9}
+
+    /* ---------- entrance choreography ---------- */
+    .ap-js:not(.is-in) .ap-reveal{opacity:0;transform:translateY(26px)}
+    .ap-js .ap-reveal{transition:opacity .9s var(--ease) calc(var(--d,0)*1s),transform .9s var(--ease) calc(var(--d,0)*1s)}
+    .ap-js:not(.is-in) .ap-index li{opacity:0;transform:translateX(-16px)}
+    .ap-js .ap-index li{transition:opacity .7s var(--ease) calc(.35s + var(--i,0)*.05s),transform .8s var(--ease) calc(.35s + var(--i,0)*.05s)}
+    .ap-js:not(.is-in) .ap-fill{width:0!important}
+
+    /* ---------- heading + live numbers ---------- */
+    .ap-head{display:flex;justify-content:space-between;align-items:flex-end;gap:48px;margin-bottom:44px}
+    .ap-eyebrow{margin:0 0 18px;color:#8b752f;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+    .ap-head h2{color:var(--navy);font-size:clamp(34px,3.5vw,49px);line-height:1.06;font-weight:600;letter-spacing:-.05em}
+    .ap-head h2>span{color:#7b89a0}
+    .ap-stats{display:flex;gap:0;flex-shrink:0}
+    .ap-stats>div{padding:2px 0 2px 30px;margin-left:30px;border-left:1px solid var(--line)}
+    .ap-stats>div:first-child{margin-left:0;padding-left:0;border-left:0}
+    .ap-stats dd{color:var(--navy);font-size:clamp(40px,4.4vw,62px);line-height:1;font-weight:600;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+    .ap-stats dd i{font-style:normal;color:var(--gold)}
+    .ap-stats dt{margin-top:10px;color:#8b752f;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+
+    /* ---------- discovery bar: search + interest prompts ---------- */
+    .ap-find{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:14px;align-items:center}
+    .ap-search{position:relative;display:flex;align-items:center;height:62px;border-radius:999px;background:#fff;border:1px solid #dfe5ee;
+      box-shadow:0 18px 36px -26px #071d5066,0 1px 0 #fff inset;transition:border-color .3s,box-shadow .4s var(--ease)}
+    .ap-search:focus-within{border-color:var(--navy);box-shadow:0 0 0 3px #103d831f,0 18px 36px -24px #071d5080}
+    .ap-search>svg{position:absolute;left:24px;width:20px;height:20px;fill:none;stroke:#8090a8;stroke-width:1.8;stroke-linecap:round;pointer-events:none;transition:stroke .3s}
+    .ap-search:focus-within>svg{stroke:var(--navy)}
+    .ap-search input{width:100%;height:100%;padding:0 108px 0 58px;border:0;outline:0;background:transparent;border-radius:inherit;color:var(--navy);font:500 17px/1 inherit;letter-spacing:-.01em;-webkit-appearance:none;appearance:none}
+    .ap-search input::placeholder{color:#8190a7;opacity:1}
+    .ap-search input::-webkit-search-cancel-button{display:none}
+    .ap-search :focus-visible{outline:0}
+    .ap-kbd{position:absolute;right:22px;display:grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border:1px solid #d6dde8;border-radius:7px;color:#8190a7;background:#f5f7fa;font:600 12px/1 inherit;pointer-events:none;transition:opacity .2s}
+    .ap-search.has-q .ap-kbd{opacity:0}
+    .ap-clear{position:absolute;right:12px;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;color:var(--navy);background:#eef2f8;opacity:0;visibility:hidden;transform:scale(.7);transition:opacity .25s,transform .35s var(--ease),background .25s,color .25s,visibility 0s .25s}
+    .ap-clear svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+    .ap-search.has-q .ap-clear{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+    .ap-clear:hover{background:var(--yellow)}
+    .ap-clear:focus-visible{background:var(--navy);color:#fff}
+    .ap-try{display:flex;align-items:center;gap:10px;min-width:0;margin-top:2px}
+    .ap-try>span{flex:none;color:#8b752f;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+    .ap-chips{display:flex;flex-wrap:wrap;gap:8px}
+    .ap-chip{padding:8px 15px;border:1px solid #cfd8e5;border-radius:999px;color:#4b5d84;background:#ffffffb3;font-size:13px;font-weight:500;letter-spacing:-.005em;transition:background .3s,color .3s,border-color .3s,transform .4s var(--ease)}
+    @media (hover:hover){.ap-chip:hover{background:var(--navy);border-color:var(--navy);color:#fff;transform:translateY(-1px)}}
+    .ap-chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--yellow)}
+
+    /* ---------- the board ---------- */
+    .ap-board{display:grid;grid-template-columns:minmax(300px,.78fr) minmax(0,1.5fr);gap:clamp(28px,3.4vw,52px);margin-top:34px;align-items:stretch}
+
+    /* academic-area index */
+    .ap-index-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 16px 14px;color:#8b752f;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+    .ap-legend{display:flex;gap:12px;color:var(--slate);font-size:10px;letter-spacing:.06em;text-transform:none;font-weight:600}
+    .ap-legend i,.ap-meta i{display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;vertical-align:1px}
+    .ap-legend .u,.ap-fill .u{background:var(--c-ug)}.ap-legend .p,.ap-fill .p{background:var(--c-pg)}.ap-legend .d,.ap-fill .d{background:var(--c-dip)}
+    .ap-areas{position:relative;isolation:isolate}
+    .ap-cursor{position:absolute;z-index:-1;left:0;right:0;top:0;height:48px;border-radius:14px;background:#fff;pointer-events:none;
+      box-shadow:0 24px 48px -28px #071d5050,0 0 0 1px #e8ecf2;transition:transform .65s var(--ease),height .65s var(--ease)}
+    .ap-cursor::before{content:"";position:absolute;left:0;top:13px;bottom:13px;width:3px;border-radius:0 3px 3px 0;background:var(--gold)}
+    .ap-areas li{border-top:1px solid var(--line)}
+    .ap-areas li:first-child{border-top-color:transparent}
+    .ap-areas li:has(.is-on),.ap-areas li:has(.is-on)+li{border-top-color:transparent}
+    .ap-area-btn{display:grid;grid-template-columns:32px minmax(0,1fr) 84px 28px;align-items:center;gap:14px;width:100%;min-height:48px;padding:0 16px 0 18px;border-radius:14px;transition:opacity .35s}
+    .ap-anum{color:#a9751a;font-size:11px;font-weight:700;letter-spacing:.14em;font-variant-numeric:tabular-nums}
+    .ap-aname{color:#2b4468;font-size:clamp(18px,1.6vw,22px);font-weight:600;letter-spacing:-.025em;line-height:1.15;transition:color .3s,transform .5s var(--ease)}
+    .ap-area-btn:hover .ap-aname{color:var(--navy);transform:translateX(5px)}
+    .ap-area-btn.is-on .ap-aname{color:var(--navy);transform:translateX(5px)}
+    .ap-area-btn.is-on .ap-anum{color:var(--amber)}
+    .ap-area-btn:disabled{cursor:default;opacity:.34}
+    .ap-area-btn:disabled:hover .ap-aname{color:#2b4468;transform:none}
+    .ap-bar{display:block;height:6px;border-radius:6px;background:#e7ebf1;overflow:hidden}
+    .ap-fill{display:flex;height:100%;width:0;border-radius:6px;overflow:hidden;transition:width .9s var(--ease)}
+    .ap-fill i{display:block;min-width:0;transition:flex-grow .6s var(--ease)}
+    .ap-n{color:#7d8ba1;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+    .ap-area-btn.is-on .ap-n{color:var(--navy)}
+
+    /* programme stage */
+    .ap-stage{position:relative;min-height:640px;border-radius:20px;overflow:hidden;isolation:isolate;color:#fff;
+      background:radial-gradient(circle at 0 100%,#ffd04424,transparent 55%),linear-gradient(115deg,#0b214e 15%,#1d4372);
+      box-shadow:0 40px 70px -42px #071d50cc,0 0 0 1px #ffffff12 inset;
+      --c-ug:#ffd044;--c-pg:#9db8ee;--c-dip:#FF7900}
+    .ap-rings{position:absolute;inset:0;z-index:-1;pointer-events:none}
+    .ap-rings i{position:absolute;border:1px solid #ffffff17;border-radius:50%}
+    .ap-rings i:nth-child(1){width:220px;height:220px;top:-8px;right:-97px}
+    .ap-rings i:nth-child(2){width:360px;height:360px;top:-78px;right:-167px}
+    .ap-rings i:nth-child(2)::after{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--yellow);box-shadow:0 0 14px 2px #ffd04499}
+    .ap.is-live .ap-rings i:nth-child(2){animation:ap-spin 26s linear infinite}
+    .ap.is-live .ap-rings i:nth-child(1){animation:ap-spin 40s linear infinite reverse}
+    .ap-stage-in{position:absolute;inset:0;display:flex;flex-direction:column}
+    .ap-top{flex:none;padding:30px 34px 20px}
+    .ap-kicker{display:flex;align-items:center;gap:9px;color:#ffffffb0;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+    .ap-kicker b{width:7px;height:7px;border-radius:50%;background:var(--yellow);animation:ap-pulse 2.4s ease-in-out infinite}
+    .ap-area{margin-top:14px;font-size:clamp(30px,3.3vw,46px);line-height:1.04;font-weight:600;letter-spacing:-.05em}
+    .ap-sub{margin-top:10px;min-height:22px;color:#c2cfe2;font-size:14px;line-height:1.5}
+    .ap-sub b{color:var(--yellow);font-weight:600}
+    .is-swap{animation:ap-rise .75s var(--ease)}
+
+    .ap-tabs{position:relative;display:inline-flex;max-width:100%;margin-top:20px;padding:5px;border-radius:999px;background:#ffffff12;box-shadow:inset 0 0 0 1px #ffffff1f}
+    .ap-thumb{position:absolute;left:0;top:5px;bottom:5px;width:0;border-radius:999px;pointer-events:none;background:linear-gradient(180deg,#ffe58c,var(--yellow) 56%,#f5bd2e);box-shadow:inset 0 1px 0 #fffc,0 8px 18px -8px #ffd044aa;transition:transform .6s var(--ease),width .6s var(--ease)}
+    .ap-tab{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;color:#c7d3ef;font-size:14px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;transition:color .3s}
+    .ap-tab b{font-size:11px;font-weight:700;opacity:.7;font-variant-numeric:tabular-nums}
+    .ap-tab:hover{color:#fff}
+    .ap-tab.is-on,.ap-tab.is-on:hover{color:var(--navy)}
+    .ap-tab .s{display:none}
+
+    .ap-listwrap{position:relative;flex:1 1 auto;min-height:0;border-top:1px solid #ffffff1a}
+    .ap-list{height:100%;overflow-y:auto;overscroll-behavior:contain;padding:8px 14px 14px;scrollbar-width:thin;scrollbar-color:#ffd04488 transparent}
+    .ap-list::-webkit-scrollbar{width:8px}.ap-list::-webkit-scrollbar-thumb{background:#ffd04477;border-radius:8px;border:2px solid transparent;background-clip:content-box}
+    .ap-listwrap.has-more .ap-list{-webkit-mask-image:linear-gradient(#000 calc(100% - 56px),transparent);mask-image:linear-gradient(#000 calc(100% - 56px),transparent)}
+    .ap-group{display:flex;align-items:center;gap:12px;padding:20px 20px 8px;color:var(--yellow);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+    .ap-group::after{content:"";flex:1;height:1px;background:#ffffff1f}
+    .ap-group b{color:#ffffffa0;font-weight:600}
+    .ap-row{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:6px 16px;padding:16px 20px 16px 20px;border-top:1px solid #ffffff14;border-radius:12px;transition:background .35s}
+    .ap-group+.ap-row{border-top-color:transparent}
+    .ap-row::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:3px;border-radius:0 3px 3px 0;background:var(--yellow);transform:scaleY(0);transition:transform .5s var(--ease)}
+    .ap-row:focus-within{background:#ffffff10}
+    .ap-row:focus-within::before{transform:scaleY(1)}
+    @media (hover:hover){.ap-row:hover{background:#ffffff10}.ap-row:hover::before{transform:scaleY(1)}}
+    .ap-list[data-anim="1"] .ap-row,.ap-list[data-anim="1"] .ap-group{animation:ap-rise .7s var(--ease) backwards;animation-delay:calc(min(var(--i,0),14)*.04s)}
+    .ap-no{color:#ffffff6e;font-size:11px;font-weight:700;letter-spacing:.14em;font-variant-numeric:tabular-nums}
+    .ap-name{display:block;color:#fff;font-size:clamp(16px,1.3vw,18px);font-weight:600;line-height:1.3;letter-spacing:-.015em}
+    .ap-meta{display:flex;flex-wrap:wrap;align-items:center;gap:2px 9px;margin-top:6px;color:#aebcd8;font-size:12px;font-weight:500}
+    .ap-meta .sep{opacity:.45}
+    .ap-meta i{margin-right:6px}
+    .ap-meta .lv-UG i{background:var(--c-ug)}.ap-meta .lv-PG i{background:var(--c-pg)}.ap-meta .lv-Diploma i{background:var(--c-dip)}
+    .ap-acts{display:flex;align-items:center;gap:8px}
+    .ap-detail{display:inline-flex;align-items:center;gap:5px;padding:8px 10px;border-radius:8px;color:#c2cfe2;font-size:13px;font-weight:500;text-decoration:none;white-space:nowrap;transition:color .3s}
+    .ap-detail:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+    .ap-enq{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border:1px solid #ffd04499;border-radius:999px;color:var(--yellow);font-size:13px;font-weight:700;letter-spacing:-.005em;white-space:nowrap;transition:background .3s,color .3s,border-color .3s,transform .4s var(--ease),box-shadow .3s}
+    .ap-enq span{display:inline-block;transition:transform .45s var(--ease)}
+    .ap-row:focus-within .ap-enq,.ap-enq:hover{background:var(--yellow);border-color:var(--yellow);color:var(--navy);box-shadow:0 10px 22px -12px #ffd044cc}
+    @media (hover:hover){.ap-row:hover .ap-enq{background:var(--yellow);border-color:var(--yellow);color:var(--navy);box-shadow:0 10px 22px -12px #ffd044cc}}
+    .ap-enq:hover span{transform:translateX(3px)}
+    .ap-enq:active{transform:scale(.96)}
+
+    /* empty state */
+    .ap-empty{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;padding:30px;text-align:center}
+    .ap-empty>*{animation:ap-rise .7s var(--ease) backwards}
+    .ap-empty>:nth-child(2){animation-delay:.06s}.ap-empty>:nth-child(3){animation-delay:.12s}.ap-empty>:nth-child(4){animation-delay:.18s}.ap-empty>:nth-child(5){animation-delay:.24s}
+    .ap-empty-art{position:relative;display:grid;place-items:center;width:108px;height:108px;margin-bottom:8px}
+    .ap-empty-art>i{position:absolute;border:1px solid #ffffff1f;border-radius:50%}
+    .ap-empty-art>i:nth-child(1){inset:0}
+    .ap-empty-art>i:nth-child(1)::after{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--yellow);box-shadow:0 0 14px 2px #ffd04499}
+    .ap-empty-art>i:nth-child(2){inset:15px;border-color:#ffffff14}
+    .ap.is-live .ap-empty-art>i:nth-child(1){animation:ap-spin 24s linear infinite}
+    .ap-empty-ico{position:relative;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#ffffff12;box-shadow:inset 0 0 0 1px #ffffff26}
+    .ap-empty-ico svg{width:24px;height:24px;fill:none;stroke:var(--yellow);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .ap-empty h4{margin:0;max-width:24ch;color:#fff;font-size:clamp(21px,2.1vw,27px);font-weight:600;line-height:1.15;letter-spacing:-.035em}
+    .ap-empty p{max-width:36ch;color:#c2cfe2;font-size:15px;line-height:1.6}
+    .ap-empty p b{color:#fff;font-weight:600}
+    .ap-empty .ap-meta{justify-content:center;margin-top:0;max-width:none;font-size:12px;line-height:1.4;color:#aebcd8;padding:8px 16px;border-radius:999px;background:#ffffff0f;box-shadow:inset 0 0 0 1px #ffffff1a}
+    .ap-empty .ap-meta>span:first-child{color:#ffffff8c;text-transform:uppercase;letter-spacing:.14em;font-size:10px;font-weight:700}
+    .ap-empty-acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
+    .ap-empty-main{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 26px;border-radius:999px;background:var(--yellow);color:var(--navy);font-size:14px;font-weight:700;letter-spacing:-.005em;box-shadow:0 14px 26px -14px #ffd044cc;transition:transform .4s var(--ease),box-shadow .3s,background .3s}
+    .ap-empty-main span{display:inline-block;transition:transform .45s var(--ease)}
+    .ap-empty-main:hover{transform:translateY(-2px);background:#ffdb6b;box-shadow:0 18px 30px -14px #ffd044}
+    .ap-empty-main:hover span{transform:translateX(3px)}
+    .ap-empty-main:active{transform:scale(.97)}
+    .ap-ghost{height:42px;padding:0 20px;border:1px solid #ffffff40;border-radius:999px;color:#fff;font-size:13px;font-weight:600;transition:background .3s,color .3s,border-color .3s}
+    .ap-ghost:hover{background:var(--yellow);border-color:var(--yellow);color:var(--navy)}
+    .ap-more{display:none;margin:4px 14px 16px;justify-content:center;align-items:center;gap:10px;height:48px;border:1px solid #ffffff40;border-radius:999px;color:#fff;font-size:14px;font-weight:600;text-align:center;transition:background .3s,color .3s}
+    .ap-more:hover{background:var(--yellow);border-color:var(--yellow);color:var(--navy)}
+
+    .ap-foot{flex:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 22px;border-top:1px solid #ffffff1a;color:#c2cfe2;font-size:13px}
+
+    .ap-note{margin-top:34px;color:#95a0af;font-size:11px;line-height:1.8;text-align:center}
+    .ap-note a{color:#6b7f9b;text-underline-offset:3px}
+
+    @keyframes ap-rise{from{opacity:0;transform:translateY(14px)}}
+    @keyframes ap-spin{to{transform:rotate(360deg)}}
+    @keyframes ap-pulse{50%{box-shadow:0 0 0 6px #ffd04426;opacity:.7}}
+
+    /* ---------- laptop ---------- */
+    @media (max-width:1180px){
+      .ap-head{gap:28px}.ap-stats>div{padding-left:22px;margin-left:22px}
+      .ap-detail{display:none}
+      .ap-area-btn{grid-template-columns:28px minmax(0,1fr) 64px 26px;gap:12px}
+    }
+
+    /* ---------- tablet + phone: a different layout, not a squeezed one ---------- */
+    @media (max-width:960px){
+      .ap{width:min(calc(100% - 48px),680px);padding-block:29px 64px}
+      .ap-head{flex-direction:column;align-items:flex-start;gap:30px;margin-bottom:30px}
+      .ap-stats{width:100%}
+      .ap-stats>div{flex:1}
+      .ap-find{grid-template-columns:minmax(0,1fr)}
+      .ap-board{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:26px}
+      .ap-index,.ap-stage,.ap-find>*{min-width:0}
+      /* academic areas become a swipeable rail of chips */
+      .ap-index{margin-inline:-24px}
+      .ap-index-head{padding:0 24px 12px}
+      .ap-areas{display:flex;gap:8px;overflow-x:auto;padding:2px 24px 8px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+      .ap-areas::-webkit-scrollbar{display:none}
+      .ap-cursor{display:none}
+      .ap-areas li,.ap-areas li:has(.is-on),.ap-areas li:has(.is-on)+li{border-top:0;flex:none;scroll-snap-align:center}
+      .ap-area-btn{display:flex;align-items:center;gap:10px;width:auto;min-height:46px;padding:0 8px 0 18px;border:1px solid #cfd8e5;border-radius:999px;background:#ffffffb3;transition:background .3s,border-color .3s,opacity .3s}
+      .ap-anum,.ap-bar{display:none}
+      .ap-aname,.ap-area-btn:hover .ap-aname,.ap-area-btn.is-on .ap-aname{font-size:15px;font-weight:600;letter-spacing:-.01em;transform:none;white-space:nowrap}
+      .ap-n{display:grid;place-items:center;min-width:28px;height:28px;padding:0 7px;border-radius:999px;background:#eef2f8;color:#4b5d84;font-size:12px}
+      .ap-area-btn.is-on{background:var(--navy);border-color:var(--navy)}
+      .ap-area-btn.is-on .ap-aname{color:#fff}
+      .ap-area-btn.is-on .ap-n{background:var(--yellow);color:var(--navy)}
+      .ap-stage{min-height:0}
+      .ap-stage-in{position:relative;inset:auto}
+      .ap-top{padding:26px 22px 18px}
+      .ap-tabs{display:flex;overflow-x:auto;width:100%;scrollbar-width:none}
+      .ap-tabs::-webkit-scrollbar{display:none}
+      .ap-tab{flex:1 0 auto;justify-content:center;padding:0 14px}
+      .ap-listwrap{height:auto;min-height:260px}
+      .ap-list{height:auto;overflow:visible;padding:6px 12px 8px}
+      .ap-listwrap.has-more .ap-list{-webkit-mask-image:none;mask-image:none}
+      .ap-row{grid-template-columns:30px minmax(0,1fr);padding:18px 12px;row-gap:12px}
+      .ap-row::before{display:none}
+      .ap-acts{grid-column:2;gap:8px}
+      .ap-enq{flex:1;justify-content:center;height:42px}
+      .ap-detail{display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 14px;border:1px solid #ffffff2e;border-radius:999px}
+      .ap-more:not([hidden]){display:flex}
+      .ap-empty{position:static;padding:54px 24px}
+      .ap-foot{padding:14px 18px}
+    }
+    @media (max-width:600px){
+      .ap{width:calc(100% - 32px);padding-block:24px 48px}
+      .ap-index{margin-inline:-16px}.ap-index-head{padding-inline:16px}.ap-areas{padding-inline:16px}
+      .ap-eyebrow{font-size:8px}
+      .ap-stats dd{font-size:38px}.ap-stats>div{padding-left:16px;margin-left:16px}
+      .ap-search{height:58px}.ap-search input{font-size:16px;padding-left:52px;padding-right:56px}.ap-search>svg{left:20px}
+      .ap-kbd{display:none}
+      .ap-try{flex-direction:column;align-items:flex-start;gap:10px}
+      .ap-chips{flex-wrap:nowrap;overflow-x:auto;max-width:calc(100% + 16px);margin-right:-16px;padding-right:16px;scrollbar-width:none}
+      .ap-chips::-webkit-scrollbar{display:none}.ap-chip{flex:none}
+      .ap-legend{display:none}
+      .ap-top{padding:24px 18px 16px}
+      .ap-tab .l{display:none}.ap-tab .s{display:inline}.ap-tab{padding:0 12px;gap:6px}
+      .ap-foot{flex-wrap:wrap}
+      .ap-detail{padding:0 12px}
+    }
+    @media (max-width:600px){
+      /* mobile polish: tighter rhythm, no wasted columns, thumb-friendly targets */
+      .ap-head{gap:18px;margin-bottom:22px}
+      .ap-eyebrow{margin-bottom:12px}
+      .ap-head h2{font-size:31px}
+      .ap-stats>div{padding:0 0 0 14px;margin-left:14px}
+      .ap-stats>div:first-child{padding-left:0;margin-left:0}
+      .ap-stats dd{font-size:32px}
+      .ap-stats dt{margin-top:6px;font-size:9px;letter-spacing:.1em}
+      .ap-find{gap:10px}
+      .ap-search{height:52px}
+      .ap-search input{padding-right:50px}
+      .ap-clear{width:34px;height:34px;right:9px}
+      .ap-try{gap:8px}
+      .ap-chip{padding:8px 13px;font-size:12.5px}
+      .ap-board{margin-top:22px;gap:16px}
+      .ap-index-head{padding-bottom:8px}
+      .ap-area-btn{min-height:42px;padding:0 6px 0 15px}
+      .ap-stage{border-radius:16px}
+      .ap-top{padding:20px 16px 14px}
+      .ap-area{margin-top:10px;font-size:27px}
+      .ap-sub{margin-top:6px;font-size:13px}
+      .ap-tabs{margin-top:14px;padding:4px}
+      .ap-tab{flex:1 1 0;height:36px;padding:0 10px;gap:5px;font-size:13px}
+      .ap-listwrap{min-height:220px}
+      .ap-list{padding:2px 10px 6px}
+      .ap-group{padding:16px 8px 6px}
+      .ap-row{grid-template-columns:minmax(0,1fr);padding:14px 8px;row-gap:10px}
+      .ap-no{display:none}
+      .ap-acts{grid-column:1}
+      .ap-name{font-size:15.5px}
+      .ap-meta{margin-top:5px;font-size:11.5px}
+      .ap-enq,.ap-detail{height:40px}
+      .ap-more{margin:2px 10px 12px;height:44px}
+      .ap-empty{padding:36px 18px 40px;gap:10px}
+      .ap-empty-art{width:88px;height:88px}
+      .ap-empty-ico{width:46px;height:46px}
+      .ap-empty-acts{width:100%;flex-direction:column;align-items:stretch}
+      .ap-empty-main,.ap-ghost{justify-content:center;width:100%}
+      .ap-foot{padding:12px 16px;font-size:12px}
+      .ap-note{margin-top:24px}
+    }
+    @media (hover:none){.ap-kbd{display:none}}
+    @media (prefers-reduced-motion:reduce){
+      .ap *,.ap *::before,.ap *::after{animation:none!important;transition:none!important}
+      .ap-js:not(.is-in) .ap-reveal,.ap-js:not(.is-in) .ap-index li{opacity:1;transform:none}
+      .ap-js:not(.is-in) .ap-fill{width:auto!important}
+    }
+  </style>
+</head>
+
+<body>
+  <section class="ap" id="programmes" aria-labelledby="programmes-title" data-ap>
+    <div class="ap-bg" aria-hidden="true">
+      <svg viewBox="0 0 640 640" fill="none"><g stroke="#103d83"><circle cx="400" cy="240" r="130" stroke-opacity=".10"/><circle cx="400" cy="240" r="200" stroke-opacity=".07" stroke-dasharray="2 8"/><circle cx="400" cy="240" r="280" stroke-opacity=".05"/></g><circle cx="400" cy="110" r="4" fill="#e9a81f" fill-opacity=".85"/></svg>
+    </div>
+
+    <header class="ap-head ap-reveal">
+      <div>
+        <p class="ap-eyebrow">03 / All programmes</p>
+        <h2 id="programmes-title">Your interests.<br><span>Your direction.</span></h2>
+      </div>
+      <dl class="ap-stats">
+        <div><dd data-count="113">113</dd><dt>Programmes</dt></div>
+        <div><dd data-count="14">14</dd><dt>Academic areas</dt></div>
+        <div><dd data-count="3">3</dd><dt>Study levels</dt></div>
+      </dl>
+    </header>
+
+    <div class="ap-find ap-reveal" style="--d:.1">
+      <label class="ap-search" id="ap-searchbox">
+        <span class="ap-vh">Search all programmes</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+        <input type="search" id="programme-search" placeholder="Search 113 programmes by subject or degree" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        <kbd class="ap-kbd" aria-hidden="true">/</kbd>
+        <button type="button" class="ap-clear" id="ap-clear" aria-label="Clear search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </label>
+      <div class="ap-try"><span>Curious about</span><div class="ap-chips" id="ap-chips"></div></div>
+    </div>
+
+    <div class="ap-board ap-reveal" style="--d:.2">
+      <nav class="ap-index" aria-label="Academic areas">
+        <div class="ap-index-head"><span>Academic areas</span>
+          <span class="ap-legend" aria-hidden="true"><span><i class="u"></i>UG</span><span><i class="p"></i>PG</span><span><i class="d"></i>Diploma</span></span></div>
+        <ul class="ap-areas" id="ap-areas"><li class="ap-cursor" id="ap-cursor" aria-hidden="true" style="list-style:none"></li></ul>
+      </nav>
+
+      <div class="ap-stage" id="ap-stage">
+        <div class="ap-rings" aria-hidden="true"><i></i><i></i></div>
+        <div class="ap-stage-in">
+          <div class="ap-top">
+            <p class="ap-kicker"><b aria-hidden="true"></b> Now exploring</p>
+            <h3 class="ap-area" id="ap-area">All academic areas</h3>
+            <p class="ap-sub" id="ap-sub">113 programmes</p>
+            <div class="ap-tabs" id="ap-tabs" role="group" aria-label="Filter by study level">
+              <span class="ap-thumb" id="ap-thumb" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="ap-listwrap" id="ap-listwrap">
+            <ol class="ap-list" id="ap-list" tabindex="-1" aria-label="Programmes" data-anim="1"></ol>
+            <div class="ap-empty" id="ap-empty" hidden>
+              <div class="ap-empty-art" aria-hidden="true"><i></i><i></i><span class="ap-empty-ico" id="ap-empty-ico"></span></div>
+              <h4 id="ap-empty-title"></h4>
+              <p id="ap-empty-msg"></p>
+              <p class="ap-meta" id="ap-empty-av"></p>
+              <div class="ap-empty-acts">
+                <button type="button" class="ap-empty-main" id="ap-empty-levels">Show all levels <span aria-hidden="true">→</span></button>
+                <button type="button" class="ap-ghost" id="ap-empty-clear">Clear search</button>
+                <button type="button" class="ap-ghost" id="ap-empty-all">Show all areas</button>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="ap-more" id="programme-more" hidden></button>
+          <div class="ap-foot">
+            <span id="programme-results" role="status" aria-live="polite">Showing 113 programmes</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <noscript><p class="ap-note">Turn on JavaScript to explore the programme finder, or browse the official catalogue at <a href="https://www.tmu.ac.in/#programmes" target="_blank" rel="noopener">tmu.ac.in</a>.</p></noscript>
+    <p class="ap-note">Programme availability and eligibility vary. Check the official course page for current details. <a href="https://www.tmu.ac.in/#programmes" target="_blank" rel="noopener">View TMU’s catalogue <span aria-hidden="true">↗</span></a></p>
+    <p class="ap-vh" id="ap-live" role="status" aria-live="polite"></p>
+
+    <script id="programme-data" type="application/json">{"source": "https://www.tmu.ac.in/programme-categories-new", "checkedOn": "2026-11-14", "categories": [{"id": "medical-college-and-research-centre", "name": "Medical", "programs": [{"id": 173, "title": "MBBS (Bachelor of Medicine, Bachelor of Surgery)", "level": "UG", "slug": "mbbs"}, {"id": 179, "title": "MD (Doctor of Medicine) in Radio-Diagnosis/Radiology", "level": "PG", "slug": "md-radio-diagnosis-radiology"}, {"id": 180, "title": "MD (Doctor of Medicine) in Dermatology, Venereology and Leprosy", "level": "PG", "slug": "md-dermatology-venereology-and-leprosy"}, {"id": 181, "title": "MD (Doctor of Medicine) in General Medicine", "level": "PG", "slug": "md-general-medicine"}, {"id": 182, "title": "MD (Doctor of Medicine) in Paediatrics", "level": "PG", "slug": "md-paediatrics"}, {"id": 184, "title": "MD (Doctor of Medicine) in Respiratory Medicine/TB & Chest", "level": "PG", "slug": "md-respiratory-medicine-tb-and-chest"}, {"id": 185, "title": "MD (Doctor of Medicine) in Psychiatry", "level": "PG", "slug": "md-psychiatry"}, {"id": 186, "title": "MD (Doctor of Medicine) in Anesthesiology", "level": "PG", "slug": "md-anesthesiology"}, {"id": 187, "title": "MD (Doctor of Medicine) in Pathology", "level": "PG", "slug": "md-pathology"}, {"id": 188, "title": "MD (Doctor of Medicine) in Biochemistry", "level": "PG", "slug": "md-biochemistry"}, {"id": 189, "title": "MD (Doctor of Medicine) in Microbiology", "level": "PG", "slug": "md-microbiology"}, {"id": 190, "title": "MD (Doctor of Medicine) in Community Medicine", "level": "PG", "slug": "md-community-medicine"}, {"id": 191, "title": "MD (Doctor of Medicine) in Pharmacology", "level": "PG", "slug": "md-pharmacology"}, {"id": 141, "title": "MSc Medical in Anatomy", "level": "PG", "slug": "MSc-Medical-in-Anatomy"}, {"id": 193, "title": "MD (Doctor of Medicine) in Physiology", "level": "PG", "slug": "md-physiology"}, {"id": 194, "title": "MD (Doctor of Medicine) in Forensic Medicine", "level": "PG", "slug": "md-forensic-medicine"}, {"id": 174, "title": "MS (Master of Science) in ENT/Oto-Rhinlaryngology", "level": "PG", "slug": "ms-ent-oto-rhinlaryngology"}, {"id": 175, "title": "MS (Master of Science) in General Surgery", "level": "PG", "slug": "ms-general-surgery"}, {"id": 176, "title": "MS (Master of Science) in Ophthalomology", "level": "PG", "slug": "ms-ophthalomology"}, {"id": 177, "title": "MS (Master of Science) in Orthopaedics", "level": "PG", "slug": "ms-orthopaedics"}, {"id": 178, "title": "MS (Master of Science) in Obstetrics and Gynaecology", "level": "PG", "slug": "ms-obstetrics-and-gynaecology"}, {"id": 146, "title": "MSc Medical in Pharmacology", "level": "PG", "slug": "MSc-Medical-in-Pharmacology"}, {"id": 192, "title": "MD (Doctor of Medicine) in Anatomy", "level": "PG", "slug": "md-anatomy"}, {"id": 143, "title": "MSc Medical in Physiology", "level": "PG", "slug": "MSc-Medical-in-Physiology"}, {"id": 144, "title": "MSc Medical in Biochemistry", "level": "PG", "slug": "MSc-Medical-in-Biochemistry"}, {"id": 145, "title": "MSc Medical in Microbiology", "level": "PG", "slug": "MSc-Medical-in-Microbiology"}]}, {"id": "dental-college-and-research-centre", "name": "Dental", "programs": [{"id": 98, "title": "BDS (Bachelor of Dental Surgery)", "level": "UG", "slug": "BDS-course-details"}, {"id": 99, "title": "MDS in Conservation Dentistry & Endodontics", "level": "PG", "slug": "mds-conservation-dentistry-programme"}, {"id": 101, "title": "MDS in Oral & Maxillofacial Surgery", "level": "PG", "slug": "mds-oral-maxillofacial-surgery"}, {"id": 102, "title": "MDS in Orthodontics & Dentofacial Orthopedics", "level": "PG", "slug": "mds-orthodontics-dentofacial-orthopedics"}, {"id": 103, "title": "MDS In Prosthodontics and Crown & Bridge", "level": "PG", "slug": "mds-prosthodontics-crown-bridge"}, {"id": 104, "title": "MDS in Paedodontics & Preventive Dentistry", "level": "PG", "slug": "mds-pediatric-preventive-dentistry"}, {"id": 107, "title": "MDS in Periodontology", "level": "PG", "slug": "MDS-Periodontology"}, {"id": 120, "title": "MDS in Public Health Dentistry", "level": "PG", "slug": "MDS-Public-Health-Dentistry"}, {"id": 121, "title": "MDS in Oral Medicine and Radiology", "level": "PG", "slug": "MDS-Oral-Medicine-Radiology"}, {"id": 122, "title": "MDS in Oral Maxillofacial Pathology & Oral Microbiology", "level": "PG", "slug": "mds-oral-maxillofacial-pathology-and-oral-microbiology"}]}, {"id": "college-of-nursing", "name": "Nursing", "programs": [{"id": 130, "title": "BSc in Nursing", "level": "UG", "slug": "bsc-nursing"}, {"id": 127, "title": "Post Basic BSc in Nursing", "level": "UG", "slug": "post-basic-bsc-nursing"}, {"id": 131, "title": "MSc in Medical Surgical Nursing", "level": "PG", "slug": "msc-medical-surgical-nursing"}, {"id": 132, "title": "M.Sc. in Child Health (Paediatric) Nursing", "level": "PG", "slug": "msc-in-paediatric-nursing"}, {"id": 133, "title": "MSc in Obstetrics & Gynaecology Nursing", "level": "PG", "slug": "msc-in-gynaecology"}, {"id": 135, "title": "MSc in Community Health Nursing", "level": "PG", "slug": "msc-in-community-health-nursing"}, {"id": 136, "title": "M.Sc. in Mental Health (Psychiatric) Nursing", "level": "PG", "slug": "msc-in-psychiatry-nursing"}, {"id": 234, "title": "ANM (Auxiliary Nurse Midwifery)", "level": "Diploma", "slug": "anm-auxiliary-nurse-midwifery"}]}, {"id": "college-of-pharmacy", "name": "Pharmacy", "programs": [{"id": 195, "title": "BPharm (Bachelor of Pharmacy)", "level": "UG", "slug": "bachelor-of-pharmacy"}, {"id": 43, "title": "Pharm D (Doctor of Pharmacy)", "level": "PG", "slug": "doctor-of-pharmacy-programme-at-tmu-moradabad"}, {"id": 164, "title": "Pharm D PB (Post Baccalaureate)", "level": "PG", "slug": "pharm-d-pb-post-baccalaureate"}, {"id": 165, "title": "M Pharm (Master of Pharmacy) in Pharmacology", "level": "PG", "slug": "m-pharm-pharmacology"}, {"id": 202, "title": "M Pharm (Master of Pharmacy) in Pharmaceutics", "level": "PG", "slug": "m-pharm-pharmaceutics"}, {"id": 232, "title": "Diploma in Pharmacy", "level": "Diploma", "slug": "diploma-in-pharmacy"}]}, {"id": "college-of-paramedical-sciences", "name": "Paramedical", "programs": [{"id": 222, "title": "Diploma in OT Technician", "level": "Diploma", "slug": "diploma-in-ot-technician"}, {"id": 124, "title": "Bachelor of Medical Radiology and Imaging Technology (BMRIT)", "level": "UG", "slug": "bsc-in-radiology"}, {"id": 76, "title": "Bachelor of Medical Laboratory Science (BMLS)", "level": "UG", "slug": "bsc-in-medical-lab-techniques"}, {"id": 77, "title": "BSc in Forensic Science (Honours / Honours with Research)", "level": "UG", "slug": "bsc-forensic-science"}, {"id": 44, "title": "Bachelor of Optometry", "level": "UG", "slug": "bachelor-of-optometry-b-optom"}, {"id": 79, "title": "Master of Medical Radiology and Imaging Technology (MMRIT)", "level": "PG", "slug": "msc-in-radiology"}, {"id": 85, "title": "Master of Medical Laboratory Science (MMLS)", "level": "PG", "slug": "msc-medical-lab-technology"}, {"id": 78, "title": "Master of Optometry", "level": "PG", "slug": "msc-in-optometry"}, {"id": 90, "title": "MSc in Forensic Science", "level": "PG", "slug": "MSc-Forensic-Science"}, {"id": 227, "title": "Diploma in Dialysis Technician", "level": "Diploma", "slug": "diploma-in-dialysis-technician"}]}, {"id": "department-of-physiotherapy", "name": "Physiotherapy", "programs": [{"id": 46, "title": "Bachelor of Physiotherapy (BPT)", "level": "UG", "slug": "bachelor-of-physiotherapy-programme"}, {"id": 65, "title": "Master of Physiotherapy (MPT) in Musculoskeletal Sciences", "level": "PG", "slug": "mpt-in-orthopaedics"}, {"id": 137, "title": "Master of Physiotherapy (MPT) in Neurosciences", "level": "PG", "slug": "mpt-in-neurosciences"}, {"id": 138, "title": "Master of Physiotherapy (MPT) in Cardio-Pulmonary Sciences", "level": "PG", "slug": "mpt-in-cardiopulmonary"}, {"id": 139, "title": "Master of Physiotherapy (MPT) in Sports Sciences", "level": "PG", "slug": "mpt-in-Sports"}, {"id": 142, "title": "Master of Physiotherapy (MPT) in Obstetrics and Gynaecology", "level": "PG", "slug": "MPT-or-Master-of-Physiotherapy-Gynaecology"}, {"id": 196, "title": "Master of Physiotherapy (MPT) in Paediatrics and Neonatal Sciences", "level": "PG", "slug": "mpt-or-Master-of-physiotherapy-Paediatrics"}]}, {"id": "tmimt-college-of-management", "name": "Management", "programs": [{"id": 211, "title": "B.Com (Honours / Honours with Research)", "level": "UG", "slug": "bcom-honours"}, {"id": 215, "title": "BBA (Honours / Honours with Research) in International Business and Entrepreneurship", "level": "UG", "slug": "bba-hons-international-business-entrepreneurship"}, {"id": 97, "title": "BBA (Honours / Honours with Research)  in Data Analytics", "level": "UG", "slug": "bba-in-data-analytics"}, {"id": 170, "title": "BBA (Hons) (Honours / Honours with Research)", "level": "UG", "slug": "bachelor-of-business-administration-bba"}, {"id": 209, "title": "Master of Business Administration (MBA)", "level": "PG", "slug": "master-of-business-administration-mba"}, {"id": 169, "title": "Master of Business Administration  (Specialization in Agri-Business Management)", "level": "PG", "slug": "mba-in-agri-business"}, {"id": 57, "title": "MBA in Hospital Management (MBA)", "level": "PG", "slug": "mba-in-hospital-management-mba-programme"}, {"id": 236, "title": "B.Com (Honours) with ACCA", "level": "UG", "slug": "bcom-honours-with-acca"}]}, {"id": "college-of-law-and-legal-studies", "name": "Law", "programs": [{"id": 66, "title": "BA LLB (Hons)", "level": "UG", "slug": "ba-llb-hons-programme"}, {"id": 67, "title": "BBA LLB (Hons)", "level": "UG", "slug": "bba-llb-hons-programme"}, {"id": 70, "title": "LLM", "level": "PG", "slug": "masters-of-law-llm-programme"}]}, {"id": "college-of-computing-sciences-and-it", "name": "Computer Science", "programs": [{"id": 153, "title": "BTech Computer Science & Engineering", "level": "UG", "slug": "b-tech-in-computer-science-and-engineering"}, {"id": 210, "title": "BTech CSE in Cloud Technology and Information Security", "level": "UG", "slug": "btech-cse-cloud-technology-information-security"}, {"id": 213, "title": "BTech CSE in Data Science", "level": "UG", "slug": "btech-cse-data-science"}, {"id": 216, "title": "BTech CSE in Cyber Security", "level": "UG", "slug": "btech-cse-cyber-security"}, {"id": 220, "title": "Artificial Intelligence & Blockchain (In Collaboration with IBM)", "level": "UG", "slug": "btech-ai-blockchain"}, {"id": 150, "title": "MTech (Computer Science & Engineering)", "level": "PG", "slug": "mtech-computer-science-engineering"}, {"id": 200, "title": "BCA (Hons / Hons with Research)", "level": "UG", "slug": "bca-hons-with-research"}, {"id": 152, "title": "MCA (Master of Computer Applications)", "level": "PG", "slug": "mca-programme"}, {"id": 155, "title": "B.Sc. (Animation) (Honours/Honours with Research)", "level": "UG", "slug": "bsc-animation"}, {"id": 149, "title": "BSc Computer Science (Hons / Hons with Research)", "level": "UG", "slug": "bsc-hons-computer-science-with-research"}, {"id": 206, "title": "MSc (Master of Science) in Artificial Intelligence (In collaboration with Aivancity, France)", "level": "PG", "slug": "msc-artificial-intelligence"}, {"id": 207, "title": "MSc (Master of Science) in Data Science (In collaboration with Aivancity, France)", "level": "PG", "slug": "msc-data-science"}, {"id": 58, "title": "BTech CSE- Specialisation in Artificial Intelligence, Machine Learning & Deep Learning", "level": "UG", "slug": "b-tech-cse-specialisation-in-artificial-intelligence-machine-learning-deep-learning"}, {"id": 235, "title": "MSc Animation", "level": "PG", "slug": "msc-animation"}]}, {"id": "faculty-of-engineering", "name": "Engineering", "programs": [{"id": 208, "title": "BTech (AICTE Approved) in Computer Science & Engineering", "level": "UG", "slug": "btech-cse"}, {"id": 71, "title": "BTech (AICTE Approved) in Mechanical Engineering", "level": "UG", "slug": "b-tech-in-mechanical-engineering"}, {"id": 73, "title": "BTech (AICTE Approved) in Electronics & Communication (EC) Engineering", "level": "UG", "slug": "b-tech-in-electronics-communicationec-engineering-programme"}, {"id": 72, "title": "BTech (AICTE Approved) In Civil Engineering", "level": "UG", "slug": "b-tech-in-civil-engineering-programme"}, {"id": 74, "title": "BTech (AICTE Approved) In Electrical Engineering", "level": "UG", "slug": "btech-electrical-engineering"}, {"id": 161, "title": "MTech in Machine Learning & Data Science", "level": "PG", "slug": "mtech-machine-learning-data-science"}, {"id": 162, "title": "MTech in Electrical Power and Energy System", "level": "PG", "slug": "mtech-electrical-power-energy-system"}, {"id": 163, "title": "M Tech in Structural and Construction Engineering", "level": "PG", "slug": "mtech-structural-and-construction-engineering"}, {"id": 159, "title": "MTech (Master of Technology) in Additive Manufacturing", "level": "PG", "slug": "mtech-additive-manufacturing"}]}, {"id": "college-of-fine-arts", "name": "Fine Arts", "programs": [{"id": 82, "title": "BFA  (Honours / Honours with Research)", "level": "UG", "slug": "bachelor-of-fine-arts-programme"}, {"id": 83, "title": "Masters of Fine Arts (MFA)", "level": "PG", "slug": "MFA-Program"}]}, {"id": "faculty-of-education", "name": "Education", "programs": [{"id": 36, "title": "B Ed (Bachelor of Education)", "level": "UG", "slug": "bachelor-of-education-b-ed"}, {"id": 37, "title": "M Ed (Master of Education)", "level": "PG", "slug": "masters-of-education-m-ed"}, {"id": 38, "title": "ITEP B Sc B Ed (Integrated)", "level": "UG", "slug": "b-sc-b-ed-integrated-programme"}, {"id": 32, "title": "BA-B Ed (Integrated)", "level": "UG", "slug": "ba-bed-integrated"}, {"id": 197, "title": "BElEd (Bachelor of Elementary Education)", "level": "UG", "slug": "b-el-ed-programme"}]}, {"id": "college-of-agriculture-sciences", "name": "Agriculture", "programs": [{"id": 80, "title": "BSc (Hons.) Agriculture (ICAR-Accredited)", "level": "UG", "slug": "bsc-hons-agriculture"}, {"id": 81, "title": "MSc (AG) Agronomy", "level": "PG", "slug": "master-of-science-in-agronomy-programme"}]}, {"id": "tmimt-college-of-physical-education", "name": "Physical Education", "programs": [{"id": 89, "title": "B.P.E.S (Honours / Honours with Research)", "level": "UG", "slug": "bpes-programme"}, {"id": 87, "title": "B.P. Ed.", "level": "UG", "slug": "bachelor-of-physical-education-bped-programme"}, {"id": 88, "title": "M.P.Ed.", "level": "PG", "slug": "mped-programme"}]}]}</script>
+  </section>
+
+  <script>
+  (() => {
+    'use strict';
+    const root = document.getElementById('programmes');
+    const dataEl = document.getElementById('programme-data');
+    if (!root || !dataEl) return;
+
+    /* ------------------------------------------------------------------ data */
+    const RM = matchMedia('(prefers-reduced-motion: reduce)');
+    const SMALL = matchMedia('(max-width: 960px)');
+    const LEVELS = [['UG', 'Undergraduate', 'UG'], ['PG', 'Postgraduate', 'PG'], ['Diploma', 'Diploma', 'Diploma']];
+    const LEVEL_NAME = { UG: 'Undergraduate', PG: 'Postgraduate', Diploma: 'Diploma' };
+    const LEVEL_RANK = { UG: 0, PG: 1, Diploma: 2 };
+    /* Discovery chips. No search analytics exist here, so this is a relevance-based selection from the catalogue itself:
+       the flagship programme families of the largest academic areas (Medical, Computer Science / Engineering, Management, Nursing),
+       followed by the emerging-field programmes that the catalogue lists. Every term matches real programmes below. */
+    const CURIOUS = ['MBBS', 'BTech', 'MBA', 'Nursing', 'Artificial Intelligence', 'Cyber Security', 'Forensic Science', 'Animation', 'Optometry'];
+    const PAGE = 8;                                                    // rows per step on phones / tablets
+
+    const catalogue = JSON.parse(dataEl.textContent).categories;
+    const areas = catalogue.map((c) => ({ id: c.id, name: c.name, count: c.programs.length }));
+    const programmes = [];
+    // Interleave the academic areas so the unfiltered view introduces a range of subjects, exactly as the original catalogue did.
+    const longest = Math.max(...catalogue.map((c) => c.programs.length));
+    for (let i = 0; i < longest; i += 1) catalogue.forEach((c) => { if (c.programs[i]) programmes.push({ ...c.programs[i], college: c.name, collegeId: c.id, ord: programmes.length }); });
+    const byId = new Map(programmes.map((p) => [String(p.id), p]));
+    const maxArea = Math.max(...areas.map((a) => a.count));
+
+    const norm = (s) => String(s).toLowerCase().replace(/\./g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+    // hay2 joins a lone letter to the word after it ("M Pharm" -> "mpharm", "B Ed" -> "bed") so abbreviations match however they are typed
+    programmes.forEach((p) => { p.hay = norm(`${p.title} ${p.college} ${LEVEL_NAME[p.level] || p.level}`); p.hay2 = p.hay.replace(/\b([a-z]) (?=[a-z])/g, '$1'); });
+    const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+    const pad = (n) => String(n).padStart(2, '0');
+    const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+
+    /* ----------------------------------------------------------------- state */
+    const state = { area: 'all', level: 'all', q: '', shown: PAGE };
+
+    const $ = (id) => document.getElementById(id);
+    const el = {
+      areas: $('ap-areas'), cursor: $('ap-cursor'), tabs: $('ap-tabs'), thumb: $('ap-thumb'), list: $('ap-list'), listwrap: $('ap-listwrap'),
+      area: $('ap-area'), sub: $('ap-sub'), results: $('programme-results'), more: $('programme-more'),
+      empty: $('ap-empty'), emptyIco: $('ap-empty-ico'), emptyTitle: $('ap-empty-title'), emptyMsg: $('ap-empty-msg'), emptyAv: $('ap-empty-av'),
+      emptyLevels: $('ap-empty-levels'), emptyClear: $('ap-empty-clear'), emptyAll: $('ap-empty-all'),
+      search: $('programme-search'), box: $('ap-searchbox'), clear: $('ap-clear'), chips: $('ap-chips'), live: $('ap-live'), stage: $('ap-stage')
+    };
+
+    /* ------------------------------------------------------------ filtering */
+    const words = (q) => norm(q).split(' ').filter(Boolean);
+    const hit = (p, ws) => ws.every((w) => p.hay.includes(w) || p.hay2.includes(w));
+    function select({ area = state.area, level = state.level, q = state.q } = {}) {
+      const ws = words(q);
+      return programmes.filter((p) => (area === 'all' || p.collegeId === area) && (level === 'all' || p.level === level) && (!ws.length || hit(p, ws)));
+    }
+    const tally = (list) => ({ UG: list.filter((p) => p.level === 'UG').length, PG: list.filter((p) => p.level === 'PG').length, Diploma: list.filter((p) => p.level === 'Diploma').length, all: list.length });
+
+    function ordered(list) {
+      if (state.area === 'all') {
+        if (!state.q) return list;                                     // interleaved discovery order
+        const qn = norm(state.q);
+        return [...list].sort((a, b) => (b.hay.includes(qn) - a.hay.includes(qn)) || (a.ord - b.ord));
+      }
+      return [...list].sort((a, b) => (LEVEL_RANK[a.level] - LEVEL_RANK[b.level]) || (a.ord - b.ord));
+    }
+
+    /* ----------------------------------------------------------- area index */
+    const areaRows = [{ id: 'all', name: 'All academic areas' }, ...areas];
+    el.cursor.insertAdjacentHTML('beforebegin', areaRows.map((a, i) =>
+      `<li style="--i:${i}"><button type="button" class="ap-area-btn" data-area="${esc(a.id)}"><span class="ap-anum" aria-hidden="true">${pad(i)}</span><span class="ap-aname">${esc(a.name)}</span><span class="ap-bar" aria-hidden="true"><span class="ap-fill"><i class="u"></i><i class="p"></i><i class="d"></i></span></span><span class="ap-n">0</span></button></li>`).join(''));
+    const areaBtns = [...el.areas.querySelectorAll('.ap-area-btn')];
+
+    function paintAreas() {
+      areaBtns.forEach((b) => {
+        const id = b.dataset.area, t = tally(select({ area: id }));
+        b.querySelector('.ap-n').textContent = t.all;
+        const fill = b.querySelector('.ap-fill'), base = id === 'all' ? programmes.length : maxArea;
+        fill.style.width = (t.all / base * 100) + '%';
+        [t.UG, t.PG, t.Diploma].forEach((n, k) => { fill.children[k].style.flexGrow = n; fill.children[k].style.flexBasis = '0'; });
+        const on = id === state.area;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-current', on ? 'true' : 'false');
+        b.disabled = t.all === 0 && !on;
+        const lvl = LEVELS.filter(([k]) => t[k]).map(([k, , s]) => `${t[k]} ${s}`).join(', ');
+        b.setAttribute('aria-label', `${b.querySelector('.ap-aname').textContent}, ${plural(t.all, 'programme')}${lvl ? ' (' + lvl + ')' : ''}`);
+      });
+      placeCursor();
+    }
+    function placeCursor() {
+      const on = areaBtns.find((b) => b.classList.contains('is-on'));
+      if (!on) return;
+      if (SMALL.matches) {                                             // phones: keep the active chip centred in the rail
+        const rail = el.areas, li = on.parentElement;
+        const left = li.offsetLeft - (rail.clientWidth - li.offsetWidth) / 2;
+        rail.scrollTo({ left: Math.max(0, left), behavior: RM.matches || !railReady ? 'auto' : 'smooth' });
+        return;
+      }
+      const li = on.parentElement;
+      el.cursor.style.height = li.offsetHeight + 'px';
+      el.cursor.style.transform = `translateY(${li.offsetTop}px)`;
+    }
+    let railReady = false;
+
+    /* ---------------------------------------------------------- level tabs */
+    el.tabs.insertAdjacentHTML('beforeend', [['all', 'All', 'All']].concat(LEVELS.map(([k, n, s]) => [k, n, s])).map(([k, n, s]) =>
+      `<button type="button" class="ap-tab" data-level="${k}" aria-pressed="false" aria-label="${n}"><span class="l">${k === 'all' ? 'All' : n}</span><span class="s" aria-hidden="true">${k === 'all' ? 'All' : s}</span><b>0</b></button>`).join(''));
+    const tabBtns = [...el.tabs.querySelectorAll('.ap-tab')];
+    function paintTabs() {
+      const t = tally(select({ level: 'all' }));
+      tabBtns.forEach((b) => {                                         // every study level stays clickable, even at 0
+        const k = b.dataset.level, on = k === state.level;
+        b.querySelector('b').textContent = t[k];
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      placeThumb();
+    }
+    function placeThumb() {
+      const on = tabBtns.find((b) => b.classList.contains('is-on'));
+      if (!on) return;
+      el.thumb.style.width = on.offsetWidth + 'px';
+      el.thumb.style.transform = `translateX(${on.offsetLeft}px)`;
+      if (el.tabs.scrollWidth > el.tabs.clientWidth + 1) el.tabs.scrollTo({ left: on.offsetLeft - 12, behavior: RM.matches ? 'auto' : 'smooth' });
+    }
+
+    /* -------------------------------------------------------------- stage */
+    function swap(node) { node.classList.remove('is-swap'); void node.offsetWidth; if (!RM.matches) node.classList.add('is-swap'); }
+    function paintHead(animate) {
+      const name = state.area === 'all' ? 'All academic areas' : areas.find((a) => a.id === state.area).name;
+      const list = select();
+      const t = tally(list);
+      if (el.area.textContent !== name) { el.area.textContent = name; if (animate) swap(el.area); }
+      const mix = LEVELS.filter(([k]) => t[k]).map(([k, , s]) => `${s} <b>${t[k]}</b>`).join(' · ');
+      el.sub.innerHTML = state.q
+        ? `<b>${plural(t.all, 'match').replace('matchs', 'matches')}</b> for “${esc(state.q.trim())}”${mix && state.level === 'all' ? ' · ' + mix : ''}`
+        : `${plural(t.all, 'programme')}${mix && state.level === 'all' ? ' · ' + mix : ''}`;
+      if (animate) swap(el.sub);
+    }
+
+    function rowHTML(p, n, showArea, i) {
+      return `<li class="ap-row" data-id="${esc(p.id)}" style="--i:${i}">
+        <span class="ap-no" aria-hidden="true">${pad(n)}</span>
+        <div><span class="ap-name">${esc(p.title)}</span>
+          <p class="ap-meta"><span class="lv-${esc(p.level)}"><i></i>${esc(LEVEL_NAME[p.level] || p.level)}</span>${showArea ? `<span class="sep" aria-hidden="true">·</span><span>${esc(p.college)}</span>` : ''}</p></div>
+        <div class="ap-acts">
+          <a class="ap-detail" href="https://www.tmu.ac.in/programme/${encodeURIComponent(p.slug)}" target="_blank" rel="noopener" aria-label="Course details for ${esc(p.title)} (opens the official TMU page)">Details <span aria-hidden="true">↗</span></a>
+          <button type="button" class="ap-enq" data-enquire="${esc(p.id)}" aria-label="Enquire about ${esc(p.title)}">Enquire <span aria-hidden="true">→</span></button>
+        </div></li>`;
+    }
+
+    /* empty state: either the chosen study level has nothing here, or the search matched nothing */
+    const ART = {
+      level: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg>',
+      search: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>'
+    };
+    function paintEmpty() {
+      const q = state.q.trim(), areaName = state.area === 'all' ? '' : areas.find((a) => a.id === state.area).name;
+      const t = tally(select({ level: 'all' }));
+      const levelCaused = state.level !== 'all' && t.all > 0;           // "All" would bring programmes back
+      if (levelCaused) {
+        el.emptyIco.innerHTML = ART.level;
+        el.emptyTitle.textContent = `No ${LEVEL_NAME[state.level]} programmes${areaName ? ' in ' + areaName : ''}`;
+        el.emptyMsg.innerHTML = q ? `Nothing for <b>“${esc(q)}”</b> at this study level.` : 'This study level isn’t offered here at the moment.';
+        el.emptyAv.innerHTML = '<span>Available</span>' + LEVELS.filter(([k]) => t[k]).map(([k, n]) => `<span class="lv-${k}"><i></i>${n} ${t[k]}</span>`).join('');
+      } else {
+        el.emptyIco.innerHTML = ART.search;
+        el.emptyTitle.textContent = 'No matches found';
+        el.emptyMsg.innerHTML = q ? `Nothing matches <b>“${esc(q)}”</b>${areaName ? ' in ' + esc(areaName) : ''}. Try another subject, or open up the search.` : 'There are no programmes to show here.';
+        el.emptyAv.innerHTML = '';
+      }
+      el.emptyAv.hidden = !levelCaused;
+      el.emptyLevels.hidden = !levelCaused;
+      el.emptyClear.hidden = levelCaused || !q;
+      el.emptyAll.hidden = levelCaused || state.area === 'all';
+    }
+
+    function paintList({ animate = true, keepScroll = false } = {}) {
+      const all = ordered(select());
+      const limit = SMALL.matches ? state.shown : Infinity;
+      const visible = all.slice(0, limit);
+      const grouped = state.area !== 'all' && state.level === 'all' && new Set(all.map((p) => p.level)).size > 1;
+      const showArea = state.area === 'all';
+      let html = '', last = null, n = 0;
+      visible.forEach((p) => {
+        if (grouped && p.level !== last) {
+          last = p.level;
+          html += `<li class="ap-group" style="--i:${n}" role="presentation"><span>${LEVEL_NAME[p.level]}</span><b>${all.filter((x) => x.level === p.level).length}</b></li>`;
+        }
+        html += rowHTML(p, ++n, showArea, n);
+      });
+      el.list.dataset.anim = animate ? '1' : '0';
+      el.list.innerHTML = html;
+      if (!keepScroll) el.list.scrollTop = 0;
+      el.empty.hidden = all.length > 0;
+      el.list.hidden = all.length === 0;
+      if (!all.length) paintEmpty();
+      const left = all.length - visible.length;
+      el.more.hidden = !(SMALL.matches && left > 0);
+      el.more.innerHTML = `Show ${Math.min(PAGE, left)} more <span aria-hidden="true">·</span> ${left} left`;
+      el.results.textContent = SMALL.matches
+        ? `Showing ${visible.length} of ${all.length} programmes`
+        : (all.length ? `${plural(all.length, 'programme')} — scroll for more` : 'No programmes found');
+      if (!SMALL.matches && all.length < 6) el.results.textContent = plural(all.length, 'programme');
+      updateFade();
+    }
+    function updateFade() {
+      const l = el.list, more = !SMALL.matches && l.scrollHeight - l.scrollTop - l.clientHeight > 12;
+      el.listwrap.classList.toggle('has-more', more);
+    }
+    el.list.addEventListener('scroll', () => requestAnimationFrame(updateFade), { passive: true });
+
+    /* -------------------------------------------------------------- render */
+    function render({ animate = true, head = true, keepScroll = false } = {}) {
+      paintAreas(); paintTabs(); paintHead(head && animate); paintList({ animate, keepScroll });
+      el.search.parentElement.classList.toggle('has-q', !!el.search.value);
+      chipEls.forEach((c) => c.setAttribute('aria-pressed', String(norm(c.dataset.q) === norm(state.q) && !!state.q)));
+    }
+
+    /* -------------------------------------------------------- interactions */
+    areaBtns.forEach((b) => b.addEventListener('click', () => {
+      if (state.area === b.dataset.area) return;
+      state.area = b.dataset.area; state.shown = PAGE;
+      render();
+      el.live.textContent = `${el.area.textContent}: ${el.sub.textContent}`;
+    }));
+    tabBtns.forEach((b) => b.addEventListener('click', () => {
+      if (state.level === b.dataset.level) return;
+      state.level = b.dataset.level; state.shown = PAGE;
+      render({ head: false });
+    }));
+
+    let typing = 0;
+    function setQuery(v, { focus = false } = {}) {
+      el.search.value = v; state.q = v; state.shown = PAGE;
+      render({ animate: false, head: false });
+      paintHead(true);
+      if (focus) el.search.focus();
+    }
+    el.search.addEventListener('input', () => {
+      clearTimeout(typing);
+      typing = setTimeout(() => { state.q = el.search.value; state.shown = PAGE; render({ animate: false, head: false }); paintHead(false); }, 90);
+      el.search.parentElement.classList.toggle('has-q', !!el.search.value);
+    });
+    el.search.addEventListener('keydown', (e) => { if (e.key === 'Escape' && el.search.value) { e.preventDefault(); setQuery('', {}); } });
+    el.clear.addEventListener('click', () => setQuery('', { focus: true }));
+    el.emptyClear.addEventListener('click', () => setQuery('', { focus: true }));
+    el.emptyAll.addEventListener('click', () => { state.area = 'all'; state.level = 'all'; state.shown = PAGE; render(); });
+    el.emptyLevels.addEventListener('click', () => {                    // back to "All" levels; the chosen academic area stays
+      state.level = 'all'; state.shown = PAGE;
+      render({ head: false });
+      el.list.focus({ preventScroll: true });
+    });
+    el.more.addEventListener('click', () => { state.shown += PAGE; paintList({ animate: false, keepScroll: true }); paintAreas(); });
+
+    const chipEls = CURIOUS.map((label) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'ap-chip'; b.textContent = label; b.dataset.q = label; b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', () => { state.area = 'all'; setQuery(state.q && norm(state.q) === norm(label) ? '' : label); });
+      el.chips.appendChild(b); return b;
+    });
+
+    /* "/" jumps to search while this section is on screen */
+    let inView = false;
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey || !inView) return;
+      const t = e.target; if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return;
+      e.preventDefault(); el.search.focus();
+    });
+
+    /* ----------------------------------------------------------- enquiries */
+    const levelFull = LEVEL_NAME;
+    function enquire(id) {
+      const p = byId.get(String(id)); if (!p) return;
+      const ev = new CustomEvent('tmu:programme-enquiry', { bubbles: true, cancelable: true, detail: { id: p.id, title: p.title, level: levelFull[p.level], area: p.college, slug: p.slug } });
+      if (!root.dispatchEvent(ev)) return;                              // another script on the page took over the hand-off
+      const form = document.querySelector('#admission-form');
+      if (!form) { window.location.href = 'index.html#apply'; return; }  // standalone preview: continue on the main admissions page
+      // Main site: pre-fill the admission form with the chosen programme, then bring the visitor to it.
+      const stream = form.querySelector('[name="stream"]');
+      if (stream && ![...stream.options].some((o) => o.value === p.college)) { const o = document.createElement('option'); o.value = p.college; o.textContent = p.college; stream.appendChild(o); }
+      if (stream) stream.value = p.college;
+      const type = form.querySelector('[name="programme-type"]'); if (type) type.value = levelFull[p.level] || p.level;
+      const spec = form.querySelector('[name="specialization"]');
+      if (spec) {
+        spec.querySelectorAll('[data-catalogue-option]').forEach((o) => o.remove());
+        const o = document.createElement('option'); o.value = p.title; o.textContent = p.title; o.dataset.catalogueOption = 'true'; spec.appendChild(o); spec.value = p.title;
+      }
+      if (typeof window.returnToApplication === 'function') window.returnToApplication('register', '[name="name"]');
+      else { const a = document.querySelector('#apply'); if (a) a.scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' }); const f = form.querySelector('[name="name"]'); if (f) f.focus({ preventScroll: true }); }
+    }
+    root.addEventListener('click', (e) => {
+      const q = e.target.closest('[data-enquire]'); if (q) enquire(q.dataset.enquire);
+    });
+
+    /* ------------------------------------------------- entrance + live state */
+    const counters = [...root.querySelectorAll('[data-count]')];
+    const finals = [programmes.length, areas.length, new Set(programmes.map((p) => p.level)).size];
+    counters.forEach((c, i) => { c.dataset.count = finals[i]; c.textContent = finals[i]; });
+    el.search.placeholder = `Search ${programmes.length} programmes by subject or degree`;
+    function countUp() {
+      if (RM.matches) return;
+      const t0 = performance.now(), D = 1500;
+      const ease = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+      counters.forEach((c) => { c.textContent = '0'; });
+      (function frame(t) {
+        const k = ease((t - t0) / D);
+        counters.forEach((c, i) => { c.textContent = Math.round(finals[i] * k); });
+        if (k < 1) requestAnimationFrame(frame); else counters.forEach((c, i) => { c.textContent = finals[i]; });
+      })(t0);
+    }
+    root.classList.add('ap-js');
+    let entered = false;
+    const onEnter = () => { if (entered) return; entered = true; root.classList.add('is-in'); setTimeout(countUp, 450); };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((es) => es.forEach((e) => {
+        inView = e.isIntersecting; root.classList.toggle('is-live', e.isIntersecting);
+        if (e.isIntersecting) onEnter();
+      }), { threshold: 0.08 }).observe(root);
+    } else { inView = true; root.classList.add('is-live'); onEnter(); }
+
+    let rz = 0;
+    const relayout = () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { placeCursor(); placeThumb(); updateFade(); }); };
+    if ('ResizeObserver' in window) { new ResizeObserver(relayout).observe(el.areas); new ResizeObserver(relayout).observe(el.stage); } else addEventListener('resize', relayout);
+    SMALL.addEventListener('change', () => { state.shown = PAGE; render({ animate: false, head: false }); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+
+    render({ animate: true, head: false });
+    requestAnimationFrame(() => { railReady = true; });
+  })();
+  </script>
+</body>
+
+</html>

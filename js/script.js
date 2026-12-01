@@ -1562,3 +1562,671 @@ if (storiesSection) {
     requestAnimationFrame(tick);
   
 })();
+
+/* ================= CAMPUS GALLERY (04) – self-contained, all ids/classes prefixed gl- ================= */
+(() => {
+  'use strict';
+
+  /* =====================================================================
+     CONFIG
+     Each category reads ONLY from its own folder:  assets/gallery/<Label>/1.jpg, 2.jpg …
+     Folder names are matched case-insensitively and with space / - / _ variants,
+     e.g. "College Life", "College-Life", "college_life".
+     ===================================================================== */
+  const CONFIG = {
+    dir: 'assets/gallery/',
+    manifest: 'manifest.json',            // written by generate-gallery-manifest.js (only needed on hosts with no folder listing)
+    exts: ['jpg', 'jpeg', 'png', 'webp', 'avif', 'gif', 'jfif', 'bmp', 'svg', 'apng'],   // priority order if a number exists in several formats
+    probeGap: 5,                          // stop probing after this many missing numbers in a row
+    probeMax: 400
+  };
+  const CATEGORIES = [
+    { label: 'Infra' }, { label: 'Hostel' }, { label: 'Hospital' }, { label: 'Events' }, { label: 'College Life' }
+  ];
+  const EASE = 'cubic-bezier(.22,.8,.24,1)';
+
+  /* ---------- helpers ---------- */
+  const $ = (id) => document.getElementById('gl-' + id);   // all gallery ids carry the gl- prefix
+  const RM = matchMedia('(prefers-reduced-motion: reduce)');
+  const pad = (n) => String(n).padStart(2, '0');
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const FILE_RE = new RegExp('^(\\d+)\\.(' + CONFIG.exts.join('|') + ')$', 'i');
+  const encPath = (p) => p.split('/').map(encodeURIComponent).join('/');
+  const isAbs = (f) => /^(https?:)?\/\//.test(f) || f.startsWith('/');
+
+  /* One cached probe per URL: resolves {w,h} or null. Used for discovery, aspect ratios and preloading. */
+  const imgCache = new Map();
+  function probeImg(src) {
+    if (!imgCache.has(src)) {
+      imgCache.set(src, new Promise((res) => {
+        const im = new Image();
+        im.onload = () => res({ w: im.naturalWidth || 4, h: im.naturalHeight || 3 });
+        im.onerror = () => res(null);
+        im.decoding = 'async';
+        im.src = src;
+      }));
+    }
+    return imgCache.get(src);
+  }
+
+  /* =====================================================================
+     IMAGE DISCOVERY (per category folder)
+     1. live directory listing   → picks up new photos instantly
+     2. manifest.json            → static hosts (run generate-gallery-manifest.js); numbers beyond it are still probed
+     3. numbered probing         → 1.*, 2.*, 3.* … works anywhere, including file://
+     ===================================================================== */
+  function folderVariants(label) {
+    const set = new Set();
+    [label, label.replace(/\s+/g, '-'), label.replace(/\s+/g, '_'), label.replace(/\s+/g, '')].forEach((v) => { set.add(v); set.add(v.toLowerCase()); });
+    return [...set];
+  }
+
+  /* One entry per photo number, sorted numerically (jpg > jpeg > png > webp if a number exists twice). */
+  function normalise(entries, base) {
+    const rank = (f) => CONFIG.exts.indexOf(f.split('.').pop().toLowerCase());
+    const byNum = new Map();
+    for (const e of entries) {
+      const file = String(e.file), name = file.split('/').pop(), m = FILE_RE.exec(name);
+      if (!m) continue;
+      const n = parseInt(m[1], 10);
+      const src = e.src || (isAbs(file) ? file : file.includes('/') ? CONFIG.dir + encPath(file) : base + encodeURIComponent(file));
+      const cur = byNum.get(n);
+      if (!cur || rank(name) < rank(cur.file)) byNum.set(n, { n, file: name, src, ar: e.ar || 0 });
+    }
+    return [...byNum.values()].sort((a, b) => a.n - b.n);
+  }
+
+  async function listing(base) {
+    try {
+      const r = await fetch(base, { cache: 'no-cache' });
+      if (!r.ok || !/html/i.test(r.headers.get('content-type') || '')) return null;
+      const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
+      const files = [...doc.querySelectorAll('a[href]')].map((a) => {
+        try { return decodeURIComponent(a.getAttribute('href').split(/[?#]/)[0].split('/').filter(Boolean).pop() || ''); } catch { return ''; }
+      });
+      const out = normalise(files.map((file) => ({ file })), base);
+      return out.length ? out : null;
+    } catch { return null; }
+  }
+
+  let globalMan;
+  const loadGlobal = () => globalMan || (globalMan = fetch(CONFIG.dir + CONFIG.manifest, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+  const nk = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
+  const toEntries = (v) => (Array.isArray(v) ? v : (v && (v.images || v.files || v.items)) || []).map((x) => (typeof x === 'string' ? { file: x } : x)).filter((x) => x && x.file);
+
+  async function fromManifest(cat, bases) {
+    const g = await loadGlobal();
+    if (g && typeof g === 'object' && !Array.isArray(g)) {
+      const root = g.categories || g.folders || g;
+      const key = Object.keys(root).find((k) => nk(k) === nk(cat.label));
+      if (key) {
+        const base = CONFIG.dir + encodeURIComponent(key) + '/';
+        const out = normalise(toEntries(root[key]), base);
+        if (out.length) return { items: out, base };
+      }
+    }
+    const per = await Promise.all(bases.map(async (b) => {
+      try {
+        const r = await fetch(b + CONFIG.manifest, { cache: 'no-cache' });
+        if (!r.ok) return null;
+        const out = normalise(toEntries(await r.json()), b);
+        return out.length ? { items: out, base: b } : null;
+      } catch { return null; }
+    }));
+    return per.find(Boolean) || null;
+  }
+
+  /* Ask for start.*, start+1.* … (every supported extension, tried in parallel) until `gap` numbers in a row are missing.
+     `known` (optional) maps numbers already listed in a manifest, so they count as hits without being requested again. */
+  async function probeFrom(base, start, hint, gap, known) {
+    const variants = [...CONFIG.exts, ...['jpg', 'jpeg', 'png', 'webp'].map((e) => e.toUpperCase())];
+    let last = hint || null;                                          // try the extension that worked last first
+    const one = async (n) => {
+      if (known && known.has(n)) return known.get(n);
+      const order = last ? [last, ...variants.filter((v) => v !== last)] : variants;
+      const res = await Promise.all(order.map((ext) => probeImg(`${base}${n}.${ext}`)));
+      const i = res.findIndex(Boolean);
+      if (i < 0) return null;
+      last = order[i];
+      return { n, file: `${n}.${order[i]}`, src: `${base}${n}.${order[i]}`, ar: res[i].w / res[i].h };
+    };
+    const found = []; let miss = 0, n = start;
+    while (miss < gap && n <= CONFIG.probeMax) {
+      const batch = await Promise.all(Array.from({ length: gap }, (_, k) => one(n + k)));
+      for (const hit of batch) { if (hit) { found.push(hit); miss = 0; } else if (++miss >= gap) break; }
+      n += gap;
+    }
+    return found;
+  }
+
+  async function discover(cat) {
+    const bases = folderVariants(cat.label).map((f) => CONFIG.dir + encodeURIComponent(f) + '/');
+    const lists = await Promise.all(bases.map(listing));
+    const live = lists.find(Boolean);
+    if (live) return live;
+
+    const man = await fromManifest(cat, bases);
+    if (man) {                                                         // manifest + probing, so photos added later (any number / extension) are still found
+      const known = new Map(man.items.map((e) => [e.n, e]));
+      const found = await probeFrom(man.base, 1, man.items[0].file.split('.').pop(), CONFIG.probeGap, known);
+      return normalise([...man.items, ...found], man.base);
+    }
+
+    const seeds = await Promise.all(bases.map(async (b) => ({ b, hit: (await probeFrom(b, 1, null, 2))[0] })));
+    const seed = seeds.find((s) => s.hit);
+    if (!seed) return [];
+    return normalise(await probeFrom(seed.b, 1, seed.hit.file.split('.').pop(), CONFIG.probeGap), seed.b);
+  }
+
+  /* =====================================================================
+     LAYOUT ENGINE — justified editorial rows
+     Every row is stretched to the full grid width and every photo keeps its own
+     aspect ratio, so edges align perfectly with no gaps or empty corners.
+     A small dynamic-programming pass picks the row breaks that keep row heights
+     closest to a comfortable target, which mixes portrait / landscape / square
+     photos into a balanced composition.
+     ===================================================================== */
+  /* LAYOUT-START */
+  function metrics(W) {
+    const mobile = W < 560, tablet = W < 900;
+    const target = mobile ? W * 0.62 : tablet ? W * 0.27 : Math.min(300, Math.max(190, W * 0.225));
+    return { g: mobile ? 8 : tablet ? 10 : 12, kmax: mobile ? 2 : 3, target, maxH: target * 1.75, batch: 5 };
+  }
+
+  function partition(ars, W, m) {
+    const n = ars.length, dp = Array(n + 1).fill(1e9), from = Array(n + 1).fill(1);
+    dp[0] = 0;
+    for (let i = 1; i <= n; i++) {
+      for (let k = 1; k <= Math.min(m.kmax, i); k++) {
+        let sum = 0;
+        for (let j = i - k; j < i; j++) sum += ars[j];
+        const h = (W - m.g * (k - 1)) / sum;
+        let c = Math.pow((h - m.target) / m.target, 2);
+        if (h > m.maxH) c += 2 + (h - m.maxH) / m.target;
+        if (h < m.target * 0.55) c += 1;
+        if (k === 1) c += 0.25;
+        if (dp[i - k] + c < dp[i]) { dp[i] = dp[i - k] + c; from[i] = k; }
+      }
+    }
+    const rows = [];
+    for (let i = n; i > 0; i -= from[i]) rows.unshift(from[i]);
+    return rows;
+  }
+
+  /* batches: array of arrays of {ar}. Earlier batches never move when a new one is appended. */
+  function computeLayout(batches, W) {
+    const m = metrics(W), pos = [];
+    let y = 0;
+    batches.forEach((batch) => {
+      const ars = batch.map((it) => Math.min(2.8, Math.max(0.5, it.ar || 1.5)));
+      let idx = 0;
+      partition(ars, W, m).forEach((k) => {
+        const rs = ars.slice(idx, idx + k), sum = rs.reduce((a, b) => a + b, 0);
+        const fit = (W - m.g * (k - 1)) / sum, h = Math.min(fit, m.maxH), clamped = h < fit - 0.5, hr = Math.round(h);
+        let x = clamped ? (W - (sum * h + m.g * (k - 1))) / 2 : 0;
+        rs.forEach((a, j) => {
+          const xr = Math.round(x), wr = (!clamped && j === k - 1) ? Math.round(W) - xr : Math.round(a * h);
+          pos.push({ x: xr, y, w: wr, h: hr });
+          x += a * h + m.g;
+        });
+        y += hr + m.g; idx += k;
+      });
+    });
+    return { pos, height: Math.max(0, y - m.g), m };
+  }
+  /* LAYOUT-END */
+
+  /* =====================================================================
+     STATE + DOM
+     ===================================================================== */
+  const grid = $('grid'), track = $('track'), filters = $('filters'), thumb = $('thumb'), face = $('face');
+  const more = $('more'), moreBtn = $('moreBtn'), live = $('live');
+
+  const cats = CATEGORIES.map((c, i) => ({ ...c, i, items: [], cursor: 0, loaded: false, ready: null }));
+  let active = -1, token = 0;
+  let tiles = [], batches = [], skTiles = [], emptyEl = null;
+
+  track.insertAdjacentHTML('beforeend', cats.map((c) =>
+    `<button class="gl-tab" type="button" role="tab" id="gl-tab-${c.i}" data-i="${c.i}" aria-selected="false" aria-controls="grid" tabindex="-1"><span>${esc(c.label)}</span></button>`
+  ).join(''));
+  const tabs = [...track.querySelectorAll('.gl-tab')];
+
+  const gridW = () => grid.clientWidth || 1000;
+  const place = (el, p) => { if (!p) return; el.style.left = p.x + 'px'; el.style.top = p.y + 'px'; el.style.width = p.w + 'px'; el.style.height = p.h + 'px'; };
+
+  function applyLayout() {
+    const W = grid.clientWidth;
+    if (!W) return;
+    if (tiles.length) {
+      const { pos, height } = computeLayout(batches, W);
+      tiles.forEach((t, i) => place(t.el, pos[i]));
+      grid.style.height = height + 'px';
+    }
+    if (skTiles.length) {
+      const { pos, height } = computeLayout([skTiles.map((s) => ({ ar: s.ar }))], W);
+      skTiles.forEach((s, i) => place(s.el, pos[i]));
+      if (!tiles.length) grid.style.height = height + 'px';
+    }
+  }
+
+  /* ---------- animated active indicator ---------- */
+  let thumbW = 0;
+  function moveThumb(animate) {
+    const t = tabs[active];
+    if (!t) return;
+    const x = t.offsetLeft, w = t.offsetWidth;
+    if (animate && thumbW && !RM.matches && thumb.animate) {
+      const tr = track.getBoundingClientRect(), r = thumb.getBoundingClientRect();     // start from where the indicator visually is
+      thumb.animate([
+        { transform: `translateX(${r.left - tr.left}px)`, width: r.width + 'px' },
+        { transform: `translateX(${x}px)`, width: w + 'px' }
+      ], { duration: 640, easing: 'cubic-bezier(.62,.02,.18,1.06)' });
+      face.animate([
+        { transform: 'perspective(520px) rotateX(0deg) scaleY(1)' },
+        { transform: 'perspective(520px) rotateX(-64deg) scaleY(.94)', offset: 0.42 },
+        { transform: 'perspective(520px) rotateX(0deg) scaleY(1)' }
+      ], { duration: 640, easing: 'ease-in-out' });
+    }
+    thumb.style.transform = `translateX(${x}px)`;
+    thumb.style.width = w + 'px';
+    thumbW = w;
+    if (animate && filters.scrollWidth > filters.clientWidth + 1) {
+      filters.scrollTo({ left: Math.max(0, x + 6 - (filters.clientWidth - w) / 2), behavior: RM.matches ? 'auto' : 'smooth' });
+    }
+  }
+
+  function setCount(cat) {
+    const t = tabs[cat.i];
+    t.setAttribute('aria-label', cat.items.length ? `${cat.label}, ${cat.items.length} photographs` : cat.label);
+    requestAnimationFrame(() => moveThumb(false));
+  }
+
+  /* ---------- tiles ---------- */
+  const EXPAND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>';
+
+  function makeTile(cat, item, eager) {
+    const idx = cat.items.indexOf(item);
+    const el = document.createElement('figure');
+    el.className = 'gl-tile';
+    el.innerHTML =
+      `<button class="gl-tile-in" type="button" aria-label="Open photograph ${idx + 1} of ${cat.items.length}, ${esc(cat.label)}">` +
+      `<img src="${esc(item.src)}" alt="${esc(cat.label)} — TMU campus photograph ${idx + 1}" decoding="async" ${eager ? '' : 'loading="lazy"'} draggable="false">` +
+      `<span class="gl-cap"><i class="gl-ex">${EXPAND}</i></span></button>`;
+    const inner = el.querySelector('.gl-tile-in'), img = el.querySelector('img');
+    const ready = () => el.classList.add('gl-ready');
+    if (img.complete && img.naturalWidth) ready();
+    else { img.addEventListener('load', ready, { once: true }); img.addEventListener('error', ready, { once: true }); }
+    inner.addEventListener('click', () => openLB(cat, cat.items.indexOf(item), inner));
+    return { el, inner, item, anim: null };
+  }
+
+  function showSkeleton() {
+    if (skTiles.length) return;
+    const n = metrics(gridW()).batch;
+    skTiles = [1.5, 1.5, 0.8, 1.5, 1.5, 1.2].slice(0, n).map((ar) => {
+      const el = document.createElement('figure');
+      el.className = 'gl-tile gl-sk';
+      el.setAttribute('aria-hidden', 'true');
+      el.innerHTML = '<span class="gl-tile-in"></span>';
+      grid.append(el);
+      return { el, ar };
+    });
+    applyLayout();
+  }
+  function clearSkeleton(fade) {
+    const old = skTiles; skTiles = [];
+    old.forEach((s) => {
+      if (fade && !RM.matches && s.el.animate) s.el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: 'forwards' }).finished.then(() => s.el.remove()).catch(() => s.el.remove());
+      else s.el.remove();
+    });
+  }
+
+  /* ---------- batches ---------- */
+  async function takeBatch(cat) {
+    const size = metrics(gridW()).batch;
+    const out = []; let p = cat.cursor;
+    while (out.length < size && p < cat.items.length) {
+      const slice = cat.items.slice(p, p + (size - out.length));
+      const ok = await Promise.all(slice.map(async (it) => {
+        if (it.ar) return true;
+        const d = await probeImg(it.src);
+        if (d) it.ar = d.w / d.h;
+        return !!d;
+      }));
+      slice.forEach((it, k) => { if (ok[k]) out.push(it); else it.bad = true; });
+      p += slice.length;
+    }
+    cat.items = cat.items.filter((it) => !it.bad);                        // broken files are skipped, never blank cards
+    cat.cursor += out.length;
+    return out;
+  }
+
+  /* Reveal tiles. mode 'flip' = category switch, 'rise' = first load / See More. */
+  function enter(cat, batch, { mode, dir = 1, delay = 0 }) {
+    const eager = batches.length === 0;
+    batches.push(batch);
+    const created = batch.map((it) => makeTile(cat, it, eager));
+    created.forEach((t) => grid.append(t.el));
+    tiles.push(...created);
+    applyLayout();
+    if (RM.matches) return created;
+    created.forEach((t, j) => {
+      const order = mode === 'flip' && dir < 0 ? created.length - 1 - j : j;
+      const kf = mode === 'flip'
+        ? [{ opacity: 0, transform: `perspective(1100px) translateX(${dir * 30}px) rotateY(${dir * 74}deg) scale(.94)` },
+           { opacity: 1, transform: 'perspective(1100px) translateX(0px) rotateY(0deg) scale(1)' }]
+        : [{ opacity: 0, transform: 'perspective(1100px) translateY(36px) rotateX(-12deg) scale(.95)' },
+           { opacity: 1, transform: 'perspective(1100px) translateY(0px) rotateX(0deg) scale(1)' }];
+      t.anim = t.inner.animate(kf, { duration: mode === 'flip' ? 820 : 720, delay: delay + order * 70, easing: EASE, fill: 'backwards' });
+      t.anim.finished.then(() => { t.anim = null; }).catch(() => {});
+    });
+    return created;
+  }
+
+  /* Move the current tiles into a "leaving" state and flip them away. Returns total animation time (ms). */
+  function leave(dir) {
+    const old = tiles; tiles = []; batches = [];
+    if (emptyEl) { emptyEl.remove(); emptyEl = null; }
+    if (!old.length) return 0;
+    if (RM.matches) { old.forEach((t) => t.el.remove()); return 0; }
+    old.forEach((t, j) => {
+      if (t.anim) { t.anim.cancel(); t.anim = null; }
+      t.el.classList.add('gl-leaving');
+      const order = dir < 0 ? old.length - 1 - j : j;
+      const a = t.inner.animate([
+        { opacity: 1, transform: 'perspective(1100px) translateX(0px) rotateY(0deg) scale(1)' },
+        { opacity: 0, transform: `perspective(1100px) translateX(${-dir * 26}px) rotateY(${-dir * 72}deg) scale(.94)` }
+      ], { duration: 420, delay: order * 42, easing: 'cubic-bezier(.5,0,.75,.35)', fill: 'forwards' });
+      a.finished.then(() => t.el.remove()).catch(() => t.el.remove());
+    });
+    return 420 + (old.length - 1) * 42;
+  }
+
+  /* ---------- See More ---------- */
+  function updateMore() {
+    const cat = cats[active];
+    if (!cat) return;
+    const total = cat.items.length, left = total - cat.cursor;
+    more.classList.toggle('gl-off', left <= 0);
+    moreBtn.disabled = left <= 0;
+  }
+
+  let moreBusy = false;
+  async function revealMore() {
+    const cat = cats[active];
+    if (moreBusy || !cat || cat.cursor >= cat.items.length) return;
+    moreBusy = true; moreBtn.classList.add('gl-busy'); moreBtn.setAttribute('aria-busy', 'true');
+    const my = token;
+    const batch = await takeBatch(cat);
+    moreBusy = false; moreBtn.classList.remove('gl-busy'); moreBtn.removeAttribute('aria-busy');
+    if (my !== token) return;
+    if (batch.length) {
+      const created = enter(cat, batch, { mode: 'rise' });
+      const first = created[0];
+      first.inner.focus({ preventScroll: true });
+      const r = first.el.getBoundingClientRect();
+      if (r.top > innerHeight * 0.62 || r.top < 0) scrollBy({ top: r.top - innerHeight * 0.3, behavior: RM.matches ? 'auto' : 'smooth' });
+      live.textContent = `${cat.label}: showing ${cat.cursor} of ${cat.items.length} photographs.`;
+    }
+    updateMore();
+  }
+  moreBtn.addEventListener('click', revealMore);
+
+  /* ---------- switching categories ---------- */
+  async function activate(ci) {
+    if (ci === active) return;
+    const my = ++token, prev = active, cat = cats[ci];
+    active = ci;
+    tabs.forEach((t, i) => { t.setAttribute('aria-selected', String(i === ci)); t.tabIndex = i === ci ? 0 : -1; });
+    grid.setAttribute('aria-labelledby', `gl-tab-${ci}`);
+    moveThumb(prev >= 0);
+
+    const dir = prev < 0 ? 1 : Math.sign(ci - prev) || 1;
+    const t0 = performance.now(), outMs = leave(dir);
+    more.classList.add('gl-off');
+    if (!cat.loaded) showSkeleton();
+    await cat.ready;
+    if (my !== token) return;
+
+    cat.cursor = 0;                                                       // every visit starts with the first 5–6 photos
+    const batch = await takeBatch(cat);
+    if (my !== token) return;
+
+    clearSkeleton(true);
+    if (!batch.length) {
+      emptyEl = document.createElement('p');
+      emptyEl.className = 'gl-empty-note';
+      emptyEl.textContent = `Photographs for ${cat.label} will appear here once they are added to ${CONFIG.dir}${cat.label}/ (1.jpg, 2.jpg …).`;
+      grid.append(emptyEl);
+      grid.style.height = '240px';
+      updateMore();
+      return;
+    }
+    const wait = Math.max(0, outMs * 0.55 - (performance.now() - t0));      // new photos start while the last old ones are still turning away
+    enter(cat, batch, { mode: prev < 0 ? 'rise' : 'flip', dir, delay: wait });
+    updateMore();
+    live.textContent = `${cat.label}: showing ${cat.cursor} of ${cat.items.length} photographs.`;
+  }
+
+  tabs.forEach((t) => t.addEventListener('click', () => activate(+t.dataset.i)));
+  track.addEventListener('keydown', (e) => {
+    const k = e.key, i = active;
+    let n = -1;
+    if (k === 'ArrowRight') n = (i + 1) % tabs.length;
+    else if (k === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+    else if (k === 'Home') n = 0;
+    else if (k === 'End') n = tabs.length - 1;
+    if (n < 0) return;
+    e.preventDefault(); tabs[n].focus(); activate(n);
+  });
+
+  let lastW = 0;
+  new ResizeObserver(() => { const w = grid.clientWidth; if (w !== lastW) { lastW = w; applyLayout(); moveThumb(false); } }).observe(grid);
+  new ResizeObserver(() => moveThumb(false)).observe(track);
+
+  /* =====================================================================
+     LIGHTBOX
+     ===================================================================== */
+  const lb = { el: $('lb'), stage: $('lbStage'), bg: $('lbBg'), count: $('lbCount'), cat: $('lbCat'), prev: $('lbPrev'), next: $('lbNext'), close: $('lbClose'), spin: $('lbSpin') };
+  let lbOpen = false, lbCat = null, lbIdx = 0, lbCur = null, lbSeq = 0, lbOpener = null, lbMoved = false, spinT = 0;
+
+  function lockScroll(on) {
+    const root = document.documentElement;
+    if (on) { const sw = innerWidth - root.clientWidth; root.classList.add('gl-lock'); if (sw > 0) root.style.paddingRight = sw + 'px'; }
+    else { root.classList.remove('gl-lock'); root.style.paddingRight = ''; }
+  }
+
+  function openLB(cat, idx, opener) {
+    lbCat = cat; lbOpener = opener; lbOpen = true;
+    lockScroll(true);
+    lb.el.classList.add('gl-open'); lb.el.setAttribute('aria-hidden', 'false');
+    lb.cat.textContent = cat.label;
+    showLB(idx, 0);
+    lb.close.focus({ preventScroll: true });
+  }
+
+  function closeLB() {
+    if (!lbOpen) return;
+    lbOpen = false; lbSeq++;
+    lb.el.classList.remove('gl-open'); lb.el.setAttribute('aria-hidden', 'true');
+    lockScroll(false);
+    clearTimeout(spinT); lb.spin.classList.remove('gl-on');
+    if (lbOpener && lbOpener.isConnected) lbOpener.focus({ preventScroll: true });
+    setTimeout(() => { if (!lbOpen) { lb.stage.textContent = ''; lbCur = null; lb.bg.removeAttribute('src'); } }, 520);
+  }
+
+  async function showLB(i, dir) {
+    const items = lbCat.items, n = items.length;
+    if (!n) return;
+    i = ((i % n) + n) % n; lbIdx = i;
+    const seq = ++lbSeq, it = items[i];
+    lb.count.textContent = `${pad(i + 1)} / ${pad(n)}`;
+    clearTimeout(spinT); spinT = setTimeout(() => lb.spin.classList.add('gl-on'), 220);
+
+    const ok = !!(await probeImg(it.src));
+    if (seq !== lbSeq) return;
+    clearTimeout(spinT); lb.spin.classList.remove('gl-on');
+
+    let el;
+    if (ok) {
+      el = new Image();
+      el.className = 'gl-lb-img'; el.alt = `${lbCat.label} — TMU campus photograph ${i + 1} of ${n}`; el.draggable = false; el.decoding = 'async';
+      el.src = it.src;
+      try { await el.decode(); } catch { /* shown regardless */ }
+      if (seq !== lbSeq) return;
+      lb.bg.src = it.src;
+    } else {
+      el = document.createElement('p'); el.className = 'gl-lb-err'; el.textContent = 'This photograph could not be loaded.';
+    }
+
+    const old = lbCur; lbCur = el;
+    lb.stage.append(el);
+    if (RM.matches || !el.animate) { if (old) old.remove(); }
+    else {
+      el.animate(dir
+        ? [{ opacity: 0, transform: `translateX(${dir * 70}px) scale(.97)` }, { opacity: 1, transform: 'translateX(0) scale(1)' }]
+        : [{ opacity: 0, transform: 'translateY(18px) scale(.94)' }, { opacity: 1, transform: 'translateY(0) scale(1)' }],
+        { duration: 520, easing: EASE });
+      if (old) {
+        const from = old.style.transform || 'translateX(0) scale(1)';
+        old.style.transform = '';
+        old.animate([{ opacity: 1, transform: from }, { opacity: 0, transform: `translateX(${-(dir || 1) * 70}px) scale(.97)` }],
+          { duration: 380, easing: EASE, fill: 'forwards' }).finished.then(() => old.remove()).catch(() => old.remove());
+      }
+    }
+    [i + 1, i - 1].forEach((k) => { const nb = items[((k % n) + n) % n]; if (nb) probeImg(nb.src); });   // warm the neighbours
+  }
+
+  const go = (d) => { if (lbOpen && lbCat.items.length > 1) showLB(lbIdx + d, d); };
+  lb.prev.addEventListener('click', () => go(-1));
+  lb.next.addEventListener('click', () => go(1));
+  lb.close.addEventListener('click', closeLB);
+  lb.stage.addEventListener('click', (e) => { if (lbMoved) { lbMoved = false; return; } if (e.target === lb.stage) closeLB(); });
+  lb.el.addEventListener('click', (e) => { if (e.target === lb.el) closeLB(); });
+
+  document.addEventListener('keydown', (e) => {
+    if (!lbOpen) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeLB(); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+    else if (e.key === 'Home') { e.preventDefault(); showLB(0, -1); }
+    else if (e.key === 'End') { e.preventDefault(); showLB(lbCat.items.length - 1, 1); }
+    else if (e.key === 'Tab') {
+      const f = [lb.close, lb.prev, lb.next], i = f.indexOf(document.activeElement);
+      e.preventDefault();
+      f[e.shiftKey ? (i <= 0 ? f.length - 1 : i - 1) : (i === -1 || i === f.length - 1 ? 0 : i + 1)].focus();
+    }
+  });
+
+  /* touch / mouse swipe: the photo follows the finger, then slides to the neighbour */
+  let sx = 0, sy = 0, dragging = false, down = false;
+  lb.stage.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    down = true; dragging = false; lbMoved = false; sx = e.clientX; sy = e.clientY;
+  });
+  lb.stage.addEventListener('pointermove', (e) => {
+    if (!down || !lbCur) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (!dragging && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) { dragging = true; lbMoved = true; try { lb.stage.setPointerCapture(e.pointerId); } catch {} }
+    if (dragging) { lbCur.style.transition = 'none'; lbCur.style.transform = `translateX(${dx}px)`; }
+  });
+  const endDrag = (e) => {
+    if (!down) return;
+    down = false;
+    if (!dragging) return;
+    dragging = false;
+    const dx = e.clientX - sx;
+    if (Math.abs(dx) > 70 && lbCat.items.length > 1) go(dx < 0 ? 1 : -1);
+    else if (lbCur) { lbCur.style.transition = 'transform .35s ' + EASE; lbCur.style.transform = ''; }
+  };
+  lb.stage.addEventListener('pointerup', endDrag);
+  lb.stage.addEventListener('pointercancel', endDrag);
+
+  /* =====================================================================
+     START — discover every category folder in parallel, show the first one immediately
+     ===================================================================== */
+  cats.forEach((c) => {
+    c.ready = discover(c).then((list) => { c.items = list; }).catch(() => { c.items = []; }).then(() => { c.loaded = true; setCount(c); });
+  });
+  activate(0);
+})();
+
+/* ================= FAQ ACCORDION (05) – self-contained ================= */
+(() => {
+      'use strict';
+      const root = document.querySelector('[data-faq]');
+      if (!root) return;
+      const items = [...root.querySelectorAll('.faq-item')];
+      const btns = items.map((i) => i.querySelector('.faq-q'));
+      const aside = root.querySelector('.faq-aside');
+      const segs = [...root.querySelectorAll('.faq-segs i')];
+      const list = root.querySelector('.faq-list');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let open = -1, touched = false;
+
+      root.classList.add('faq-js');
+
+      const sync = (i) => {                       // keep the side card in step with the open question
+        aside.style.setProperty('--idx', i);
+        segs.forEach((s, k) => s.classList.toggle('is-on', k <= i));
+      };
+      const set = (i, on) => {
+        items[i].classList.toggle('is-open', on);
+        btns[i].setAttribute('aria-expanded', String(on));
+      };
+      const toggle = (i, user) => {
+        if (user) touched = true;
+        const closing = open === i;
+        if (open > -1) set(open, false);
+        open = closing ? -1 : i;
+        if (!closing) { set(i, true); sync(i); }
+        aside.classList.toggle('is-idle', open === -1);
+        if (!closing && user) {                   // stacked (mobile) layout: bring the opened row back into view if needed
+          setTimeout(() => {
+            const top = btns[i].getBoundingClientRect().top;
+            if (top < 16) window.scrollTo({ top: window.scrollY + top - 96, behavior: reduce.matches ? 'auto' : 'smooth' });
+          }, reduce.matches ? 0 : 660);
+        }
+      };
+      sync(0);
+
+      btns.forEach((b, i) => {
+        b.addEventListener('click', () => toggle(i, true));
+        b.addEventListener('keydown', (e) => {    // WAI-ARIA accordion keyboard pattern
+          const n = btns.length;
+          const to = { ArrowDown: (i + 1) % n, ArrowUp: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+          if (to === undefined) return;
+          e.preventDefault();
+          btns[to].focus();
+        });
+      });
+
+      // Cursor-following glow on rows (fine pointers only, one write per frame)
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        let raf = 0, p = null;
+        list.addEventListener('pointermove', (e) => {
+          const it = e.target.closest('.faq-item');
+          if (!it) return;
+          p = { it, x: e.clientX, y: e.clientY };
+          raf = raf || requestAnimationFrame(() => {
+            const r = p.it.getBoundingClientRect();
+            p.it.style.setProperty('--mx', (p.x - r.left) + 'px');
+            p.it.style.setProperty('--my', (p.y - r.top) + 'px');
+            raf = 0;
+          });
+        }, { passive: true });
+      }
+
+      // Entrance choreography + pause decorative motion when off-screen
+      const enter = () => {
+        if (root.classList.contains('is-in')) return;
+        root.classList.add('is-in');
+        if (!touched) setTimeout(() => { if (!touched && open === -1) toggle(0, false); }, reduce.matches ? 0 : 1100);
+      };
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((es) => es.forEach((e) => {
+          root.classList.toggle('is-live', e.isIntersecting);
+          if (e.isIntersecting) enter();
+        }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }).observe(root);
+      } else { root.classList.add('is-live'); enter(); }
+    })();

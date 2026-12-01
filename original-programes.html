@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffc400">
+  <title>All Programmes | TMU Admissions 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+:root {
+  color-scheme: light;
+  --navy: #071d50;
+  --blue: #103d83;
+  --yellow: #ffd044;
+  --ink: #172444;
+  --muted: #6b7180;
+  --paper: #f8f7f2;
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  color: var(--ink);
+  background: radial-gradient(ellipse at 0 42%, #ffe9a32b, transparent 48%), var(--paper);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #9c6c00;
+  outline-offset: 4px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.content-section {
+  width: min(calc(100% - 80px), 1280px);
+  margin-inline: auto;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 48px;
+  margin-bottom: 40px;
+}
+
+.section-eyebrow {
+  margin: 0 0 18px;
+  color: #8b752f;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.section-heading h2 {
+  margin: 0;
+  color: var(--navy);
+  font-size: clamp(34px, 3.5vw, 49px);
+  line-height: 1.06;
+  font-weight: 600;
+  letter-spacing: -.05em;
+}
+
+.section-heading h2>span {
+  color: #7b89a0;
+}
+
+.section-heading>p {
+  max-width: 350px;
+  margin: 0 0 3px;
+  color: #738096;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.questions-list details p a,
+.text-button {
+  color: #324f73;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.text-button {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+}
+
+@media (max-width: 960px) {
+  .content-section {
+      width: min(calc(100% - 48px), 680px);
+    }
+  .section-heading {
+      gap: 30px;
+    }
+  .section-heading>p {
+      max-width: 260px;
+      font-size: 12px;
+    }
+}
+
+@media (max-width: 600px) {
+  .content-section {
+      width: calc(100% - 32px);
+    }
+  .section-heading {
+      flex-direction: column;
+      align-items: start;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+  .section-eyebrow {
+      font-size: 8px;
+    }
+  .section-heading>p {
+      max-width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+      scroll-behavior: auto;
+    }
+  * {
+      animation: none !important;
+      transition: none !important;
+    }
+}
+
+.all-programmes-section {
+  padding-block: 78px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.catalogue-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 270px;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid #e0e5ed;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.catalogue-search {
+  position: relative;
+  min-width: 0;
+}
+
+.catalogue-search>svg {
+  position: absolute;
+  top: 50%;
+  left: 13px;
+  width: 17px;
+  height: 17px;
+  transform: translateY(-50%);
+  fill: none;
+  stroke: #8090a8;
+  stroke-width: 1.7;
+  pointer-events: none;
+}
+
+.catalogue-search input,
+.catalogue-college-filter select {
+  display: block;
+  width: 100%;
+  height: 41px;
+  min-width: 0;
+  padding: 0 12px;
+  border: 1px solid #e2e7ef;
+  border-radius: 5px;
+  color: #304d72;
+  background: #f5f7fa;
+  font-size: 12px;
+}
+
+.catalogue-search input {
+  padding-left: 39px;
+}
+
+.catalogue-search input::placeholder {
+  color: #8290a6;
+}
+
+.catalogue-search input:focus,
+.catalogue-college-filter select:focus {
+  outline: 2px solid #b8c8dd;
+  outline-offset: 1px;
+}
+
+.catalogue-filter-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-block: 21px;
+}
+
+.catalogue-levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.catalogue-levels button {
+  padding: 9px 14px;
+  border: 1px solid #dde3ec;
+  border-radius: 24px;
+  color: #7a879c;
+  background: transparent;
+  font-size: 10px;
+  transition: background .2s, color .2s;
+}
+
+.catalogue-levels button[aria-pressed="true"] {
+  border-color: var(--navy);
+  color: #fff;
+  background: var(--navy);
+}
+
+#programme-reset {
+  flex-shrink: 0;
+  font-size: 10px;
+}
+
+.catalogue-results {
+  margin: 0 0 17px;
+  color: #8a94a3;
+  font-size: 10px;
+}
+
+.catalogue-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.catalogue-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 204px;
+  padding: 21px;
+  border: 1px solid #e1e5eb;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.catalogue-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.catalogue-meta>span:first-child {
+  padding: 4px 7px;
+  border-radius: 3px;
+  color: #89713c;
+  background: #faf4e2;
+  font-size: 8px;
+}
+
+.catalogue-meta>span:last-child {
+  color: #a8b2c1;
+  font-size: 17px;
+}
+
+.catalogue-college {
+  margin: 19px 0 7px;
+  color: #8493a9;
+  font-size: 9px;
+}
+
+.catalogue-card h3 {
+  margin: 0 0 24px;
+  color: #203d62;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -.015em;
+  overflow-wrap: anywhere;
+}
+
+.catalogue-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid #edf0f5;
+}
+
+.catalogue-actions a {
+  color: #72849e;
+  font-size: 10px;
+  text-decoration: none;
+}
+
+.catalogue-actions a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.catalogue-actions button {
+  padding: 0;
+  border: 0;
+  color: #28466d;
+  background: transparent;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.catalogue-actions span {
+  margin-left: 7px;
+}
+
+.catalogue-empty {
+  padding: 38px 20px;
+  border: 1px dashed #ccd5e2;
+  border-radius: 9px;
+  color: #7a8ba5;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.catalogue-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 23px;
+  margin-top: 30px;
+}
+
+#programme-more {
+  padding: 12px 18px;
+  border: 1px solid #d6dfeb;
+  border-radius: 6px;
+  color: #3d587b;
+  background: #fff;
+  font-size: 11px;
+}
+
+#programme-more:hover {
+  background: #f0f4f9;
+}
+
+#programme-more>span {
+  margin-left: 15px;
+  font-size: 16px;
+}
+
+#programme-show-all {
+  font-size: 10px;
+}
+
+.catalogue-source-note {
+  margin: 24px 0 0;
+  color: #95a0af;
+  font-size: 9px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.catalogue-source-note a {
+  color: #6b7f9b;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 1100px) {
+  .catalogue-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 960px) {
+  .all-programmes-section {
+      padding-block: 58px;
+    }
+  .catalogue-toolbar {
+      grid-template-columns: minmax(0, 1fr) 200px;
+    }
+  .catalogue-filter-row {
+      align-items: start;
+    }
+  .catalogue-levels {
+      gap: 6px;
+    }
+  .catalogue-levels button {
+      font-size: 9px;
+      padding: 8px 11px;
+    }
+  #programme-reset {
+      margin-top: 8px;
+    }
+}
+
+@media (max-width: 600px) {
+  .all-programmes-section {
+      padding-block: 48px;
+    }
+  .catalogue-toolbar {
+      grid-template-columns: 1fr;
+      padding: 11px;
+      gap: 10px;
+    }
+  .catalogue-search input,
+  .catalogue-college-filter select {
+      font-size: 11px;
+    }
+  .catalogue-filter-row {
+      flex-direction: column;
+      gap: 10px;
+    }
+  .catalogue-levels {
+      gap: 5px;
+    }
+  .catalogue-levels button {
+      padding: 8px 9px;
+      font-size: 8px;
+    }
+  #programme-reset {
+      margin-top: 0;
+    }
+  .catalogue-grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+  .catalogue-card {
+      min-height: 190px;
+      padding: 19px;
+    }
+  .catalogue-card h3 {
+      font-size: 16px;
+    }
+  .catalogue-pagination {
+      flex-direction: column;
+      gap: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .catalogue-levels button {
+      transition: none;
+    }
+}
+  </style>
+</head>
+
+<body>
+  <main>
+    <section class="all-programmes-section content-section" id="programmes" aria-labelledby="programmes-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-eyebrow">03 / All programmes</p>
+          <h2 id="programmes-title">Your interests.<br><span>Your direction.</span></h2>
+        </div>
+        <p>Explore all 113 programmes in TMU’s published catalogue. Search by course, choose an academic area, or browse
+          by study level.</p>
+      </div>
+      <div class="catalogue-toolbar"><label class="catalogue-search"><svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5" />
+            <path d="m16 16 5 5" />
+          </svg><input type="search" id="programme-search" placeholder="Search programmes, subjects or colleges…"
+            aria-label="Search all programmes" autocomplete="off"></label><label class="catalogue-college-filter"><span
+            class="visually-hidden">Filter by academic area</span><select id="programme-college">
+            <option value="all">All academic areas</option>
+            <option value="medical-college-and-research-centre">Medical</option>
+            <option value="dental-college-and-research-centre">Dental</option>
+            <option value="college-of-nursing">Nursing</option>
+            <option value="college-of-pharmacy">Pharmacy</option>
+            <option value="college-of-paramedical-sciences">Paramedical</option>
+            <option value="department-of-physiotherapy">Physiotherapy</option>
+            <option value="tmimt-college-of-management">Management</option>
+            <option value="college-of-law-and-legal-studies">Law</option>
+            <option value="college-of-computing-sciences-and-it">Computer Science</option>
+            <option value="faculty-of-engineering">Engineering</option>
+            <option value="college-of-fine-arts">Fine Arts</option>
+            <option value="faculty-of-education">Education</option>
+            <option value="college-of-agriculture-sciences">Agriculture</option>
+            <option value="tmimt-college-of-physical-education">Physical Education</option>
+          </select></label></div>
+      <div class="catalogue-filter-row">
+        <div class="catalogue-levels" role="group" aria-label="Filter programmes by study level"><button type="button"
+            data-level="all" aria-pressed="true">All programmes</button><button type="button" data-level="UG"
+            aria-pressed="false">Undergraduate</button><button type="button" data-level="PG"
+            aria-pressed="false">Postgraduate</button><button type="button" data-level="Diploma"
+            aria-pressed="false">Diploma</button></div><button type="button" id="programme-reset"
+          class="text-button">Reset filters</button>
+      </div>
+      <p id="programme-results" class="catalogue-results" role="status" aria-live="polite">Showing 12 of 113 programmes
+      </p>
+      <div class="catalogue-grid" id="programme-catalogue">
+        <article class="catalogue-card">
+          <div class="catalogue-meta"><span>Undergraduate</span><span aria-hidden="true">↗</span></div>
+          <p class="catalogue-college">Medical</p>
+          <h3>MBBS (Bachelor of Medicine, Bachelor of Surgery)</h3>
+          <div class="catalogue-actions"><a href="https://www.tmu.ac.in/programme/mbbs" target="_blank"
+              rel="noopener">Course details <span aria-hidden="true">↗</span></a><button type="button"
+              data-programme-id="173"
+              aria-label="Enquire about MBBS (Bachelor of Medicine, Bachelor of Surgery)">Enquire <span
+                aria-hidden="true">→</span></button></div>
+        </article>
+        <article class="catalogue-card">
+          <div class="catalogue-meta"><span>Undergraduate</span><span aria-hidden="true">↗</span></div>
+          <p class="catalogue-college">Dental</p>
+          <h3>BDS (Bachelor of Dental Surgery)</h3>
+          <div class="catalogue-actions"><a href="https://www.tmu.ac.in/programme/BDS-course-details" target="_blank"
+              rel="noopener">Course details <span aria-hidden="true">↗</span></a><button type="button"
+              data-programme-id="98" aria-label="Enquire about BDS (Bachelor of Dental Surgery)">Enquire <span
+                aria-hidden="true">→</span></button></div>
+        </article>
+        <article class="catalogue-card">
+          <div class="catalogue-meta"><span>Undergraduate</span><span aria-hidden="true">↗</span></div>
+          <p class="catalogue-college">Nursing</p>
+          <h3>BSc in Nursing</h3>
+          <div class="catalogue-actions"><a href="https://www.tmu.ac.in/programme/bsc-nursing" target="_blank"
+              rel="noopener">Course details <span aria-hidden="true">↗</span></a><button type="button"
+              data-programme-id="130" aria-label="Enquire about BSc in Nursing">Enquire <span
+                aria-hidden="true">→</span></button></div>
+        </article>
+        <article class="catalogue-card">
+          <div class="catalogue-meta"><span>Undergraduate</span><span aria-hidden="true">↗</span></div>
+          <p class="catalogue-college">Pharmacy</p>
+          <h3>BPharm (Bachelor of Pharmacy)</h3>
+          <div class="catalogue-actions"><a href="https://www.tmu.ac.in/programme/bachelor-of-pharmacy" target="_blank"
+              rel="noopener">Course details <span aria-hidden="true">↗</span></a><button type="button"
+              data-programme-id="195" aria-label="Enquire about BPharm (Bachelor of Pharmacy)">Enquire <span
+                aria-hidden="true">→</span></button></div>
+        </article>
+        <article class="catalogue-card">
+          <div class="catalogue-meta"><span>Diploma</span><span aria-hidden="true">↗</span></div>
+          <p class="catalogue-college">Paramedical</p>
+          <h3>Diploma in OT Technician</h3>
+          <div class="catalogue-actions"><a href="https://www.tmu.ac.in/programme/diploma-in-ot-technician"
+              target="_blank" rel="noopener">Course details <span aria-hidden="true">↗</span></a><button type="button"
+              data-programme-id="222" aria-label="Enquire about Diploma in OT Technician">Enquire <span
+                aria-hidden="true">→</span></button></div>
+        </article>
+        <article class="catalogue-card">
+          <div class="catalogue-meta"><span>Undergraduate</span><span aria-hidden="true">↗</span></div>
+          <p class="catalogue-college">Physiotherapy</p>
+          <h3>Bachelor of Physiotherapy (BPT)</h3>
+          <div class="catalogue-actions"><a href="https://www.tmu.ac.in/programme/bachelor-of-physiotherapy-programme"
+              target="_blank" rel="noopener">Course details <span aria-hidden="true">↗</span></a><button type="button"
+              data-programme-id="46" aria-label="Enquire about Bachelor of Physiotherapy (BPT)">Enquire <span
+                aria-hidden="true">→</span></button></div>
+        </article>
+        <article class="catalogue-card">
+          <div class="catalogue-meta"><span>Undergraduate</span><span aria-hidden="true">↗</span></div>
+          <p class="catalogue-college">Management</p>
+          <h3>B.Com (Honours / Honours with Research)</h3>
+          <div class="catalogue-actions"><a href="https://www.tmu.ac.in/programme/bcom-honours" target="_blank"
+              rel="noopener">Course details <span aria-hidden="true">↗</span></a><button type="button"
+              data-programme-id="211" aria-label="Enquire about B.Com (Honours / Honours with Research)">Enquire <span
+                aria-hidden="true">→</span></button></div>
+        </article>
+        <article class="catalogue-card">
+          <div class="catalogue-meta"><span>Undergraduate</span><span aria-hidden="true">↗</span></div>
+          <p class="catalogue-college">Law</p>
+          <h3>BA LLB (Hons)</h3>
+          <div class="catalogue-actions"><a href="https://www.tmu.ac.in/programme/ba-llb-hons-programme" target="_blank"
+              rel="noopener">Course details <span aria-hidden="true">↗</span></a><button type="button"
+              data-programme-id="66" aria-label="Enquire about BA LLB (Hons)">Enquire <span
+                aria-hidden="true">→</span></button></div>
+        </article>
+        <article class="catalogue-card">
+          <div class="catalogue-meta"><span>Undergraduate</span><span aria-hidden="true">↗</span></div>
+          <p class="catalogue-college">Computer Science</p>
+          <h3>BTech Computer Science &amp; Engineering</h3>
+          <div class="catalogue-actions"><a
+              href="https://www.tmu.ac.in/programme/b-tech-in-computer-science-and-engineering" target="_blank"
+              rel="noopener">Course details <span aria-hidden="true">↗</span></a><button type="button"
+              data-programme-id="153" aria-label="Enquire about BTech Computer Science &amp; Engineering">Enquire <span
+                aria-hidden="true">→</span></button></div>
+        </article>
+        <article class="catalogue-card">
+          <div class="catalogue-meta"><span>Undergraduate</span><span aria-hidden="true">↗</span></div>
+          <p class="catalogue-college">Engineering</p>
+          <h3>BTech (AICTE Approved) in Computer Science &amp; Engineering</h3>
+          <div class="catalogue-actions"><a href="https://www.tmu.ac.in/programme/btech-cse" target="_blank"
+              rel="noopener">Course details <span aria-hidden="true">↗</span></a><button type="button"
+              data-programme-id="208"
+              aria-label="Enquire about BTech (AICTE Approved) in Computer Science &amp; Engineering">Enquire <span
+                aria-hidden="true">→</span></button></div>
+        </article>
+        <article class="catalogue-card">
+          <div class="catalogue-meta"><span>Undergraduate</span><span aria-hidden="true">↗</span></div>
+          <p class="catalogue-college">Fine Arts</p>
+          <h3>BFA (Honours / Honours with Research)</h3>
+          <div class="catalogue-actions"><a href="https://www.tmu.ac.in/programme/bachelor-of-fine-arts-programme"
+              target="_blank" rel="noopener">Course details <span aria-hidden="true">↗</span></a><button type="button"
+              data-programme-id="82" aria-label="Enquire about BFA  (Honours / Honours with Research)">Enquire <span
+                aria-hidden="true">→</span></button></div>
+        </article>
+        <article class="catalogue-card">
+          <div class="catalogue-meta"><span>Undergraduate</span><span aria-hidden="true">↗</span></div>
+          <p class="catalogue-college">Education</p>
+          <h3>B Ed (Bachelor of Education)</h3>
+          <div class="catalogue-actions"><a href="https://www.tmu.ac.in/programme/bachelor-of-education-b-ed"
+              target="_blank" rel="noopener">Course details <span aria-hidden="true">↗</span></a><button type="button"
+              data-programme-id="36" aria-label="Enquire about B Ed (Bachelor of Education)">Enquire <span
+                aria-hidden="true">→</span></button></div>
+        </article>
+      </div>
+      <p class="catalogue-empty" id="programme-empty" hidden>No programmes match your search. Try another subject or
+        reset the filters.</p>
+      <div class="catalogue-pagination"><button type="button" id="programme-more">Show more programmes <span
+            aria-hidden="true">+</span></button><button type="button" id="programme-show-all" class="text-button">Show
+          all 113 programmes</button></div>
+      <p class="catalogue-source-note">Programme availability and eligibility vary. Check the official course page for
+        current details. <a href="https://www.tmu.ac.in/#programmes" target="_blank" rel="noopener">View TMU’s catalogue
+          <span aria-hidden="true">↗</span></a></p>
+      <script id="programme-data"
+        type="application/json">{"source": "https://www.tmu.ac.in/programme-categories-new", "checkedOn": "2026-11-14", "categories": [{"id": "medical-college-and-research-centre", "name": "Medical", "programs": [{"id": 173, "title": "MBBS (Bachelor of Medicine, Bachelor of Surgery)", "level": "UG", "slug": "mbbs"}, {"id": 179, "title": "MD (Doctor of Medicine) in Radio-Diagnosis/Radiology", "level": "PG", "slug": "md-radio-diagnosis-radiology"}, {"id": 180, "title": "MD (Doctor of Medicine) in Dermatology, Venereology and Leprosy", "level": "PG", "slug": "md-dermatology-venereology-and-leprosy"}, {"id": 181, "title": "MD (Doctor of Medicine) in General Medicine", "level": "PG", "slug": "md-general-medicine"}, {"id": 182, "title": "MD (Doctor of Medicine) in Paediatrics", "level": "PG", "slug": "md-paediatrics"}, {"id": 184, "title": "MD (Doctor of Medicine) in Respiratory Medicine/TB & Chest", "level": "PG", "slug": "md-respiratory-medicine-tb-and-chest"}, {"id": 185, "title": "MD (Doctor of Medicine) in Psychiatry", "level": "PG", "slug": "md-psychiatry"}, {"id": 186, "title": "MD (Doctor of Medicine) in Anesthesiology", "level": "PG", "slug": "md-anesthesiology"}, {"id": 187, "title": "MD (Doctor of Medicine) in Pathology", "level": "PG", "slug": "md-pathology"}, {"id": 188, "title": "MD (Doctor of Medicine) in Biochemistry", "level": "PG", "slug": "md-biochemistry"}, {"id": 189, "title": "MD (Doctor of Medicine) in Microbiology", "level": "PG", "slug": "md-microbiology"}, {"id": 190, "title": "MD (Doctor of Medicine) in Community Medicine", "level": "PG", "slug": "md-community-medicine"}, {"id": 191, "title": "MD (Doctor of Medicine) in Pharmacology", "level": "PG", "slug": "md-pharmacology"}, {"id": 141, "title": "MSc Medical in Anatomy", "level": "PG", "slug": "MSc-Medical-in-Anatomy"}, {"id": 193, "title": "MD (Doctor of Medicine) in Physiology", "level": "PG", "slug": "md-physiology"}, {"id": 194, "title": "MD (Doctor of Medicine) in Forensic Medicine", "level": "PG", "slug": "md-forensic-medicine"}, {"id": 174, "title": "MS (Master of Science) in ENT/Oto-Rhinlaryngology", "level": "PG", "slug": "ms-ent-oto-rhinlaryngology"}, {"id": 175, "title": "MS (Master of Science) in General Surgery", "level": "PG", "slug": "ms-general-surgery"}, {"id": 176, "title": "MS (Master of Science) in Ophthalomology", "level": "PG", "slug": "ms-ophthalomology"}, {"id": 177, "title": "MS (Master of Science) in Orthopaedics", "level": "PG", "slug": "ms-orthopaedics"}, {"id": 178, "title": "MS (Master of Science) in Obstetrics and Gynaecology", "level": "PG", "slug": "ms-obstetrics-and-gynaecology"}, {"id": 146, "title": "MSc Medical in Pharmacology", "level": "PG", "slug": "MSc-Medical-in-Pharmacology"}, {"id": 192, "title": "MD (Doctor of Medicine) in Anatomy", "level": "PG", "slug": "md-anatomy"}, {"id": 143, "title": "MSc Medical in Physiology", "level": "PG", "slug": "MSc-Medical-in-Physiology"}, {"id": 144, "title": "MSc Medical in Biochemistry", "level": "PG", "slug": "MSc-Medical-in-Biochemistry"}, {"id": 145, "title": "MSc Medical in Microbiology", "level": "PG", "slug": "MSc-Medical-in-Microbiology"}]}, {"id": "dental-college-and-research-centre", "name": "Dental", "programs": [{"id": 98, "title": "BDS (Bachelor of Dental Surgery)", "level": "UG", "slug": "BDS-course-details"}, {"id": 99, "title": "MDS in Conservation Dentistry & Endodontics", "level": "PG", "slug": "mds-conservation-dentistry-programme"}, {"id": 101, "title": "MDS in Oral & Maxillofacial Surgery", "level": "PG", "slug": "mds-oral-maxillofacial-surgery"}, {"id": 102, "title": "MDS in Orthodontics & Dentofacial Orthopedics", "level": "PG", "slug": "mds-orthodontics-dentofacial-orthopedics"}, {"id": 103, "title": "MDS In Prosthodontics and Crown & Bridge", "level": "PG", "slug": "mds-prosthodontics-crown-bridge"}, {"id": 104, "title": "MDS in Paedodontics & Preventive Dentistry", "level": "PG", "slug": "mds-pediatric-preventive-dentistry"}, {"id": 107, "title": "MDS in Periodontology", "level": "PG", "slug": "MDS-Periodontology"}, {"id": 120, "title": "MDS in Public Health Dentistry", "level": "PG", "slug": "MDS-Public-Health-Dentistry"}, {"id": 121, "title": "MDS in Oral Medicine and Radiology", "level": "PG", "slug": "MDS-Oral-Medicine-Radiology"}, {"id": 122, "title": "MDS in Oral Maxillofacial Pathology & Oral Microbiology", "level": "PG", "slug": "mds-oral-maxillofacial-pathology-and-oral-microbiology"}]}, {"id": "college-of-nursing", "name": "Nursing", "programs": [{"id": 130, "title": "BSc in Nursing", "level": "UG", "slug": "bsc-nursing"}, {"id": 127, "title": "Post Basic BSc in Nursing", "level": "UG", "slug": "post-basic-bsc-nursing"}, {"id": 131, "title": "MSc in Medical Surgical Nursing", "level": "PG", "slug": "msc-medical-surgical-nursing"}, {"id": 132, "title": "M.Sc. in Child Health (Paediatric) Nursing", "level": "PG", "slug": "msc-in-paediatric-nursing"}, {"id": 133, "title": "MSc in Obstetrics & Gynaecology Nursing", "level": "PG", "slug": "msc-in-gynaecology"}, {"id": 135, "title": "MSc in Community Health Nursing", "level": "PG", "slug": "msc-in-community-health-nursing"}, {"id": 136, "title": "M.Sc. in Mental Health (Psychiatric) Nursing", "level": "PG", "slug": "msc-in-psychiatry-nursing"}, {"id": 234, "title": "ANM (Auxiliary Nurse Midwifery)", "level": "Diploma", "slug": "anm-auxiliary-nurse-midwifery"}]}, {"id": "college-of-pharmacy", "name": "Pharmacy", "programs": [{"id": 195, "title": "BPharm (Bachelor of Pharmacy)", "level": "UG", "slug": "bachelor-of-pharmacy"}, {"id": 43, "title": "Pharm D (Doctor of Pharmacy)", "level": "PG", "slug": "doctor-of-pharmacy-programme-at-tmu-moradabad"}, {"id": 164, "title": "Pharm D PB (Post Baccalaureate)", "level": "PG", "slug": "pharm-d-pb-post-baccalaureate"}, {"id": 165, "title": "M Pharm (Master of Pharmacy) in Pharmacology", "level": "PG", "slug": "m-pharm-pharmacology"}, {"id": 202, "title": "M Pharm (Master of Pharmacy) in Pharmaceutics", "level": "PG", "slug": "m-pharm-pharmaceutics"}, {"id": 232, "title": "Diploma in Pharmacy", "level": "Diploma", "slug": "diploma-in-pharmacy"}]}, {"id": "college-of-paramedical-sciences", "name": "Paramedical", "programs": [{"id": 222, "title": "Diploma in OT Technician", "level": "Diploma", "slug": "diploma-in-ot-technician"}, {"id": 124, "title": "Bachelor of Medical Radiology and Imaging Technology (BMRIT)", "level": "UG", "slug": "bsc-in-radiology"}, {"id": 76, "title": "Bachelor of Medical Laboratory Science (BMLS)", "level": "UG", "slug": "bsc-in-medical-lab-techniques"}, {"id": 77, "title": "BSc in Forensic Science (Honours / Honours with Research)", "level": "UG", "slug": "bsc-forensic-science"}, {"id": 44, "title": "Bachelor of Optometry", "level": "UG", "slug": "bachelor-of-optometry-b-optom"}, {"id": 79, "title": "Master of Medical Radiology and Imaging Technology (MMRIT)", "level": "PG", "slug": "msc-in-radiology"}, {"id": 85, "title": "Master of Medical Laboratory Science (MMLS)", "level": "PG", "slug": "msc-medical-lab-technology"}, {"id": 78, "title": "Master of Optometry", "level": "PG", "slug": "msc-in-optometry"}, {"id": 90, "title": "MSc in Forensic Science", "level": "PG", "slug": "MSc-Forensic-Science"}, {"id": 227, "title": "Diploma in Dialysis Technician", "level": "Diploma", "slug": "diploma-in-dialysis-technician"}]}, {"id": "department-of-physiotherapy", "name": "Physiotherapy", "programs": [{"id": 46, "title": "Bachelor of Physiotherapy (BPT)", "level": "UG", "slug": "bachelor-of-physiotherapy-programme"}, {"id": 65, "title": "Master of Physiotherapy (MPT) in Musculoskeletal Sciences", "level": "PG", "slug": "mpt-in-orthopaedics"}, {"id": 137, "title": "Master of Physiotherapy (MPT) in Neurosciences", "level": "PG", "slug": "mpt-in-neurosciences"}, {"id": 138, "title": "Master of Physiotherapy (MPT) in Cardio-Pulmonary Sciences", "level": "PG", "slug": "mpt-in-cardiopulmonary"}, {"id": 139, "title": "Master of Physiotherapy (MPT) in Sports Sciences", "level": "PG", "slug": "mpt-in-Sports"}, {"id": 142, "title": "Master of Physiotherapy (MPT) in Obstetrics and Gynaecology", "level": "PG", "slug": "MPT-or-Master-of-Physiotherapy-Gynaecology"}, {"id": 196, "title": "Master of Physiotherapy (MPT) in Paediatrics and Neonatal Sciences", "level": "PG", "slug": "mpt-or-Master-of-physiotherapy-Paediatrics"}]}, {"id": "tmimt-college-of-management", "name": "Management", "programs": [{"id": 211, "title": "B.Com (Honours / Honours with Research)", "level": "UG", "slug": "bcom-honours"}, {"id": 215, "title": "BBA (Honours / Honours with Research) in International Business and Entrepreneurship", "level": "UG", "slug": "bba-hons-international-business-entrepreneurship"}, {"id": 97, "title": "BBA (Honours / Honours with Research)  in Data Analytics", "level": "UG", "slug": "bba-in-data-analytics"}, {"id": 170, "title": "BBA (Hons) (Honours / Honours with Research)", "level": "UG", "slug": "bachelor-of-business-administration-bba"}, {"id": 209, "title": "Master of Business Administration (MBA)", "level": "PG", "slug": "master-of-business-administration-mba"}, {"id": 169, "title": "Master of Business Administration  (Specialization in Agri-Business Management)", "level": "PG", "slug": "mba-in-agri-business"}, {"id": 57, "title": "MBA in Hospital Management (MBA)", "level": "PG", "slug": "mba-in-hospital-management-mba-programme"}, {"id": 236, "title": "B.Com (Honours) with ACCA", "level": "UG", "slug": "bcom-honours-with-acca"}]}, {"id": "college-of-law-and-legal-studies", "name": "Law", "programs": [{"id": 66, "title": "BA LLB (Hons)", "level": "UG", "slug": "ba-llb-hons-programme"}, {"id": 67, "title": "BBA LLB (Hons)", "level": "UG", "slug": "bba-llb-hons-programme"}, {"id": 70, "title": "LLM", "level": "PG", "slug": "masters-of-law-llm-programme"}]}, {"id": "college-of-computing-sciences-and-it", "name": "Computer Science", "programs": [{"id": 153, "title": "BTech Computer Science & Engineering", "level": "UG", "slug": "b-tech-in-computer-science-and-engineering"}, {"id": 210, "title": "BTech CSE in Cloud Technology and Information Security", "level": "UG", "slug": "btech-cse-cloud-technology-information-security"}, {"id": 213, "title": "BTech CSE in Data Science", "level": "UG", "slug": "btech-cse-data-science"}, {"id": 216, "title": "BTech CSE in Cyber Security", "level": "UG", "slug": "btech-cse-cyber-security"}, {"id": 220, "title": "Artificial Intelligence & Blockchain (In Collaboration with IBM)", "level": "UG", "slug": "btech-ai-blockchain"}, {"id": 150, "title": "MTech (Computer Science & Engineering)", "level": "PG", "slug": "mtech-computer-science-engineering"}, {"id": 200, "title": "BCA (Hons / Hons with Research)", "level": "UG", "slug": "bca-hons-with-research"}, {"id": 152, "title": "MCA (Master of Computer Applications)", "level": "PG", "slug": "mca-programme"}, {"id": 155, "title": "B.Sc. (Animation) (Honours/Honours with Research)", "level": "UG", "slug": "bsc-animation"}, {"id": 149, "title": "BSc Computer Science (Hons / Hons with Research)", "level": "UG", "slug": "bsc-hons-computer-science-with-research"}, {"id": 206, "title": "MSc (Master of Science) in Artificial Intelligence (In collaboration with Aivancity, France)", "level": "PG", "slug": "msc-artificial-intelligence"}, {"id": 207, "title": "MSc (Master of Science) in Data Science (In collaboration with Aivancity, France)", "level": "PG", "slug": "msc-data-science"}, {"id": 58, "title": "BTech CSE- Specialisation in Artificial Intelligence, Machine Learning & Deep Learning", "level": "UG", "slug": "b-tech-cse-specialisation-in-artificial-intelligence-machine-learning-deep-learning"}, {"id": 235, "title": "MSc Animation", "level": "PG", "slug": "msc-animation"}]}, {"id": "faculty-of-engineering", "name": "Engineering", "programs": [{"id": 208, "title": "BTech (AICTE Approved) in Computer Science & Engineering", "level": "UG", "slug": "btech-cse"}, {"id": 71, "title": "BTech (AICTE Approved) in Mechanical Engineering", "level": "UG", "slug": "b-tech-in-mechanical-engineering"}, {"id": 73, "title": "BTech (AICTE Approved) in Electronics & Communication (EC) Engineering", "level": "UG", "slug": "b-tech-in-electronics-communicationec-engineering-programme"}, {"id": 72, "title": "BTech (AICTE Approved) In Civil Engineering", "level": "UG", "slug": "b-tech-in-civil-engineering-programme"}, {"id": 74, "title": "BTech (AICTE Approved) In Electrical Engineering", "level": "UG", "slug": "btech-electrical-engineering"}, {"id": 161, "title": "MTech in Machine Learning & Data Science", "level": "PG", "slug": "mtech-machine-learning-data-science"}, {"id": 162, "title": "MTech in Electrical Power and Energy System", "level": "PG", "slug": "mtech-electrical-power-energy-system"}, {"id": 163, "title": "M Tech in Structural and Construction Engineering", "level": "PG", "slug": "mtech-structural-and-construction-engineering"}, {"id": 159, "title": "MTech (Master of Technology) in Additive Manufacturing", "level": "PG", "slug": "mtech-additive-manufacturing"}]}, {"id": "college-of-fine-arts", "name": "Fine Arts", "programs": [{"id": 82, "title": "BFA  (Honours / Honours with Research)", "level": "UG", "slug": "bachelor-of-fine-arts-programme"}, {"id": 83, "title": "Masters of Fine Arts (MFA)", "level": "PG", "slug": "MFA-Program"}]}, {"id": "faculty-of-education", "name": "Education", "programs": [{"id": 36, "title": "B Ed (Bachelor of Education)", "level": "UG", "slug": "bachelor-of-education-b-ed"}, {"id": 37, "title": "M Ed (Master of Education)", "level": "PG", "slug": "masters-of-education-m-ed"}, {"id": 38, "title": "ITEP B Sc B Ed (Integrated)", "level": "UG", "slug": "b-sc-b-ed-integrated-programme"}, {"id": 32, "title": "BA-B Ed (Integrated)", "level": "UG", "slug": "ba-bed-integrated"}, {"id": 197, "title": "BElEd (Bachelor of Elementary Education)", "level": "UG", "slug": "b-el-ed-programme"}]}, {"id": "college-of-agriculture-sciences", "name": "Agriculture", "programs": [{"id": 80, "title": "BSc (Hons.) Agriculture (ICAR-Accredited)", "level": "UG", "slug": "bsc-hons-agriculture"}, {"id": 81, "title": "MSc (AG) Agronomy", "level": "PG", "slug": "master-of-science-in-agronomy-programme"}]}, {"id": "tmimt-college-of-physical-education", "name": "Physical Education", "programs": [{"id": 89, "title": "B.P.E.S (Honours / Honours with Research)", "level": "UG", "slug": "bpes-programme"}, {"id": 87, "title": "B.P. Ed.", "level": "UG", "slug": "bachelor-of-physical-education-bped-programme"}, {"id": 88, "title": "M.P.Ed.", "level": "PG", "slug": "mped-programme"}]}]}</script>
+    </section>
+  </main>
+
+  <script>
+function returnToApplication(mode, focusSelector) {
+  const form = document.querySelector('#admission-form');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelector('#apply')?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+  form?.querySelector(focusSelector)?.focus({ preventScroll: true });
+}
+
+const programmeDataElement = document.querySelector('#programme-data');
+const catalogueGrid = document.querySelector('#programme-catalogue');
+
+if (programmeDataElement && catalogueGrid) {
+  const catalogueData = JSON.parse(programmeDataElement.textContent);
+  const categories = catalogueData.categories;
+  // Interleave academic areas so the first page introduces a range of subjects.
+  const programmes = [];
+  const longestCategory = Math.max(...categories.map((category) => category.programs.length));
+  for (let index = 0; index < longestCategory; index += 1) {
+    categories.forEach((category) => {
+      if (category.programs[index]) programmes.push({ ...category.programs[index], college: category.name, collegeId: category.id });
+    });
+  }
+  const programmeMap = new Map(programmes.map((programme) => [String(programme.id), programme]));
+  const search = document.querySelector('#programme-search');
+  const college = document.querySelector('#programme-college');
+  const levelButtons = [...document.querySelectorAll('[data-level]')];
+  const results = document.querySelector('#programme-results');
+  const empty = document.querySelector('#programme-empty');
+  const more = document.querySelector('#programme-more');
+  const showAll = document.querySelector('#programme-show-all');
+  const pagination = document.querySelector('.catalogue-pagination');
+  const levelNames = { UG: 'Undergraduate', PG: 'Postgraduate', Diploma: 'Diploma' };
+  let currentLevel = 'all';
+  let visibleCount = 12;
+
+  const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
+
+  function renderProgrammes() {
+    const words = search.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+    const matching = programmes.filter((programme) => {
+      const haystack = `${programme.title} ${programme.college} ${levelNames[programme.level] || programme.level}`.toLocaleLowerCase();
+      return (currentLevel === 'all' || programme.level === currentLevel)
+        && (college.value === 'all' || programme.collegeId === college.value)
+        && words.every((word) => haystack.includes(word));
+    });
+    const visible = matching.slice(0, visibleCount);
+    catalogueGrid.innerHTML = visible.map((programme) => `<article class="catalogue-card">
+      <div class="catalogue-meta"><span>${escapeHTML(levelNames[programme.level] || programme.level)}</span><span aria-hidden="true">↗</span></div>
+      <p class="catalogue-college">${escapeHTML(programme.college)}</p><h3>${escapeHTML(programme.title)}</h3>
+      <div class="catalogue-actions"><a href="https://www.tmu.ac.in/programme/${encodeURIComponent(programme.slug)}" target="_blank" rel="noopener">Course details <span aria-hidden="true">↗</span></a><button type="button" data-programme-id="${escapeHTML(programme.id)}" aria-label="Enquire about ${escapeHTML(programme.title)}">Enquire <span aria-hidden="true">→</span></button></div></article>`).join('');
+    results.textContent = `Showing ${visible.length} of ${matching.length} programmes`;
+    empty.hidden = matching.length !== 0;
+    pagination.hidden = visible.length >= matching.length;
+    showAll.textContent = `Show all ${matching.length} programmes`;
+    levelButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.level === currentLevel)));
+  }
+
+  function resetCataloguePage() {
+    visibleCount = 12;
+    renderProgrammes();
+  }
+  search.addEventListener('input', resetCataloguePage);
+  college.addEventListener('change', resetCataloguePage);
+  levelButtons.forEach((button) => button.addEventListener('click', () => {
+    currentLevel = button.dataset.level;
+    resetCataloguePage();
+  }));
+  document.querySelector('#programme-reset').addEventListener('click', () => {
+    search.value = '';
+    college.value = 'all';
+    currentLevel = 'all';
+    resetCataloguePage();
+  });
+  more.addEventListener('click', () => {
+    visibleCount += 12;
+    renderProgrammes();
+  });
+  showAll.addEventListener('click', () => {
+    visibleCount = programmes.length;
+    renderProgrammes();
+  });
+  catalogueGrid.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-programme-id]');
+    if (!button) return;
+    const programme = programmeMap.get(button.dataset.programmeId);
+    if (!programme) return;
+    if (!document.querySelector('#admission-form')) {   // standalone page: hand the enquiry to the main admissions page
+      window.location.href = 'index.html#apply';
+      return;
+    }
+    const form = document.querySelector('#admission-form');
+    const stream = form.querySelector('[name="stream"]');
+    if (![...stream.options].some((option) => option.value === programme.college)) {
+      const option = document.createElement('option');
+      option.value = programme.college;
+      option.textContent = programme.college;
+      stream.appendChild(option);
+    }
+    stream.value = programme.college;
+    form.querySelector('[name="programme-type"]').value = levelNames[programme.level] || programme.level;
+    const specialisation = form.querySelector('[name="specialization"]');
+    specialisation.querySelectorAll('[data-catalogue-option]').forEach((option) => option.remove());
+    const option = document.createElement('option');
+    option.value = programme.title;
+    option.textContent = programme.title;
+    option.dataset.catalogueOption = 'true';
+    specialisation.appendChild(option);
+    specialisation.value = programme.title;
+    returnToApplication('register', '[name="name"]');
+  });
+  renderProgrammes();
+}
+  </script>
+</body>
+
+</html>

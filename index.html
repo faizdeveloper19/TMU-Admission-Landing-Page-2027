@@ -289,6 +289,57 @@
       </div>
     </section>
 
+    <section class="gl-section" id="campus-gallery" aria-labelledby="gl-title">
+    
+      <!-- Background composition: corner arcs, faint arches, dotted patches, registration marks -->
+      <div class="gl-bg" aria-hidden="true">
+        <i class="gl-floor"></i>
+        <svg class="gl-bg-arches" viewBox="0 0 1500 760" fill="none">
+          <g stroke="#103d83"><circle cx="750" cy="760" r="330" stroke-opacity=".05"/><circle cx="750" cy="760" r="450" stroke-opacity=".045"/>
+          <circle cx="750" cy="760" r="570" stroke-opacity=".04" stroke-dasharray="2 8"/><circle cx="750" cy="760" r="690" stroke-opacity=".035"/></g>
+          <rect x="746" y="66" width="8" height="8" fill="#FF7900" fill-opacity=".55" transform="rotate(45 750 70)"/>
+        </svg>
+        <svg class="gl-bg-tl" viewBox="0 0 420 420" fill="none"><g stroke="#103d83">
+          <circle cx="0" cy="0" r="120" stroke-opacity=".11"/><circle cx="0" cy="0" r="180" stroke-opacity=".08"/>
+          <circle cx="0" cy="0" r="270" stroke-opacity=".06" stroke-dasharray="2 7"/><circle cx="0" cy="0" r="340" stroke-opacity=".05"/></g>
+    </svg>
+        <svg class="gl-bg-br" viewBox="0 0 420 420" fill="none"><g stroke="#103d83">
+          <circle cx="0" cy="0" r="120" stroke-opacity=".11"/><circle cx="0" cy="0" r="180" stroke-opacity=".08"/>
+          <circle cx="0" cy="0" r="270" stroke-opacity=".06" stroke-dasharray="2 7"/><circle cx="0" cy="0" r="340" stroke-opacity=".05"/></g>
+          <path d="M220.1 46.8A225 225 0 0 1 105.6 198.7" stroke="#e9a81f" stroke-width="2" stroke-linecap="round" stroke-opacity=".75"/>
+          <path d="M259.8 150A300 300 0 0 1 184.7 236.4" stroke="#FF7900" stroke-width="1.5" stroke-opacity=".6"/>
+          <circle cx="184.7" cy="236.4" r="3.5" fill="#FF7900" fill-opacity=".8"/></svg>
+        <svg class="gl-bg-dots a" viewBox="0 0 170 170"><defs><pattern id="gl-dp" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#103d83"/></pattern></defs><rect width="170" height="170" fill="url(#gl-dp)"/></svg>
+        <svg class="gl-bg-dots b" viewBox="0 0 170 170"><rect width="170" height="170" fill="url(#gl-dp)"/></svg>
+      </div>
+    
+      <header class="gl-heading">
+        <div class="gl-eyebrow-row"><p class="gl-eyebrow">04 / CAMPUS GALLERY</p><i></i><b></b></div>
+        <h2 id="gl-title">Life at TMU.<span>Beyond the ordinary.</span></h2>
+        <i class="gl-rule"></i>
+      </header>
+    
+      <div class="gl-exhibit">
+        <div class="gl-filters-wrap">
+          <nav class="gl-filters" id="gl-filters" aria-label="Gallery categories">
+            <div class="gl-track" id="gl-track" role="tablist" aria-label="Campus photo categories">
+              <i class="gl-thumb" id="gl-thumb" aria-hidden="true"><i class="gl-face" id="gl-face"></i></i>
+            </div>
+          </nav>
+        </div>
+    
+        <div class="gl-grid" id="gl-grid" role="tabpanel" aria-label="Campus photographs"></div>
+    
+        <div class="gl-more gl-off" id="gl-more">
+          <button class="gl-more-btn" id="gl-moreBtn" type="button">
+            <span class="gl-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+            <span class="gl-lbl">See More</span>
+          </button>
+        </div>
+      </div>
+      <p class="visually-hidden" id="gl-live" aria-live="polite"></p>
+    </section>
+
     <section class="awards-section content-section" id="awards" aria-labelledby="awards-title">
       <div class="section-heading">
         <div>
@@ -689,6 +740,146 @@
         </details>
       </div>
     </section>
+
+    <section class="faq-section" id="faq-accordion" aria-labelledby="faq-title" data-faq>
+        <div class="section-heading">
+          <div>
+            <p class="section-eyebrow">05 / Frequently asked questions</p>
+            <h2 id="faq-title">Questions worth asking.<br><span>Answers worth knowing.</span></h2>
+          </div>
+        </div>
+    
+        <div class="faq-grid">
+          <ol class="faq-list">
+            <li class="faq-item" style="--i:0">
+              <h3><button type="button" class="faq-q" id="faq-q1" aria-expanded="false" aria-controls="faq-a1">
+                  <span class="faq-no" aria-hidden="true">01</span>
+                  <span class="faq-title">How do I find a programme that suits me?</span>
+                  <span class="faq-icon" aria-hidden="true"></span></button></h3>
+              <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1">
+                <div class="faq-a-clip">
+                  <div class="faq-a-in">
+                    <p>Use the programme explorer to search all listed courses and filter by study level or academic area.
+                      Select Course details to check the official programme information.</p>
+                  </div>
+                </div>
+              </div>
+              <span class="faq-glow" aria-hidden="true"></span>
+            </li>
+            <li class="faq-item" style="--i:1">
+              <h3><button type="button" class="faq-q" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">
+                  <span class="faq-no" aria-hidden="true">02</span>
+                  <span class="faq-title">What information should I have ready?</span>
+                  <span class="faq-icon" aria-hidden="true"></span></button></h3>
+              <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2">
+                <div class="faq-a-clip">
+                  <div class="faq-a-in">
+                    <p>Keep your name, email address and mobile number handy. The form also asks for your location,
+                      programme type, stream and preferred specialisation.</p>
+                  </div>
+                </div>
+              </div>
+              <span class="faq-glow" aria-hidden="true"></span>
+            </li>
+            <li class="faq-item" style="--i:2">
+              <h3><button type="button" class="faq-q" id="faq-q3" aria-expanded="false" aria-controls="faq-a3">
+                  <span class="faq-no" aria-hidden="true">03</span>
+                  <span class="faq-title">What documents do I need to apply?</span>
+                  <span class="faq-icon" aria-hidden="true"></span></button></h3>
+              <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3">
+                <div class="faq-a-clip">
+                  <div class="faq-a-in">
+                    <p><span class="faq-ph">Placeholder</span>[Replace with the official list of documents required for 2027
+                      admission once confirmed by TMU.]</p>
+                  </div>
+                </div>
+              </div>
+              <span class="faq-glow" aria-hidden="true"></span>
+            </li>
+            <li class="faq-item" style="--i:3">
+              <h3><button type="button" class="faq-q" id="faq-q4" aria-expanded="false" aria-controls="faq-a4">
+                  <span class="faq-no" aria-hidden="true">04</span>
+                  <span class="faq-title">Where can I check eligibility and fees?</span>
+                  <span class="faq-icon" aria-hidden="true"></span></button></h3>
+              <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4">
+                <div class="faq-a-clip">
+                  <div class="faq-a-in">
+                    <p>Entry requirements and fees depend on the course. Open its official page using Course details in the
+                      programme explorer for the latest information.</p>
+                  </div>
+                </div>
+              </div>
+              <span class="faq-glow" aria-hidden="true"></span>
+            </li>
+            <li class="faq-item" style="--i:4">
+              <h3><button type="button" class="faq-q" id="faq-q5" aria-expanded="false" aria-controls="faq-a5">
+                  <span class="faq-no" aria-hidden="true">05</span>
+                  <span class="faq-title">Are scholarships or financial assistance available?</span>
+                  <span class="faq-icon" aria-hidden="true"></span></button></h3>
+              <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5">
+                <div class="faq-a-clip">
+                  <div class="faq-a-in">
+                    <p><span class="faq-ph">Placeholder</span>[Replace with the official scholarship and financial
+                      assistance details, eligibility and how to apply, once confirmed by TMU.]</p>
+                  </div>
+                </div>
+              </div>
+              <span class="faq-glow" aria-hidden="true"></span>
+            </li>
+            <li class="faq-item" style="--i:5">
+              <h3><button type="button" class="faq-q" id="faq-q6" aria-expanded="false" aria-controls="faq-a6">
+                  <span class="faq-no" aria-hidden="true">06</span>
+                  <span class="faq-title">When do admissions for 2027 open and close?</span>
+                  <span class="faq-icon" aria-hidden="true"></span></button></h3>
+              <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6">
+                <div class="faq-a-clip">
+                  <div class="faq-a-in">
+                    <p><span class="faq-ph">Placeholder</span>[Replace with the official 2027 admission opening date,
+                      deadlines and counselling schedule once confirmed by TMU.]</p>
+                  </div>
+                </div>
+              </div>
+              <span class="faq-glow" aria-hidden="true"></span>
+            </li>
+            <li class="faq-item" style="--i:6">
+              <h3><button type="button" class="faq-q" id="faq-q7" aria-expanded="false" aria-controls="faq-a7">
+                  <span class="faq-no" aria-hidden="true">07</span>
+                  <span class="faq-title">Can I see more of campus?</span>
+                  <span class="faq-icon" aria-hidden="true"></span></button></h3>
+              <div class="faq-a" id="faq-a7" role="region" aria-labelledby="faq-q7">
+                <div class="faq-a-clip">
+                  <div class="faq-a-in">
+                    <p>Yes. Browse the campus photo gallery, play the campus-life video in the hero, or watch the video
+                      testimonials to hear from current students.</p>
+                  </div>
+                </div>
+              </div>
+              <span class="faq-glow" aria-hidden="true"></span>
+            </li>
+          </ol>
+    
+          <aside class="faq-aside is-idle" aria-label="Admissions 2027 help">
+            <div class="faq-rings" aria-hidden="true"><i></i><i></i></div>
+            <div class="faq-meta" aria-hidden="true"><b></b><span>Admissions 2027</span></div>
+            <div class="faq-big" aria-hidden="true">
+              <div class="faq-win"><span
+                  class="faq-roll"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><span>07</span></span>
+              </div>
+              <span class="faq-of">/ 07</span>
+            </div>
+            <p class="faq-lbl" aria-hidden="true">Now reading</p>
+            <div class="faq-twin" aria-hidden="true"><span
+                class="faq-troll"><span>Programmes</span><span>Application</span><span>Documents</span><span>Eligibility
+                  &amp; fees</span><span>Scholarships</span><span>Key dates</span><span>Campus life</span></span></div>
+            <div class="faq-segs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="faq-foot" style="display:flex;flex-direction:column">
+              <p>Ready when you are. Start your application whenever it suits you.</p>
+              <a href="#apply" class="faq-cta" data-apply-mode="register">Begin your application <span
+                  aria-hidden="true">↗</span></a>
+            </div>
+          </aside>
+        </div>
+      </section>
   </main>
   <dialog class="student-video-dialog" id="student-video-dialog" aria-labelledby="student-video-title">
     <div class="video-dialog-header">
@@ -727,6 +918,17 @@
     </div>
     <button type="button" class="aw-c-btn aw-lb-btn aw-lb-next aw-is-next" data-step="1" aria-label="Next certificate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </dialog>
+
+  <!-- Lightbox lives outside <main> so no section can ever stack above it -->
+  <div class="gl-lb" id="gl-lb" role="dialog" aria-modal="true" aria-label="Photograph viewer" aria-hidden="true">
+    <div class="gl-lb-bg" aria-hidden="true"><img id="gl-lbBg" alt=""></div>
+    <div class="gl-lb-stage" id="gl-lbStage"></div>
+    <div class="gl-lb-spin" id="gl-lbSpin" aria-hidden="true"></div>
+    <div class="gl-lb-meta"><span id="gl-lbCat"></span><b id="gl-lbCount"></b></div>
+    <button class="gl-lb-btn gl-lb-close" id="gl-lbClose" type="button" aria-label="Close viewer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button class="gl-lb-btn gl-lb-prev" id="gl-lbPrev" type="button" aria-label="Previous photograph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="gl-lb-btn gl-lb-next" id="gl-lbNext" type="button" aria-label="Next photograph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
 
   <div class="ts-modal" id="ts-modal" role="dialog" aria-modal="true" aria-label="Student video" aria-hidden="true">
     <div class="ts-modal-card">
