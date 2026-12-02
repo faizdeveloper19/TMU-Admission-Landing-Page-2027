@@ -1540,12 +1540,29 @@ if (storiesSection) {
 
     /* Layout: desktop uses the full reference frame, phones use a cropped frame around the arc */
     const FRAME = () => MOBILE.matches ? { x0: 190, y0: 190, w: 1290, h: 610, s: FS_MOBILE } : { x0: 0, y0: 0, w: 1672, h: 941, s: 1 };
-    const comp = $('comp'), scene = $('scene'), hubEl = $('hub'), hubK = $('hub-k'), hubName = $('hub-name'), orbit = $('orbit'), stage = $('stage');
+    const comp = $('comp'), scene = $('scene'), fore = $('fore'), foreComp = $('fore-comp'), clipPathEl = $('clip-path'), hubEl = $('hub'), hubK = $('hub-k'), hubName = $('hub-name'), orbit = $('orbit'), stage = $('stage');
     /* Composition scale (90%) and drop (5% of the frame height) about a fixed pivot; desktop only */
     const PY = 530;
     const T = () => MOBILE.matches ? { S: 1, dy: 0 } : { S: .9, dy: 941 * .05 };
     const toStage = (x, y) => { const { S, dy } = T(); return [CX + (x - CX) * S, PY + (y - PY) * S + dy]; };
     let F = FRAME();
+    /* Logos travel a little past both ends of the half-circle (D radians), below the horizon, where the bands and
+       the clip hide them. They re-enter from that hidden zone, so nothing needs to fade out or pop in. */
+    const D = .30, PERIOD = Math.PI + 2 * D;
+    /* Clip outline for the orbit (reference coordinates): everything above the lower edge of the two bands.
+       It runs ~3 units inside the band so no sliver of logo shows at the band edge. */
+    function clipD() {
+      const nx = (x, y) => { const [sx, sy] = toStage(x, y); return ((sx - F.x0) / F.w).toFixed(5) + ' ' + ((sy - F.y0) / F.h).toFixed(5); };
+      return [
+        'M' + nx(-600, -600), 'L' + nx(2300, -600), 'L' + nx(2300, 717), 'L' + nx(1765, 717), 'L' + nx(1672, 742),
+        'C' + nx(1540, 777) + ' ' + nx(1330, 807) + ' ' + nx(1075, 823),
+        'C' + nx(1055, 819) + ' ' + nx(1040, 792) + ' ' + nx(1022, 770),
+        'L' + nx(650, 770),
+        'C' + nx(632, 792) + ' ' + nx(617, 819) + ' ' + nx(600, 817),
+        'C' + nx(340, 797) + ' ' + nx(130, 767) + ' ' + nx(0, 735),
+        'L' + nx(-93, 712), 'L' + nx(-600, 712), 'Z'
+      ].join(' ');
+    }
     let ready = false;
     let W = 1, H = 1; /* orbit box in CSS px, cached so the animation loop never reads layout */
     let DPR = window.devicePixelRatio || 1;
@@ -1559,6 +1576,9 @@ if (storiesSection) {
       scene.setAttribute('viewBox', `${F.x0} ${F.y0} ${F.w} ${F.h}`);
       const { S, dy } = T();
       comp.setAttribute('transform', MOBILE.matches ? '' : `translate(${CX} ${PY + dy}) scale(${S}) translate(${-CX} ${-PY})`);
+      fore.setAttribute('viewBox', `${F.x0} ${F.y0} ${F.w} ${F.h}`);
+      foreComp.setAttribute('transform', MOBILE.matches ? '' : `translate(${CX} ${PY + dy}) scale(${S}) translate(${-CX} ${-PY})`);
+      clipPathEl.setAttribute('d', clipD());
       const [hx, hy] = toStage(CX, MOBILE.matches ? 668 : 648);
       hubEl.style.left = ((hx - F.x0) / F.w * 100) + '%';
       hubEl.style.top = ((hy - F.y0) / F.h * 100) + '%';
@@ -1590,7 +1610,7 @@ if (storiesSection) {
       const L = LANES[r.lane], rho = L.rho, g = L.g;
       const li = document.createElement('li'); li.className = 'rcr-card';
       li.innerHTML = `<button type="button" class="rcr-logo" aria-label="${r.name}, ${r.tag}"><img src="${r.src}" alt="${r.name}" width="180" height="90"><span class="rcr-ping" aria-hidden="true"></span></button>`;
-      const c = { ...r, li, rho, g, th0: L.off + r.slot * Math.PI / L.n, pw: 0, ph: 0, op: -1 };
+      const c = { ...r, li, rho, g, th0: L.off + r.slot * Math.PI / L.n, pw: 0, ph: 0 };
       const b = li.querySelector('.rcr-logo'), on = () => activate(c, b);
       b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') on(); });
       b.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') deactivate(); });
@@ -1608,19 +1628,11 @@ if (storiesSection) {
       const dpr = window.devicePixelRatio || 1;
       if (dpr !== DPR) DPR = dpr;
       cards.forEach((c) => {
-        const th = (((c.th0 + phase[c.lane]) % Math.PI) + Math.PI) % Math.PI;
+        const th = ((((c.th0 + phase[c.lane] + D) % PERIOD) + PERIOD) % PERIOD) - D;
         const [x, y] = toStage(CX + RX * c.rho * Math.cos(th), CY - RY * c.rho * Math.sin(th));
         const px = (x - F.x0) / F.w * W - c.pw / 2;
         const py = (y - F.y0) / F.h * H - c.ph / 2;
         c.li.style.transform = `translate3d(${snap(px)}px,${snap(py)}px,0)`;
-        const edge = Math.min(th, Math.PI - th);
-        let fade = Math.max(0, Math.min(1, edge / .14));
-        if (MOBILE.matches) { /* phones crop the arc: fade a card out completely before its edge reaches the screen edge */
-          const inset = Math.min(px, W - (px + c.pw));
-          fade = Math.min(fade, Math.max(0, Math.min(1, inset / (c.pw * .5))));
-        }
-        const op = Math.round(fade * 100) / 100;
-        if (force || op !== c.op) { c.li.style.opacity = op; c.op = op; }
       });
     }
 
@@ -1683,7 +1695,7 @@ if (storiesSection) {
     function tick(t) {
       const dt = Math.min(.05, (t - last) / 1000); last = t;
       if (ready && inView && !RM.matches && !hovering && !activeEl && !document.hidden) {
-        LANES.forEach((L, i) => { phase[i] = (phase[i] + L.dir * L.om * dt) % Math.PI; });
+        LANES.forEach((L, i) => { phase[i] = (phase[i] + L.dir * L.om * dt) % PERIOD; });
         render();
       }
       requestAnimationFrame(tick);
@@ -2362,3 +2374,96 @@ if (storiesSection) {
         }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }).observe(root);
       } else { root.classList.add('is-live'); enter(); }
     })();
+
+/* ===== Why Choose TMU? section (scoped to #why-choose-tmu / #wc-modal) ===== */
+(() => {
+  'use strict';
+  const RM = matchMedia('(prefers-reduced-motion: reduce)');
+  const section = document.getElementById('why-choose-tmu');
+  if (!section || !document.getElementById('wc-modal')) return;
+  section.classList.add('wc-js');
+  const modal = document.getElementById('wc-modal');
+  const dialog = modal.querySelector('.wc-dialog');
+  const closeBtn = document.getElementById('wc-close');
+  const scroller = document.getElementById('wc-scroll');
+  const elTitle = document.getElementById('wc-mtitle'), elBody = document.getElementById('wc-body');
+  let opener = null, closeTimer = 0, isOpen = false;
+
+  /* ---- entrance when scrolled into view ---- */
+  const enter = () => section.classList.add('is-in');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { enter(); io.disconnect(); } }, { threshold: 0.12 });
+    io.observe(section);
+  } else enter();
+
+  /* ---- hover glow follows the pointer ---- */
+  section.querySelectorAll('.wc-card').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+    card.addEventListener('click', (e) => {
+      const r = card.getBoundingClientRect();
+      if (!RM.matches) {
+        const s = Math.max(r.width, r.height) * 2, rp = document.createElement('span');
+        rp.className = 'wc-ripple';
+        const x = e.clientX ? e.clientX - r.left : r.width / 2, y = e.clientY ? e.clientY - r.top : r.height / 2;
+        rp.style.cssText = `width:${s}px;height:${s}px;left:${x - s / 2}px;top:${y - s / 2}px`;
+        card.appendChild(rp); setTimeout(() => rp.remove(), 720);
+        card.classList.remove('is-pressed'); void card.offsetWidth; card.classList.add('is-pressed');
+      }
+      openModal(card);
+    });
+  });
+
+  /* ---- modal ---- */
+  function lockScroll() {
+    const de = document.documentElement, gap = innerWidth - de.clientWidth;
+    de.style.overflow = 'hidden';
+    if (gap > 0) document.body.style.paddingRight = gap + 'px';
+  }
+  function unlockScroll() { document.documentElement.style.overflow = ''; document.body.style.paddingRight = ''; }
+
+  function openModal(card) {
+    const id = card.dataset.open, tpl = document.getElementById('wc-c-' + id);
+    if (!tpl) return;
+    clearTimeout(closeTimer);
+    opener = card;
+    elTitle.textContent = card.querySelector('.wc-name').textContent;
+    elBody.replaceChildren(tpl.content.cloneNode(true));
+    [...elBody.children].forEach((c, i) => c.style.setProperty('--k', i));
+    elBody.querySelectorAll('.wc-centre').forEach((c, i) => c.style.setProperty('--k', i + 1));
+    scroller.scrollTop = 0;
+    modal.hidden = false;
+    lockScroll();
+    isOpen = true;
+    void modal.offsetWidth;
+    modal.classList.add('is-open');
+    setTimeout(() => closeBtn.focus({ preventScroll: true }), RM.matches ? 0 : 120);
+  }
+
+  function closeModal() {
+    if (!isOpen) return;
+    isOpen = false;
+    modal.classList.remove('is-open');
+    closeTimer = setTimeout(() => {
+      modal.hidden = true; unlockScroll();
+      if (opener) opener.focus({ preventScroll: true });
+    }, RM.matches ? 0 : 330);
+  }
+
+  closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if (!dialog.contains(e.target)) closeModal(); });
+  document.addEventListener('keydown', (e) => {
+    if (!isOpen) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeModal(); return; }
+    if (e.key === 'Tab') {            // keep focus inside the dialog
+      const f = [...dialog.querySelectorAll('button,[href],[tabindex]:not([tabindex="-1"])')];
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+})();

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071d50">
+<title>Why Choose TMU? | Teerthanker Mahaveer University</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --navy:#071d50;--navy-deep:#041238;--navy-mid:#0c2a6b;--blue:#103d83;--sky:#a9c3ee;
+  --orange:#F6B800;--orange-soft:#F6B800;--ink:#172444;--slate:#5b6a88;--paper:#f7f8fb;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:"DM Sans","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{margin:0;min-width:320px;font-family:var(--sans);background:var(--navy-deep);color:#fff;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+
+/* ================= SECTION ================= */
+.wc{
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:clamp(57.6px,8.1vw,108px) 21.6px clamp(64.8px,9vw,117px);
+  background:
+    radial-gradient(810px 468px at 88% -6%,#1b4fb066,transparent 62%),
+    radial-gradient(684px 468px at 4% 108%,#F6B8001f,transparent 62%),
+    linear-gradient(180deg,var(--navy) 0%,var(--navy-deep) 100%);
+}
+.wc::before{ /* fine blueprint grid */
+  content:"";position:absolute;inset:0;z-index:-2;opacity:.5;
+  background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);
+  background-size:50.4px 50.4px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 25%,transparent 78%);mask-image:radial-gradient(ellipse at 50% 40%,#000 25%,transparent 78%);
+}
+.wc-rings{position:absolute;z-index:-1;right:-216px;top:-216px;width:630px;height:630px;pointer-events:none}
+.wc-rings i{position:absolute;inset:0;border-radius:50%;border:1px solid #ffffff14}
+.wc-rings i:nth-child(2){inset:81px;border-style:dashed;border-color:#ffffff1c}
+.wc-rings i:nth-child(3){inset:171px;border-color:#F6B80033}
+.wc-rings b{position:absolute;left:50%;top:-3.6px;width:8.1px;height:8.1px;margin-left:-3.6px;border-radius:50%;background:var(--orange);box-shadow:0 0 16.2px 1.8px #F6B80088;transform-origin:3.6px 318.6px;animation:wc-orbit 26s linear infinite}
+@keyframes wc-orbit{to{transform:rotate(360deg)}}
+
+.wc-inner{width:min(100%,1062px);margin-inline:auto}
+.wc-head{text-align:center;margin-bottom:clamp(36px,5.4vw,68.4px)}
+.wc-eyebrow{font-family:var(--sans);display:inline-flex;align-items:center;gap:10.8px;margin:0 0 18px;color:var(--orange-soft);font-size:9.9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.wc-eyebrow::before,.wc-eyebrow::after{content:"";width:30.6px;height:1px;background:linear-gradient(90deg,transparent,var(--orange))}
+.wc-eyebrow::after{transform:scaleX(-1)}
+.wc-title{margin:0;font-family:var(--sans);font-weight:700;font-size:clamp(30.6px,4.68vw,57.6px);line-height:1.05;letter-spacing:.01em;text-transform:uppercase}
+.wc-title span{color:var(--orange)}
+.wc-rule{display:block;width:86.4px;height:2.7px;margin:23.4px auto 0;border-radius:2.7px;background:linear-gradient(90deg,var(--orange),var(--orange-soft));transform-origin:center}
+.wc-sub{max-width:52ch;margin:19.8px auto 0;color:#b8c7e6;font-size:13.5px;line-height:1.7}
+
+/* ---------- list : FLOATING WHITE CARDS ---------- */
+.wc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:21.6px 25.2px;margin:0;padding:0;list-style:none}
+.wc-item{position:relative}
+.wc-card{
+  position:relative;display:flex;align-items:center;gap:18px;width:100%;min-height:104.4px;padding:20.7px 22.5px 20.7px 20.7px;text-align:left;
+  border-radius:22px;border:1.5px solid #ffffff;overflow:hidden;color:var(--navy);
+  background:#fff;
+  box-shadow:0 2px 4px #02081a26,0 14px 28px -10px #02081a66,0 34px 54px -24px #02081a8c;
+  transition:transform .55s var(--ease),border-color .4s,box-shadow .55s var(--ease);
+}
+.wc-card::before{ /* gold accent edge */
+  content:"";position:absolute;left:0;top:20%;bottom:20%;width:3.6px;border-radius:0 3.6px 3.6px 0;background:var(--orange);
+  transform:scaleY(0);transition:transform .5s var(--ease);
+}
+.wc-card::after{ /* soft gold glow following hover */
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .5s;
+  background:radial-gradient(378px 144px at var(--mx,20%) var(--my,50%),#F6B80021,transparent 70%);
+}
+.wc-ico{
+  position:relative;z-index:1;flex:none;display:grid;place-items:center;width:58.5px;height:58.5px;border-radius:17px;
+  background:linear-gradient(145deg,var(--navy-mid),var(--navy));border:1px solid var(--navy);color:#fff;
+  box-shadow:0 10px 18px -10px #071d5099;
+  transition:transform .6s var(--ease),box-shadow .5s;
+}
+.wc-ico svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .6s var(--ease)}
+.wc-name{position:relative;z-index:1;flex:1 1 auto;min-width:0;color:var(--navy);font-size:clamp(15.3px,1.57vw,19.35px);line-height:1.3;font-weight:600;letter-spacing:-.005em}
+.wc-go{
+  position:relative;z-index:1;flex:none;display:grid;place-items:center;width:41.4px;height:41.4px;border-radius:50%;background:var(--orange);color:var(--navy);
+  box-shadow:0 9px 18px -8px #F6B800aa;transition:background .4s,color .4s,transform .55s var(--ease),box-shadow .4s;
+}
+.wc-go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s var(--ease)}
+
+@media (hover:hover){
+  .wc-card:hover{transform:translateY(-5.4px);border-color:var(--orange);box-shadow:0 3px 6px #02081a26,0 22px 38px -12px #02081a80,0 44px 66px -26px #02081aa6,0 0 0 3px #F6B80033}
+  .wc-card:hover::before{transform:scaleY(1)}
+  .wc-card:hover::after{opacity:1}
+  .wc-card:hover .wc-ico{transform:rotate(-6deg) scale(1.06);box-shadow:0 14px 22px -10px #071d50bb}
+  .wc-card:hover .wc-ico svg{transform:scale(1.08)}
+  .wc-card:hover .wc-go{transform:scale(1.08);box-shadow:0 12px 22px -8px #F6B800cc}
+  .wc-card:hover .wc-go svg{transform:translate(1.8px,-1.8px)}
+}
+.wc-card:active{transform:scale(.985)}
+.wc-card:focus-visible,.wc-close:focus-visible{outline:2.7px solid var(--orange);outline-offset:2.7px}
+.wc-card.is-pressed .wc-go{animation:wc-pop .5s var(--ease)}
+@keyframes wc-pop{40%{transform:scale(.86)}to{transform:scale(1)}}
+.wc-ripple{position:absolute;border-radius:50%;pointer-events:none;background:#F6B80040;transform:scale(0);animation:wc-rip .7s var(--ease) forwards}
+@keyframes wc-rip{to{transform:scale(1);opacity:0}}
+
+/* entrance (only when JS is on) */
+.js .wc [data-reveal]{opacity:0;transform:translateY(25.2px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0)*.09s)}
+.js .wc.is-in [data-reveal]{opacity:1;transform:none}
+.js .wc .wc-rule{transform:scaleX(0);transition:transform 1s var(--ease) .35s}
+.js .wc.is-in .wc-rule{transform:scaleX(1)}
+
+/* ================= MODAL ================= */
+.wc-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:21.6px;overflow:hidden}
+.wc-modal[hidden]{display:none}
+.wc-overlay{position:absolute;inset:0;background:#041238d9;-webkit-backdrop-filter:blur(7.2px);backdrop-filter:blur(7.2px);opacity:0;transition:opacity .35s ease}
+.wc-dialog{
+  position:relative;width:min(100%,702px);max-height:min(88vh,774px);display:flex;flex-direction:column;overflow:hidden;
+  background:var(--paper);color:var(--ink);border-radius:23.4px;
+  box-shadow:0 45px 99px -27px #000000cc,0 0 0 1px #ffffff26;
+  opacity:0;transform:translateY(30.6px) scale(.96);transition:opacity .4s var(--ease),transform .5s var(--ease);
+}
+.wc-dialog::before{content:"";position:absolute;left:0;right:0;top:0;height:4.5px;background:linear-gradient(90deg,var(--navy),var(--blue) 55%,var(--orange));z-index:2}
+.wc-modal.is-open .wc-overlay{opacity:1}
+.wc-modal.is-open .wc-dialog{opacity:1;transform:none}
+.wc-close{
+  position:absolute;right:14.4px;top:18px;z-index:3;display:grid;place-items:center;width:37.8px;height:37.8px;border-radius:50%;
+  background:#fff;color:var(--navy);border:1px solid #dfe5ee;box-shadow:0 7.2px 16.2px -9px #071d5088;
+  transition:background .3s,color .3s,transform .5s var(--ease),border-color .3s;
+}
+.wc-close svg{width:14.4px;height:14.4px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.wc-close:hover{background:var(--orange);border-color:var(--orange);color:var(--navy);transform:rotate(90deg)}
+.wc-scroll{overflow-y:auto;overscroll-behavior:contain;padding:clamp(30px,3.8vw,40px) clamp(19.8px,4.5vw,50.4px) clamp(27px,3.6vw,41.4px);scrollbar-width:thin;scrollbar-color:#c9d3e6 transparent}
+.wc-mhead{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:21.6px}
+.wc-mtitle{margin:0;padding-inline:30px;font-family:var(--serif);font-size:clamp(21.6px,3.06vw,30.6px);line-height:1.2;font-weight:700;color:var(--navy);letter-spacing:-.005em}
+.wc-mtitle::after{content:"";display:block;width:48.6px;height:2.7px;margin:14.4px auto 0;border-radius:2.7px;background:var(--orange)}
+.wc-body{max-width:62ch;margin-inline:auto}
+.wc-body p{margin:0;font-size:14.4px;line-height:1.85;color:#2c3a5b}
+.wc-centres{display:grid;gap:12.6px;max-width:none}
+.wc-centre{position:relative;padding:18px 19.8px 18px 23.4px;background:#fff;border:1px solid #e1e7f1;border-radius:14.4px;box-shadow:0 10.8px 21.6px -18px #071d5066}
+.wc-centre::before{content:"";position:absolute;left:0;top:14.4px;bottom:14.4px;width:3.6px;border-radius:0 3.6px 3.6px 0;background:linear-gradient(180deg,var(--orange),var(--orange-soft))}
+.wc-centre h4{margin:0 0 7.2px;font-size:15.3px;line-height:1.35;font-weight:700;color:var(--navy)}
+.wc-centre h4 small{display:block;margin-bottom:3.6px;color:var(--orange);font-size:9.45px;font-weight:700;letter-spacing:.18em}
+.wc-centre p{font-size:13.5px;line-height:1.75}
+.wc-modal.is-open .wc-body>*{animation:wc-up .6s var(--ease) both;animation-delay:calc(.12s + var(--k,0)*.07s)}
+@keyframes wc-up{from{opacity:0;transform:translateY(12.6px)}}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width:900px){
+  .wc-grid{gap:16.2px 18px}
+  .wc-card{gap:14.4px;padding:16.2px 16.2px 16.2px 14.4px;min-height:92px;border-radius:20px}
+  .wc-ico{width:50.4px;height:50.4px;border-radius:14.4px}
+  }
+@media (max-width:720px){
+  .wc{padding-inline:14.4px}
+  .wc-grid{grid-template-columns:1fr}
+  .wc-card{min-height:82.8px;padding:14.4px}
+  .wc-go{width:43.2px;height:43.2px}
+  .wc-rings{width:414px;height:414px;right:-180px;top:-180px}
+  .wc-rings b{transform-origin:3.6px 210.6px}
+  .wc-modal{padding:10.8px;align-items:end}
+  .wc-dialog{max-height:92vh;border-radius:19.8px}
+  .wc-body p{font-size:13.95px;line-height:1.8}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .js .wc [data-reveal]{opacity:1;transform:none}
+  .js .wc .wc-rule{transform:none}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<section class="wc" id="why-choose-tmu" aria-labelledby="wc-title">
+  <div class="wc-rings" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+  <div class="wc-inner">
+    <header class="wc-head">
+      <p class="wc-eyebrow" data-reveal style="--i:0">Beyond the classroom</p>
+      <h2 class="wc-title" id="wc-title" data-reveal style="--i:1">Why choose <span>TMU?</span></h2>
+      <span class="wc-rule" aria-hidden="true"></span>
+    </header>
+
+    <ol class="wc-grid">
+      <li class="wc-item" data-reveal style="--i:2">
+        <button type="button" class="wc-card" data-open="1" aria-haspopup="dialog">
+          <span class="wc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5M9 18.5h6"/><circle cx="10.5" cy="12" r="2.6"/><path d="M12.4 13.9l1.8 1.8"/></svg></span>
+          <span class="wc-name">Research and Development Cell</span>
+          <span class="wc-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8.5 7H17v8.5"/></svg></span>
+        </button>
+      </li>
+      <li class="wc-item" data-reveal style="--i:3">
+        <button type="button" class="wc-card" data-open="2" aria-haspopup="dialog">
+          <span class="wc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 18.5a4 4 0 0 1-.4-7.98 5.5 5.5 0 0 1 10.7-1.3 4.6 4.6 0 0 1 .7 9.28H6.5z"/><path d="M9.5 14.5l2.5 2.5 2.5-2.5M12 11.5V17"/></svg></span>
+          <span class="wc-name">AWS Academy Programme</span>
+          <span class="wc-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8.5 7H17v8.5"/></svg></span>
+        </button>
+      </li>
+      <li class="wc-item" data-reveal style="--i:4">
+        <button type="button" class="wc-card" data-open="3" aria-haspopup="dialog">
+          <span class="wc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c3 2 4.5 5 4.5 8.5L14.5 15h-5l-2-3.5C7.5 8 9 5 12 3z"/><circle cx="12" cy="9.5" r="1.5"/><path d="M9.5 15L7 18l2.5-.5M14.5 15l2.5 3-2.5-.5M12 17.5V21"/></svg></span>
+          <span class="wc-name">Business Incubation Centre</span>
+          <span class="wc-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8.5 7H17v8.5"/></svg></span>
+        </button>
+      </li>
+      <li class="wc-item" data-reveal style="--i:5">
+        <button type="button" class="wc-card" data-open="4" aria-haspopup="dialog">
+          <span class="wc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5L2 9z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5M22 9v6"/></svg></span>
+          <span class="wc-name">NEP 2020 Implementation</span>
+          <span class="wc-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8.5 7H17v8.5"/></svg></span>
+        </button>
+      </li>
+      <li class="wc-item" data-reveal style="--i:6">
+        <button type="button" class="wc-card" data-open="5" aria-haspopup="dialog">
+          <span class="wc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18M10.5 13v2h3v-2"/></svg></span>
+          <span class="wc-name">Placement Cell</span>
+          <span class="wc-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8.5 7H17v8.5"/></svg></span>
+        </button>
+      </li>
+      <li class="wc-item" data-reveal style="--i:7">
+        <button type="button" class="wc-card" data-open="6" aria-haspopup="dialog">
+          <span class="wc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20.5h16"/><rect x="5" y="13" width="3.2" height="7.5" rx=".6"/><rect x="10.4" y="9" width="3.2" height="11.5" rx=".6"/><rect x="15.8" y="11" width="3.2" height="9.5" rx=".6"/><circle cx="12" cy="4.2" r="1.6"/><path d="M12 7v1"/></svg></span>
+          <span class="wc-name">CTLD’s Personality Development Programmes</span>
+          <span class="wc-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8.5 7H17v8.5"/></svg></span>
+        </button>
+      </li>
+      <li class="wc-item" data-reveal style="--i:8">
+        <button type="button" class="wc-card" data-open="7" aria-haspopup="dialog">
+          <span class="wc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="1.8"/><path d="M12 8v6M9 11h6M10 21v-3.5h4V21"/></svg></span>
+          <span class="wc-name">Super Speciality Hospital</span>
+          <span class="wc-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8.5 7H17v8.5"/></svg></span>
+        </button>
+      </li>
+      <li class="wc-item" data-reveal style="--i:9">
+        <button type="button" class="wc-card" data-open="8" aria-haspopup="dialog">
+          <span class="wc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx=".8"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg></span>
+          <span class="wc-name">Specialised Centres of Excellence</span>
+          <span class="wc-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8.5 7H17v8.5"/></svg></span>
+        </button>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= MODAL ================= -->
+<div class="wc-modal" id="wc-modal" hidden>
+  <div class="wc-overlay" data-close></div>
+  <div class="wc-dialog" role="dialog" aria-modal="true" aria-labelledby="wc-mtitle" tabindex="-1">
+    <button type="button" class="wc-close" id="wc-close" aria-label="Close dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <div class="wc-scroll" id="wc-scroll">
+      <div class="wc-mhead">
+        <h3 class="wc-mtitle" id="wc-mtitle"></h3>
+      </div>
+      <div class="wc-body" id="wc-body"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= CONTENT (source of truth) ================= -->
+<template id="wc-c-1"><p>TMU’s Research and Development (R&amp;D) Centre is a multidisciplinary centre committed to advancing research, education, and collaboration with industry and society. By integrating science, engineering, and technology with sustainable practices, the centre develops innovative and holistic solutions to global challenges. With over 50 active faculty researchers, the University submitted 11 project proposals in 2024, securing approval for 4 of them. Initiatives like research incentives, seed money projects, and the Research Excellence Award inspire innovation among students. The cell also organises workshops on research proposal writing and securing grants, empowering scholars and faculty to excel in their pursuits.</p></template>
+<template id="wc-c-2"><p>TMU’s membership with Amazon Web Services (AWS) Academy bridges academia and industry by equipping students with in-demand cloud computing skills. Through this programme, students gain access to industry-aligned courses, certifications, and career opportunities in the rapidly growing cloud sector. Faculty members also receive expert mentorship, enhancing their ability to deliver innovative education. This programme provides a comprehensive curriculum designed and maintained by AWS experts, helping educators and students stay at the forefront of cloud innovation. By embedding AWS Academy courses into its curriculum, TMU is cultivating a new generation of cloud computing professionals ready to tackle global challenges.</p></template>
+<template id="wc-c-3"><p>TMU’s Business Incubation Centre (BIC) provides a comprehensive range of services to nurture startups at every stage, from ideation to execution. It is recognised under MeitY’s GENESIS scheme as one of only 65 institutions in India to achieve this distinction. This recognition enables TMU to offer funding support of up to ₹1 crore for Deep Tech Startups. Students benefit from extensive mentorship, state-of-the-art laboratory facilities for product development and testing, and coworking spaces that foster collaboration. The Centre also offers invaluable networking opportunities, connecting startups with industry experts, potential collaborators, and investors to accelerate growth. Additionally, it assists with DPIIT registration, ensuring official recognition and access to various benefits. Diverse funding avenues, including private investors, government grants, and in-house support, enable startups to scale effectively.</p></template>
+<template id="wc-c-4"><p>TMU is strategically aligned with the future of education by implementing the National Education Policy (NEP) 2020 in a phased manner to redefine learning. Starting from the 2023-24 academic session, TMU has made significant curriculum enhancements across programmes such as BCA, BBA (Data Analytics), BFA, and more. By adopting a national credit framework and outcome-based education (OBE), the University ensures students receive an education aligned with industry standards. The establishment of Centres of Excellence in various technology domains further underlines TMU’s commitment to future-ready learning.</p></template>
+<template id="wc-c-5"><p>TMU’s dedicated placement cell, the Corporate Resource Centre (CRC), is designed to enhance students’ career prospects. Serving as a vital link between academic learning and professional opportunities, CRC provides a range of services, including career counselling, internships, placements, and job search assistance. By equipping students with the resources and support needed for career development, the Centre ensures they are well-prepared to excel in their chosen fields. With an impressive placement rate of 82%, CRC demonstrates its effectiveness in guiding students towards successful career paths.</p></template>
+<template id="wc-c-6"><p>Understanding that 88% of a candidate’s success in corporate interviews depends on soft skills, the Centre for Teaching, Learning and Development at TMU focuses on fostering essential life skills alongside academic excellence. The Centre offers training in quantitative, reasoning, and verbal abilities while enhancing interpersonal skills such as communication and teamwork. This holistic approach ensures students are not only academically competent but also equipped to meet real-world challenges, making them truly career-ready.</p></template>
+<template id="wc-c-7"><p>TMU Hospital is a leading healthcare facility offering super-speciality care and advanced clinical services with a bed strength of 900+. It features modern diagnostic facilities, modular operation theatres, and specialised departments, including cardiology, neurology, gastroenterology, and orthopaedics. Equipped with cutting-edge technology like MRI, CT, and dialysis units, the hospital provides 24/7 emergency and trauma care, serving Moradabad and surrounding districts. The hospital also boasts a modern infertility centre, a well-equipped blood bank, and a dedicated coronary care unit, ensuring comprehensive medical support on campus. It also offers hands-on practical training for medical, nursing, and allied health students, allowing them to gain real-world experience in a professional environment.</p></template>
+<template id="wc-c-8"><div class="wc-centres">
+  <section class="wc-centre"><h4><small>CENTRE 1</small>Centre of Excellence by NVIDIA</h4><p>The Centre serves as a hub for nurturing technical talent and fostering research that drives transformative solutions in the digital era through NVIDIA’s cutting-edge innovations in AI, deep learning, and high-performance computing.</p></section>
+  <section class="wc-centre"><h4><small>CENTRE 2</small>Centre of Excellence in Cyber Security by WhizHack Technologies</h4><p>This Centre focuses on advanced cybersecurity solutions. In collaboration with WhizHack Technologies, it equips students with the skills to tackle modern-day cyber threats through real-time simulations, certifications, and expert-led training.</p></section>
+  <section class="wc-centre"><h4><small>CENTRE 3</small>Centre of Excellence in Civil Engineering by UltraTech Cement</h4><p>The Centre offers hands-on training and insights into sustainable construction practices. Partnering with UltraTech Cement, it bridges the gap between academia and industry through innovative workshops, live projects, and expert mentorship.</p></section>
+  <section class="wc-centre"><h4><small>CENTRE 4</small>Centre of Excellence for Indian Knowledge System</h4><p>It promotes interdisciplinary research and fosters a deeper understanding of India’s timeless knowledge systems, linking the traditional past with the modern future.</p></section>
+</div></template>
+
+<script>
+(() => {
+  'use strict';
+  const RM = matchMedia('(prefers-reduced-motion: reduce)');
+  const section = document.getElementById('why-choose-tmu');
+  const modal = document.getElementById('wc-modal');
+  const dialog = modal.querySelector('.wc-dialog');
+  const closeBtn = document.getElementById('wc-close');
+  const scroller = document.getElementById('wc-scroll');
+  const elTitle = document.getElementById('wc-mtitle'), elBody = document.getElementById('wc-body');
+  let opener = null, closeTimer = 0, isOpen = false;
+
+  /* ---- entrance when scrolled into view ---- */
+  const enter = () => section.classList.add('is-in');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { enter(); io.disconnect(); } }, { threshold: 0.12 });
+    io.observe(section);
+  } else enter();
+
+  /* ---- hover glow follows the pointer ---- */
+  section.querySelectorAll('.wc-card').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+    card.addEventListener('click', (e) => {
+      const r = card.getBoundingClientRect();
+      if (!RM.matches) {
+        const s = Math.max(r.width, r.height) * 2, rp = document.createElement('span');
+        rp.className = 'wc-ripple';
+        const x = e.clientX ? e.clientX - r.left : r.width / 2, y = e.clientY ? e.clientY - r.top : r.height / 2;
+        rp.style.cssText = `width:${s}px;height:${s}px;left:${x - s / 2}px;top:${y - s / 2}px`;
+        card.appendChild(rp); setTimeout(() => rp.remove(), 720);
+        card.classList.remove('is-pressed'); void card.offsetWidth; card.classList.add('is-pressed');
+      }
+      openModal(card);
+    });
+  });
+
+  /* ---- modal ---- */
+  function lockScroll() {
+    const de = document.documentElement, gap = innerWidth - de.clientWidth;
+    de.style.overflow = 'hidden';
+    if (gap > 0) document.body.style.paddingRight = gap + 'px';
+  }
+  function unlockScroll() { document.documentElement.style.overflow = ''; document.body.style.paddingRight = ''; }
+
+  function openModal(card) {
+    const id = card.dataset.open, tpl = document.getElementById('wc-c-' + id);
+    if (!tpl) return;
+    clearTimeout(closeTimer);
+    opener = card;
+    elTitle.textContent = card.querySelector('.wc-name').textContent;
+    elBody.replaceChildren(tpl.content.cloneNode(true));
+    [...elBody.children].forEach((c, i) => c.style.setProperty('--k', i));
+    elBody.querySelectorAll('.wc-centre').forEach((c, i) => c.style.setProperty('--k', i + 1));
+    scroller.scrollTop = 0;
+    modal.hidden = false;
+    lockScroll();
+    isOpen = true;
+    void modal.offsetWidth;
+    modal.classList.add('is-open');
+    setTimeout(() => closeBtn.focus({ preventScroll: true }), RM.matches ? 0 : 120);
+  }
+
+  function closeModal() {
+    if (!isOpen) return;
+    isOpen = false;
+    modal.classList.remove('is-open');
+    closeTimer = setTimeout(() => {
+      modal.hidden = true; unlockScroll();
+      if (opener) opener.focus({ preventScroll: true });
+    }, RM.matches ? 0 : 330);
+  }
+
+  closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if (!dialog.contains(e.target)) closeModal(); });
+  document.addEventListener('keydown', (e) => {
+    if (!isOpen) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeModal(); return; }
+    if (e.key === 'Tab') {            // keep focus inside the dialog
+      const f = [...dialog.querySelectorAll('button,[href],[tabindex]:not([tabindex="-1"])')];
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+})();
+</script>
+</body>
+</html>
