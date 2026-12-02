@@ -309,105 +309,237 @@ document.querySelectorAll('[data-apply-mode]').forEach((link) => link.addEventLi
   returnToApplication(mode, mode === 'login' ? '[name="email"]' : '[name="name"]');
 }));
 
-const programmeDataElement = document.querySelector('#programme-data');
-const catalogueGrid = document.querySelector('#programme-catalogue');
+/* ---------- All Programmes (03): academic-area cards, search, typo-tolerant matching, level filters ----------
+   Self-contained: every name lives inside this closure and every DOM hook is prefixed ap- / scoped to #programmes. */
+(() => {
+  'use strict';
+  const root = document.getElementById('programmes');
+  const dataEl = document.getElementById('programme-data');
+  if (!root || !dataEl) return;
 
-if (programmeDataElement && catalogueGrid) {
-  const catalogueData = JSON.parse(programmeDataElement.textContent);
-  const categories = catalogueData.categories;
-  // Interleave academic areas so the first page introduces a range of subjects.
+  /* ------------------------------------------------------------------ data */
+  const RM = matchMedia('(prefers-reduced-motion: reduce)');
+  // [key, full name, short label]. Full names are used only for search matching and the enquiry hand-off; the interface shows the short labels.
+  const LEVELS = [['UG', 'Undergraduate', 'UG'], ['PG', 'Postgraduate', 'PG'], ['Diploma', 'Diploma', 'Diploma']];
+  const LEVEL_NAME = { UG: 'Undergraduate', PG: 'Postgraduate', Diploma: 'Diploma' };
+  const SHORT = { UG: 'UG', PG: 'PG', Diploma: 'Diploma' };
+  const LEVEL_RANK = { UG: 0, PG: 1, Diploma: 2 };
+
+  const catalogue = JSON.parse(dataEl.textContent).categories;
+  const areas = catalogue.map((c) => ({ id: c.id, name: c.name, count: c.programs.length }));
   const programmes = [];
-  const longestCategory = Math.max(...categories.map((category) => category.programs.length));
-  for (let index = 0; index < longestCategory; index += 1) {
-    categories.forEach((category) => {
-      if (category.programs[index]) programmes.push({ ...category.programs[index], college: category.name, collegeId: category.id });
-    });
-  }
-  const programmeMap = new Map(programmes.map((programme) => [String(programme.id), programme]));
-  const search = document.querySelector('#programme-search');
-  const college = document.querySelector('#programme-college');
-  const levelButtons = [...document.querySelectorAll('[data-level]')];
-  const results = document.querySelector('#programme-results');
-  const empty = document.querySelector('#programme-empty');
-  const more = document.querySelector('#programme-more');
-  const showAll = document.querySelector('#programme-show-all');
-  const pagination = document.querySelector('.catalogue-pagination');
-  const levelNames = { UG: 'Undergraduate', PG: 'Postgraduate', Diploma: 'Diploma' };
-  let currentLevel = 'all';
-  let visibleCount = 12;
+  catalogue.forEach((c) => c.programs.forEach((p) => programmes.push({ ...p, college: c.name, collegeId: c.id, ord: programmes.length })));
 
-  const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
+  const norm = (s) => String(s).toLowerCase().replace(/\./g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  // hay2 joins a lone letter to the word after it ("M Pharm" -> "mpharm", "B Ed" -> "bed") so abbreviations match however they are typed
+  programmes.forEach((p) => { p.hay = norm(`${p.title} ${p.college} ${LEVEL_NAME[p.level] || p.level}`); p.hay2 = p.hay.replace(/\b([a-z]) (?=[a-z])/g, '$1'); });
+  const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const pad = (n) => String(n).padStart(2, '0');
+  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
-  function renderProgrammes() {
-    const words = search.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
-    const matching = programmes.filter((programme) => {
-      const haystack = `${programme.title} ${programme.college} ${levelNames[programme.level] || programme.level}`.toLocaleLowerCase();
-      return (currentLevel === 'all' || programme.level === currentLevel)
-        && (college.value === 'all' || programme.collegeId === college.value)
-        && words.every((word) => haystack.includes(word));
-    });
-    const visible = matching.slice(0, visibleCount);
-    catalogueGrid.innerHTML = visible.map((programme) => `<article class="catalogue-card">
-      <div class="catalogue-meta"><span>${escapeHTML(levelNames[programme.level] || programme.level)}</span><span aria-hidden="true">↗</span></div>
-      <p class="catalogue-college">${escapeHTML(programme.college)}</p><h3>${escapeHTML(programme.title)}</h3>
-      <div class="catalogue-actions"><a href="https://www.tmu.ac.in/programme/${encodeURIComponent(programme.slug)}" target="_blank" rel="noopener">Course details <span aria-hidden="true">↗</span></a><button type="button" data-programme-id="${escapeHTML(programme.id)}" aria-label="Enquire about ${escapeHTML(programme.title)}">Enquire <span aria-hidden="true">→</span></button></div></article>`).join('');
-    results.textContent = `Showing ${visible.length} of ${matching.length} programmes`;
-    empty.hidden = matching.length !== 0;
-    pagination.hidden = visible.length >= matching.length;
-    showAll.textContent = `Show all ${matching.length} programmes`;
-    levelButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.level === currentLevel)));
-  }
+  /* ----------------------------------------------------------------- state */
+  const state = { q: '', level: 'all', expanded: false };    // level: per-area selection ('all' | 'UG' | 'PG' | 'Diploma')
+  const active = () => !!state.q.trim();
 
-  function resetCataloguePage() {
-    visibleCount = 12;
-    renderProgrammes();
-  }
-  search.addEventListener('input', resetCataloguePage);
-  college.addEventListener('change', resetCataloguePage);
-  levelButtons.forEach((button) => button.addEventListener('click', () => {
-    currentLevel = button.dataset.level;
-    resetCataloguePage();
-  }));
-  document.querySelector('#programme-reset').addEventListener('click', () => {
-    search.value = '';
-    college.value = 'all';
-    currentLevel = 'all';
-    resetCataloguePage();
-  });
-  more.addEventListener('click', () => {
-    visibleCount += 12;
-    renderProgrammes();
-  });
-  showAll.addEventListener('click', () => {
-    visibleCount = programmes.length;
-    renderProgrammes();
-  });
-  catalogueGrid.addEventListener('click', (event) => {
-    const button = event.target.closest('[data-programme-id]');
-    if (!button) return;
-    const programme = programmeMap.get(button.dataset.programmeId);
-    if (!programme) return;
-    const stream = form.querySelector('[name="stream"]');
-    if (![...stream.options].some((option) => option.value === programme.college)) {
-      const option = document.createElement('option');
-      option.value = programme.college;
-      option.textContent = programme.college;
-      stream.appendChild(option);
+  const $ = (id) => document.getElementById(id);
+  const el = {
+    cols: $('ap-cols'), none: $('ap-none'), noneMsg: $('ap-none-msg'), noneClear: $('ap-none-clear'), status: $('programme-results'),
+    search: $('programme-search'), clear: $('ap-clear'), seg: $('ap-seg'), more: $('ap-more'), moreWrap: $('ap-more-wrap'), live: $('ap-live')
+  };
+
+  /* ------------------------------------------------------------ filtering */
+  /* ---- typo-tolerant search (Levenshtein) over the real catalogue; exact matches always win, fuzzy only fills in when nothing matches exactly ---- */
+  const CAP = 6;                                                        // academic areas shown before "See More"
+  programmes.forEach((p) => { p.toks = [...new Set(p.hay.split(' ').concat(p.hay2.split(' ')))]; });
+  function lev(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= a.length; i++) {
+      const cur = [i]; let low = i;
+      for (let j = 1; j <= b.length; j++) {
+        const v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        cur[j] = v; if (v < low) low = v;
+      }
+      if (low > max) return max + 1;
+      prev = cur;
     }
-    stream.value = programme.college;
-    form.querySelector('[name="programme-type"]').value = levelNames[programme.level] || programme.level;
-    const specialisation = form.querySelector('[name="specialization"]');
-    specialisation.querySelectorAll('[data-catalogue-option]').forEach((option) => option.remove());
-    const option = document.createElement('option');
-    option.value = programme.title;
-    option.textContent = programme.title;
-    option.dataset.catalogueOption = 'true';
-    specialisation.appendChild(option);
-    specialisation.value = programme.title;
-    returnToApplication('register', '[name="name"]');
+    return prev[b.length];
+  }
+  // a lone letter joins the word after it ("b tec" -> "btec"), mirroring how the catalogue text is normalised
+  function qTerms(q) {
+    const w = norm(q).split(' ').filter(Boolean), out = [];
+    for (let i = 0; i < w.length; i++) { if (w[i].length === 1 && i + 1 < w.length) { out.push(w[i] + w[i + 1]); i++; } else out.push(w[i]); }
+    return out;
+  }
+  function wordScore(p, w) {
+    if (p.hay.includes(w) || p.hay2.includes(w)) return p.toks.some((t) => t.startsWith(w)) ? 1.05 : 1;
+    if (w.length < 4) return 0;
+    const allow = w.length <= 5 ? 1 : w.length <= 8 ? 2 : 3;
+    let best = allow + 1;
+    for (const t of p.toks) {
+      if (t.length < 3 || t.length + allow < w.length) continue;
+      const d = Math.min(lev(w, t, allow), t.length > w.length ? lev(w, t.slice(0, w.length), allow) : allow + 1);
+      if (d < best) best = d;
+    }
+    return best <= allow ? 0.9 - 0.1 * best : 0;
+  }
+  const sc = { q: null, map: null, fuzzy: false };
+  function search(q) {
+    if (sc.q === q) return sc;
+    const terms = qTerms(q), full = norm(q);
+    sc.q = q; sc.map = null; sc.fuzzy = false;
+    if (!terms.length) return sc;
+    const map = new Map(); let exact = false;
+    programmes.forEach((p) => {
+      let sum = 0;
+      for (const w of terms) { const v = wordScore(p, w); if (!v) { sum = 0; break; } sum += v; }
+      if (!sum) return;
+      let s = sum / terms.length;
+      if (p.hay.includes(full) || p.hay2.includes(full)) s += 0.1;
+      map.set(p.id, s); if (s >= 1) exact = true;
+    });
+    if (exact) map.forEach((v, id) => { if (v < 1) map.delete(id); });
+    sc.map = map; sc.fuzzy = !exact && map.size > 0;
+    return sc;
+  }
+  function select({ area = 'all', level = 'all', q = state.q } = {}) {
+    const m = q.trim() ? search(q).map : null;
+    return programmes.filter((p) => (area === 'all' || p.collegeId === area) && (level === 'all' || p.level === level) && (!m || m.has(p.id)));
+  }
+  const tally = (list) => ({ UG: list.filter((p) => p.level === 'UG').length, PG: list.filter((p) => p.level === 'PG').length, Diploma: list.filter((p) => p.level === 'Diploma').length, all: list.length });
+  const byLevel = (a, b) => (LEVEL_RANK[a.level] - LEVEL_RANK[b.level]) || (a.ord - b.ord);
+  const full = {};                                                     // untouched per-area totals (ignore the search)
+  areas.forEach((a) => { full[a.id] = tally(select({ area: a.id, q: '' })); });
+
+  /* --------------------------------------------------------------- cards */
+  const cards = areas.map((a, i) => {
+    const k = 'ap-' + i;
+    const art = document.createElement('article');
+    art.className = 'ap-card'; art.dataset.area = a.id; art.style.setProperty('--i', i);
+    art.setAttribute('aria-labelledby', k + '-h');
+    art.innerHTML =
+      `<h3 class="ap-card-h"><span class="ap-cname" id="${k}-h">${esc(a.name)}</span><span class="ap-ccount"></span></h3>
+       <div class="ap-rowswrap"><ul class="ap-rows" tabindex="0" aria-label="${esc(a.name)} programmes"></ul></div>`;
+    return { a, i, el: art, count: art.querySelector('.ap-ccount'), rows: art.querySelector('.ap-rows'), matches: 0 };
   });
-  renderProgrammes();
-}
+  const cardById = new Map(cards.map((c) => [c.a.id, c]));
+
+  function rowHTML(p) {
+    return `<li class="ap-row" data-id="${esc(p.id)}"><div class="ap-rmain"><span class="ap-name"><b class="ap-lvt lv-${esc(p.level)}">${esc(SHORT[p.level])}:</b> ${esc(p.title)}</span></div></li>`;
+  }
+
+  function paintCard(c) {
+    const id = c.a.id, total = full[id].all;
+    const m = active() ? search(state.q).map : null;
+    const list = select({ area: id, level: state.level }).sort(m ? (a, b) => (m.get(b.id) - m.get(a.id)) || byLevel(a, b) : byLevel);
+    c.matches = list.length; c.best = m && list.length ? m.get(list[0].id) : 0;
+    const filtered = active() || state.level !== 'all';
+    c.count.innerHTML = filtered ? `<b>${list.length}</b> of ${plural(total, 'programme')}` : `<b>${total}</b> ${total === 1 ? 'programme' : 'programmes'}`;
+    if (list.length) c.rows.innerHTML = list.map(rowHTML).join('');
+    else c.rows.innerHTML = `<li class="ap-rowmsg">No ${state.level === 'all' ? '' : esc(SHORT[state.level]) + ' '}programmes ${active() ? `match “${esc(state.q.trim())}”` : 'in this area'}.</li>`;
+    c.rows.scrollTop = 0;
+  }
+
+  /* ----------------------------------------------- columns / responsive layout */
+  let sig = '';
+  const colCount = () => { const w = root.clientWidth; return w >= 820 ? 3 : w >= 560 ? 2 : 1; };
+  let cur = cards;
+  function layout(list) {
+    if (Array.isArray(list)) cur = list;
+    const n = colCount(), vis = cur;
+    const s = n + ':' + vis.map((c) => c.i).join();
+    if (s === sig) return;
+    sig = s;
+    el.cols.style.setProperty('--cols', n);
+    el.cols.replaceChildren(...vis.map((c) => c.el));
+  }
+  el.cols.addEventListener('animationend', (e) => { if (e.target.classList && e.target.classList.contains('ap-card')) e.target.classList.add('is-set'); });
+
+  /* ---------------------------------------------------------- paint all */
+  function paintAll() {
+    cards.forEach((c) => { paintCard(c); c.hidden = active() && c.matches === 0; });
+    const ordered = active() ? cards.slice().sort((a, b) => (b.best - a.best) || (a.i - b.i)) : cards;   // closest matches first while searching
+    const shown = ordered.filter((c) => !c.hidden);
+    const total = shown.reduce((t, c) => t + c.matches, 0);
+    const capped = !active() && !state.expanded && shown.length > CAP;                                    // searching always shows every match
+    const vis = capped ? shown.slice(0, CAP) : shown;
+    layout(vis);
+    let k = 0; vis.forEach((c) => { if (!c.el.classList.contains('is-set')) c.el.style.setProperty('--i', k++); });   // newly revealed cards stagger in
+    el.moreWrap.hidden = active() || shown.length <= CAP;
+    el.more.setAttribute('aria-expanded', String(state.expanded));
+    el.more.firstElementChild.textContent = state.expanded ? 'See Less' : 'See More';
+    const none = active() && shown.length === 0;
+    el.cols.hidden = none; el.none.hidden = !none;
+    if (none) el.noneMsg.innerHTML = `Nothing matches <b>“${esc(state.q.trim())}”</b>. Try another subject or degree.`;
+    const lvlTxt = state.level !== 'all' ? ` · ${LEVEL_NAME[state.level]}` : '';
+    el.status.innerHTML = (!active() && state.level === 'all')
+      ? `${plural(areas.length, 'academic area')} · ${plural(programmes.length, 'programme')}`
+      : (none ? 'No matches' : `<b>${plural(total, 'programme')}</b>${active() ? ` for “${esc(state.q.trim())}”${search(state.q).fuzzy ? ' (closest matches)' : ''}` : ''}${lvlTxt} · ${plural(cards.filter((c) => c.matches > 0).length, 'academic area')}`);
+    el.search.parentElement.classList.toggle('has-q', !!el.search.value);
+  }
+  function changeQuery(v) { state.q = v; paintAll(); }
+
+  /* -------------------------------------------------------- interactions */
+  let fadeT = 0;
+  root.addEventListener('click', (e) => {
+    const sb = e.target.closest('#ap-seg [data-lv]');
+    if (!sb) return;
+    state.level = sb.dataset.lv;
+    el.seg.querySelectorAll('[data-lv]').forEach((b) => b.setAttribute('aria-pressed', String(b === sb)));
+    clearTimeout(fadeT);
+    if (RM.matches) { paintAll(); return; }
+    cards.forEach((c) => c.el.classList.add('is-fade'));            // fade whole cards out, swap content, fade back in
+    fadeT = setTimeout(() => { paintAll(); cards.forEach((c) => c.el.classList.remove('is-fade')); }, 180);
+  });
+
+  el.more.addEventListener('click', () => {
+    state.expanded = !state.expanded;
+    paintAll();
+    if (!state.expanded) { const r = el.more.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) el.more.scrollIntoView({ block: 'center', behavior: RM.matches ? 'auto' : 'smooth' }); }
+  });
+
+  let typing = 0;
+  function setQuery(v, { focus = false } = {}) {
+    clearTimeout(typing);
+    el.search.value = v;
+    changeQuery(v);
+    if (focus) el.search.focus();
+  }
+  el.search.addEventListener('input', () => {
+    clearTimeout(typing);
+    typing = setTimeout(() => changeQuery(el.search.value), 90);
+    el.search.parentElement.classList.toggle('has-q', !!el.search.value);
+  });
+  el.search.addEventListener('keydown', (e) => { if (e.key === 'Escape' && el.search.value) { e.preventDefault(); setQuery(''); } });
+  el.clear.addEventListener('click', () => setQuery('', { focus: true }));
+  el.noneClear.addEventListener('click', () => setQuery('', { focus: true }));
+
+  /* "/" jumps to search while this section is on screen */
+  let inView = false;
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey || !inView) return;
+    const t = e.target; if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return;
+    e.preventDefault(); el.search.focus();
+  });
+
+  /* ------------------------------------------------- entrance + live state */
+  el.search.placeholder = `Search ${programmes.length} programmes by subject or degree`;
+  root.classList.add('ap-js');
+  let entered = false;
+  const onEnter = () => { if (entered) return; entered = true; root.classList.add('is-in'); };
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((es) => es.forEach((e) => {
+      inView = e.isIntersecting; root.classList.toggle('is-live', e.isIntersecting);
+      if (e.isIntersecting) onEnter();
+    }), { threshold: 0.08 }).observe(root);
+  } else { inView = true; root.classList.add('is-live'); onEnter(); }
+
+  let rz = 0;
+  const relayout = () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => layout()); };
+  if ('ResizeObserver' in window) new ResizeObserver(relayout).observe(root); else addEventListener('resize', relayout);
+
+  paintAll();
+})();
 
 /* ---------- Awards & Recognition: certificate showcase ---------- */
 (() => {

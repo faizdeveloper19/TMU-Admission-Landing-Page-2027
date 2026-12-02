@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071d50">
+  <title>Admissions 2026–27 | Teerthanker Mahaveer University</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* PREVIEW SHELL ONLY – drop these rules when merging into the main site */
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:24px}
+    body{margin:0;min-width:320px;background:#f8f7f2;font-family:"DM Sans","Segoe UI",sans-serif}
+    [hidden]{display:none!important}
+
+    /* =====================================================================
+       01 / LANDING HERO — "The Open Door"
+       Every rule is scoped to .hx-root / hx- prefixed classes.
+       ===================================================================== */
+    .hx-root{
+      --navy:#071d50;--navy-deep:#041238;--blue:#103d83;--blue-2:#1d4372;--yellow:#ffd044;--gold:#e9a81f;--amber:#c98a00;
+      --ink:#172444;--slate:#6c7a99;--line:#dce0e4;--paper:#f8f7f2;--err:#b8402a;
+      --ease:cubic-bezier(.2,.8,.2,1);
+      position:relative;isolation:isolate;overflow:clip;color:var(--ink);font-family:"DM Sans","Segoe UI",sans-serif;background:var(--paper)}
+    .hx-root *,.hx-root *::before,.hx-root *::after{box-sizing:border-box}
+    .hx-root :is(h1,h2,p,figure,ul){margin:0;padding:0}
+    .hx-root button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
+    .hx-root a{color:inherit;-webkit-tap-highlight-color:transparent}
+    .hx-root :focus-visible{outline:3px solid #9c6c00;outline-offset:3px}
+    .hx-dark :focus-visible{outline-color:var(--yellow)}
+    .hx-vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+    .hx-ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+    /* ---------- entrance choreography (pure CSS, so nothing is ever stuck hidden) ---------- */
+    .hx-in{animation:hx-rise .95s var(--ease) both;animation-delay:calc(var(--d,0)*1s)}
+    @keyframes hx-rise{from{opacity:0;transform:translateY(24px)}}
+    @keyframes hx-up{from{transform:translateY(112%)}}
+    @keyframes hx-spin{to{transform:rotate(360deg)}}
+    @keyframes hx-draw{from{stroke-dashoffset:1}}
+    @keyframes hx-kb{from{transform:scale(1.13)}to{transform:scale(1.02)}}
+    @keyframes hx-fill{from{width:0}to{width:100%}}
+    @keyframes hx-pulse{50%{box-shadow:0 0 0 6px #5fd39a26;opacity:.75}}
+    @keyframes hx-float{50%{transform:translateY(-6px)}}
+
+    /* ---------- top bar ---------- */
+    .hx-bar{background:var(--navy);height:94px;display:flex;align-items:center;position:relative;z-index:3}
+    .hx-bar-in{width:min(calc(100% - 80px),1320px);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .hx-logo{display:inline-flex;align-items:center;text-decoration:none;min-width:0}
+    .hx-logo img{display:block;height:68px;width:auto;max-width:100%}
+    .hx-wordmark{display:flex;align-items:center;gap:14px;color:#fff}
+    .hx-seal{flex:none;width:58px;height:58px}
+    .hx-wm-t{display:grid;gap:1px;padding-left:14px;border-left:2px solid var(--gold);line-height:1.1}
+    .hx-wm-t b{font-size:15px;font-weight:700;letter-spacing:.01em}
+    .hx-wm-t small{font-size:9px;opacity:.8;letter-spacing:.04em}
+    .hx-wm-t i{justify-self:start;margin-top:5px;padding:2px 7px;border-radius:3px;background:#1f9d55;font-style:normal;font-size:8.5px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+    .hx-wm-t i em{font-style:normal;display:inline-grid;place-items:center;width:13px;height:13px;margin:0 1px;border-radius:50%;background:var(--yellow);color:var(--navy);font-size:9px}
+    .hx-nav{display:flex;align-items:center;gap:6px}
+    .hx-nav a{padding:10px 16px;border-radius:999px;color:#c7d3ef;font-size:14px;font-weight:600;text-decoration:none;transition:background .3s,color .3s}
+    .hx-nav a:hover{color:#fff;background:#ffffff14}
+    .hx-nav .hx-nav-cta{background:var(--yellow);color:var(--navy);font-weight:700}
+    .hx-nav .hx-nav-cta:hover{background:#ffdb6b;color:var(--navy)}
+
+    /* ---------- hero shell ---------- */
+    .hx{position:relative;isolation:isolate;padding-block:clamp(34px,4.4vw,62px) clamp(56px,6.5vw,96px);
+      background:radial-gradient(ellipse at 0 42%,#ffe9a32b,transparent 48%),radial-gradient(circle at 92% 0,#103d8312,transparent 42%),var(--paper)}
+    .hx-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+    .hx-bg svg{position:absolute;top:-170px;right:-150px;width:720px;height:720px}
+    .hx-wrap{width:min(calc(100% - 80px),1320px);margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:clamp(32px,4vw,64px);align-items:start}
+    .hx-left{min-width:0;position:relative}
+
+    /* ---------- copy ---------- */
+    .hx-copy{position:relative}
+    .hx-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:22px;color:#5a6a8c;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+    .hx-eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px #e9a81f26}
+    .hx-title{color:var(--navy);font-size:clamp(46px,5.4vw,82px);line-height:.98;font-weight:600;letter-spacing:-.055em}
+    .hx-line{display:block;overflow:hidden;padding-bottom:.2em;margin-bottom:-.2em}
+    .hx-line>span{display:inline-block;animation:hx-up 1.1s var(--ease) both;animation-delay:calc(var(--d,0)*1s)}
+    .hx-poss{position:relative;display:inline-block;isolation:isolate}
+    .hx-ul{position:absolute;left:-1%;bottom:.01em;width:102%;height:.24em;z-index:-1;overflow:visible}
+    .hx-ul path{fill:none;stroke:var(--yellow);stroke-width:9px;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:0;animation:hx-draw 1.1s var(--ease) 1.1s both}
+    .hx-spark{position:absolute;top:2px;right:clamp(0px,3%,40px);width:clamp(30px,3.4vw,46px);height:auto;color:var(--gold);animation:hx-spin 22s linear infinite}
+    .hx-sub{max-width:46ch;margin-top:26px;color:#5b6a88;font-size:clamp(15px,1.25vw,17.5px);line-height:1.65}
+    .hx-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:30px}
+    .hx-btn{display:inline-flex;align-items:center;gap:18px;height:58px;padding:0 9px 0 28px;border-radius:999px;background:linear-gradient(180deg,#ffe58c,var(--yellow) 56%,#f5bd2e);color:var(--navy);font-size:15px;font-weight:700;letter-spacing:-.005em;text-decoration:none;
+      box-shadow:0 18px 30px -16px #ffd044dd,inset 0 1px 0 #fffc;transition:transform .45s var(--ease),box-shadow .35s}
+    .hx-btn b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--navy);color:var(--yellow);transition:transform .5s var(--ease)}
+    .hx-btn:hover{transform:translateY(-2px);box-shadow:0 24px 34px -16px #ffd044}
+    .hx-btn:hover b{transform:rotate(45deg)}
+    .hx-btn:active{transform:scale(.97)}
+    .hx-ghost{display:inline-flex;align-items:center;gap:10px;height:58px;padding:0 26px;border:1.5px solid #071d5030;border-radius:999px;color:var(--navy);font-size:15px;font-weight:600;text-decoration:none;transition:background .3s,color .3s,border-color .3s,transform .4s var(--ease)}
+    .hx-ghost:hover{background:var(--navy);border-color:var(--navy);color:#fff;transform:translateY(-2px)}
+    .hx-trust{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:26px}
+    .hx-trust li{list-style:none;display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 11px;border:1px solid #dfe5ee;border-radius:999px;background:#ffffffb3;color:#4b5d84;font-size:12.5px;font-weight:600;letter-spacing:-.005em}
+    .hx-trust .hx-ic{width:15px;height:15px;color:var(--gold)}
+    .hx-trust small{display:block;font-size:inherit;color:#8b752f;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-right:2px;display:inline}
+
+    /* ---------- image stage ---------- */
+    .hx-stage{position:relative;margin-top:clamp(34px,3.6vw,52px);display:grid;grid-template-columns:minmax(0,1fr) clamp(160px,24%,210px);gap:16px;height:clamp(390px,34vw,455px)}
+    .hx-dots{position:absolute;z-index:-1;left:-26px;bottom:-26px;width:170px;height:150px;background-image:radial-gradient(var(--gold) 1.7px,transparent 1.9px);background-size:16px 16px;opacity:.55}
+    .hx-main{position:relative;min-width:0;border-radius:28px;overflow:hidden;isolation:isolate;touch-action:pan-y;color:#fff;
+      background:radial-gradient(circle at 0 100%,#ffd04424,transparent 55%),linear-gradient(115deg,#0b214e 15%,#1d4372);
+      box-shadow:0 44px 70px -44px #071d50dd,0 0 0 1px #ffffff12 inset}
+    .hx-main::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#04123840 0%,transparent 26%,transparent 42%,#041238ee 100%)}
+    .hx-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1s var(--ease),visibility 0s 1s}
+    .hx-slide.is-on{opacity:1;visibility:visible;transition-delay:0s}
+    .hx-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s}
+    .hx-slide img.is-loaded{opacity:1}
+    .hx-slide.is-on img{animation:hx-kb 8s ease-out both}
+    .hx-slide figcaption{position:absolute;z-index:2;left:30px;right:30px;bottom:82px;display:grid;gap:12px;justify-items:start}
+    .hx-k{display:inline-block;padding:7px 12px;border-radius:999px;background:#ffffff1f;box-shadow:inset 0 0 0 1px #ffffff2e;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+    .hx-slide strong{display:block;max-width:15em;font-size:clamp(26px,2.9vw,40px);line-height:1.06;font-weight:600;letter-spacing:-.04em;text-wrap:balance}
+    .hx-slide strong em{font-style:normal;color:var(--yellow)}
+    .hx-slide.is-on figcaption>*{animation:hx-rise .9s var(--ease) .25s both}
+    .hx-slide.is-on figcaption>strong{animation-delay:.38s}
+    .hx-slide.is-missing{background:linear-gradient(115deg,#0b214e,#1d4372)}
+    .hx-count{position:absolute;z-index:2;top:22px;left:26px;color:#ffffffc8;font-size:12px;font-weight:700;letter-spacing:.16em;font-variant-numeric:tabular-nums}
+    .hx-count span{color:var(--yellow)}
+    .hx-ctrl{position:absolute;z-index:3;left:22px;right:22px;bottom:20px;display:flex;align-items:center;gap:12px}
+    .hx-segs{flex:1;display:flex;gap:6px;min-width:0}
+    .hx-seg{position:relative;flex:1;height:30px;max-width:72px}
+    .hx-seg::before{content:"";position:absolute;left:0;right:0;top:13px;height:4px;border-radius:4px;background:#ffffff40}
+    .hx-seg i{position:absolute;left:0;top:13px;height:4px;width:0;border-radius:4px;background:var(--yellow)}
+    .hx-seg.is-done i{width:100%}
+    .hx-seg.is-on i{animation:hx-fill var(--dur,6.5s) linear forwards}
+    .hx-main.is-paused .hx-seg.is-on i{animation-play-state:paused}
+    .hx-round{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;background:#ffffff1a;box-shadow:inset 0 0 0 1px #ffffff40;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;transition:background .3s,color .3s,transform .4s var(--ease)}
+    .hx-round:hover{background:var(--yellow);color:var(--navy)}
+    .hx-round:active{transform:scale(.92)}
+    .hx-round .hx-ic{width:17px;height:17px}
+    .hx-play .p2{display:none}.hx-play.is-playing .p1{display:none}.hx-play.is-playing .p2{display:block}
+
+    .hx-side{display:grid;grid-template-rows:1.6fr 1fr;gap:16px;min-height:0}
+    .hx-arch{position:relative;display:block;width:100%;margin-top:-32px;border-radius:999px 999px 24px 24px;overflow:hidden;border:6px solid var(--paper);background:linear-gradient(115deg,#0b214e,#1d4372);
+      box-shadow:0 34px 50px -30px #071d5099;translate:calc(var(--px,0)*-10px) calc(var(--py,0)*-8px);transition:translate .7s var(--ease),transform .5s var(--ease)}
+    .hx-arch:hover{transform:translateY(-3px)}
+    .hx-arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .9s,transform 1.4s var(--ease)}
+    .hx-arch img.is-loaded.is-on{opacity:1;transform:none}
+    .hx-arch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,#041238e0)}
+    .hx-arch span{position:absolute;z-index:1;left:0;right:0;bottom:14px;display:grid;justify-items:center;gap:3px;color:#fff;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+    .hx-arch span b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--yellow);color:var(--navy);transition:transform .5s var(--ease)}
+    .hx-arch:hover span b{transform:translateX(3px)}
+    .hx-arch .hx-ic{width:15px;height:15px}
+    .hx-note{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;padding:18px;border-radius:22px;background:var(--yellow);color:var(--navy);
+      box-shadow:0 26px 40px -28px #c98a00cc;translate:calc(var(--px,0)*7px) calc(var(--py,0)*6px);transition:translate .7s var(--ease)}
+    .hx-note::before,.hx-note::after{content:"";position:absolute;border:1px solid #071d5026;border-radius:50%}
+    .hx-note::before{width:150px;height:150px;right:-60px;top:-70px}.hx-note::after{width:230px;height:230px;right:-110px;top:-110px}
+    .hx-note small{font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+    .hx-note strong{font-size:clamp(16px,1.55vw,19px);line-height:1.15;font-weight:700;letter-spacing:-.03em}
+    .hx-note svg{position:absolute;top:14px;left:16px;width:20px;height:20px;color:var(--navy)}
+    .hx-badge{position:absolute;z-index:4;top:-34px;left:calc(100% - clamp(160px,24%,210px) - 76px);display:grid;place-items:center;width:108px;height:108px;border-radius:50%;background:var(--navy);color:var(--yellow);text-decoration:none;
+      box-shadow:0 20px 30px -14px #071d50bb,0 0 0 5px var(--paper);translate:calc(var(--px,0)*-16px) calc(var(--py,0)*-12px);transition:translate .7s var(--ease),transform .5s var(--ease)}
+    .hx-badge:hover{transform:scale(1.06)}
+    .hx-badge svg.ring{position:absolute;inset:0;width:100%;height:100%;animation:hx-spin 22s linear infinite}
+    .hx-badge svg.ring text{fill:var(--yellow);font:700 9.4px "DM Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase}
+    .hx-badge .hx-ic{width:26px;height:26px;stroke-width:2}
+
+    /* ---------- registration card ---------- */
+    .hx-card{position:relative;align-self:start;border-radius:24px;background:#fff;overflow:hidden;
+      box-shadow:0 50px 80px -44px #071d50a6,0 0 0 1px #dfe5ee;animation:hx-rise 1.1s var(--ease) .25s both}
+    .hx-card-top{position:relative;isolation:isolate;overflow:hidden;padding:20px 26px 22px;color:#fff;background:radial-gradient(circle at 0 100%,#ffd04424,transparent 55%),linear-gradient(115deg,#0b214e 15%,#1d4372)}
+    .hx-card-top::before,.hx-card-top::after{content:"";position:absolute;z-index:-1;border:1px solid #ffffff17;border-radius:50%}
+    .hx-card-top::before{width:230px;height:230px;top:-70px;right:-96px}.hx-card-top::after{width:370px;height:370px;top:-140px;right:-170px}
+    .hx-card-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .hx-open{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:600;letter-spacing:.02em;color:#d4def2}
+    .hx-open b{width:7px;height:7px;border-radius:50%;background:#5fd39a;animation:hx-pulse 2.4s ease-in-out infinite}
+    .hx-yr{padding:5px 12px;border:1px solid #ffffff40;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:.08em;color:#e5ecfa}
+    .hx-card-top h2{margin-top:16px;font-size:clamp(23px,2vw,27px);line-height:1.1;font-weight:600;letter-spacing:-.045em}
+    .hx-card-top h2 span{display:block;color:var(--yellow)}
+    .hx-card-top p{margin-top:10px;font-size:12px;color:#bcd0f2}
+    .hx-card-top p em{font-style:normal;color:#8fd3ff}
+    .hx-body{padding:0 26px 18px}
+    .hx-tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #e6eaf0}
+    .hx-tab{display:flex;align-items:center;gap:9px;padding:17px 2px 15px;color:#7b89a0;font-size:13.5px;font-weight:600;transition:color .3s}
+    .hx-tab small{color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.1em}
+    .hx-tab .hx-ic{width:14px;height:14px;margin-left:auto;margin-right:4px;opacity:.7}
+    .hx-tab[aria-selected="true"]{color:var(--navy)}
+    .hx-tab[aria-selected="true"] .hx-ic{opacity:1}
+    .hx-ind{position:absolute;left:0;bottom:-1px;width:50%;height:2px;background:var(--navy);transition:translate .55s var(--ease)}
+    .hx-tabs.is-login .hx-ind{translate:100% 0}
+    .hx-form{display:grid;gap:10px;padding-top:18px}
+    .hx-f{position:relative;min-width:0}
+    .hx-fld{position:relative;display:block}
+    .hx-fld>.hx-ic{position:absolute;z-index:1;left:14px;top:21px;translate:0 -50%;width:16px;height:16px;color:#8090a8;pointer-events:none;transition:color .3s}
+    .hx-fld:focus-within>.hx-ic{color:var(--navy)}
+    .hx-ctl{display:block;width:100%;height:42px;border:1px solid #e0e6ef;border-radius:8px;background:#f1f4f9;color:var(--navy);font:500 13.5px/1 "DM Sans","Segoe UI",sans-serif;padding:0 14px;-webkit-appearance:none;appearance:none;transition:border-color .25s,box-shadow .3s,background .25s}
+    .hx-fld>.hx-ic~.hx-ctl{padding-left:40px}
+    .hx-ctl::placeholder{color:#7b89a0;opacity:1}
+    .hx-ctl:focus{outline:0;border-color:var(--navy);background:#fff;box-shadow:0 0 0 3px #103d8320}
+    select.hx-ctl{padding-right:34px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236c7a99' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;background-size:15px}
+    select.hx-ctl:required:invalid{color:#7b89a0}
+    select.hx-ctl:disabled{opacity:.55;cursor:not-allowed}
+    select.hx-ctl option{color:var(--navy)}
+    .hx-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .hx-phone{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px}
+    .hx-otp .hx-ctl{padding-right:112px}
+    .hx-otp-btn{position:absolute;right:6px;top:6px;height:30px;padding:0 12px;border:1px solid #cfd8e5;border-radius:6px;background:#fff;color:var(--navy);font-size:12px;font-weight:700;white-space:nowrap;transition:background .3s,border-color .3s}
+    .hx-otp-btn:hover:not(:disabled){background:var(--yellow);border-color:var(--yellow)}
+    .hx-otp-btn:disabled{color:#8190a7;cursor:default}
+    .hx-hint{margin-top:5px;padding-left:2px;font-size:11.5px;color:#4b5d84}
+    .hx-cap{display:grid;grid-template-columns:140px 36px minmax(0,1fr);gap:10px;align-items:start}
+    .hx-cap-code{display:flex;align-items:center;justify-content:center;gap:4px;height:42px;border:1px dashed #b9c6da;border-radius:8px;user-select:none;
+      background:repeating-linear-gradient(135deg,#e6edf8 0 5px,#f1f5fb 5px 10px);color:#2b4468;font-size:19px;font-weight:700;letter-spacing:.04em}
+    .hx-cap-code span{display:inline-block}
+    .hx-refresh{display:grid;place-items:center;width:36px;height:42px;border-radius:8px;color:var(--navy);transition:background .3s,transform .6s var(--ease)}
+    .hx-refresh:hover{background:#eef2f8;transform:rotate(180deg)}
+    .hx-agree{display:flex;align-items:flex-start;gap:10px;font-size:11.5px;line-height:1.5;color:#4b5d84;cursor:pointer}
+    .hx-agree input{flex:none;width:17px;height:17px;margin:1px 0 0;accent-color:var(--navy);cursor:pointer}
+    .hx-submit{display:flex;align-items:center;justify-content:space-between;width:100%;height:50px;margin-top:4px;padding:0 8px 0 20px;border-radius:10px;background:linear-gradient(90deg,#ffe58c,var(--yellow) 56%,#f5bd2e);color:var(--navy);font-size:14px;font-weight:700;
+      box-shadow:0 16px 26px -16px #ffd044dd,inset 0 1px 0 #fffc;transition:transform .4s var(--ease),box-shadow .3s}
+    .hx-submit b{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--navy);color:var(--yellow);transition:transform .5s var(--ease)}
+    .hx-submit:hover{transform:translateY(-2px);box-shadow:0 20px 30px -16px #ffd044}
+    .hx-submit:hover b{transform:rotate(45deg)}
+    .hx-submit:active{transform:scale(.98)}
+    .hx-swap{margin-top:12px;text-align:center;font-size:12.5px;color:#6c7a99}
+    .hx-swap button{display:inline;color:var(--navy);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+    .hx-err{display:none;margin-top:5px;padding-left:2px;font-size:11.5px;font-weight:500;color:var(--err)}
+    .hx-f.has-err .hx-err{display:block}
+    .hx-f.has-err .hx-ctl{border-color:var(--err);background:#fff}
+    .hx-status{min-height:0;font-size:12px;font-weight:500;color:#4b5d84}
+    .hx-status:not(:empty){padding:10px 12px;border-radius:8px;background:#fff7dc;box-shadow:inset 0 0 0 1px #f1dca0}
+    .hx-foot{display:flex;justify-content:space-between;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid #e6eaf0;color:#7b89a0;font-size:10.5px;font-weight:500}
+    .hx-foot span:first-child::before{content:"✦";margin-right:7px;color:var(--gold)}
+    .hx-done{display:grid;justify-items:center;gap:12px;padding:46px 8px 30px;text-align:center}
+    .hx-done .tick{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--yellow);color:var(--navy);box-shadow:0 0 0 8px #ffd04433}
+    .hx-done .tick .hx-ic{width:30px;height:30px;stroke-width:2.2}
+    .hx-done h2{color:var(--navy);font-size:24px;font-weight:600;letter-spacing:-.04em}
+    .hx-done p{max-width:30ch;font-size:14px;line-height:1.6;color:#5b6a88}
+
+    /* ---------- parallax hook & mobile sticky CTA ---------- */
+    .hx-sticky{display:none}
+
+    /* ---------- laptop ---------- */
+    @media (max-width:1280px){
+      .hx-wrap{grid-template-columns:minmax(0,1fr) 400px}
+    }
+    /* ---------- tablet: a stacked editorial layout ---------- */
+    @media (max-width:1100px){
+      .hx-bar-in,.hx-wrap{width:min(calc(100% - 64px),820px)}
+      .hx-wrap{grid-template-columns:minmax(0,1fr);gap:56px}
+      .hx-card{width:min(100%,560px);margin-inline:auto}
+      .hx-stage{height:clamp(400px,52vw,470px)}
+      .hx-title{font-size:clamp(48px,9.4vw,82px)}
+      .hx-sticky{position:fixed;z-index:20;left:16px;right:16px;bottom:16px;display:flex;justify-content:center;transform:translateY(140%);opacity:0;transition:transform .6s var(--ease),opacity .4s;pointer-events:none}
+      .hx-sticky.is-show{transform:none;opacity:1;pointer-events:auto}
+      .hx-sticky .hx-btn{width:min(100%,420px);justify-content:space-between;box-shadow:0 22px 40px -14px #071d50aa,inset 0 1px 0 #fffc}
+    }
+    /* ---------- phone ---------- */
+    @media (max-width:680px){
+      .hx-bar{height:72px}
+      .hx-bar-in,.hx-wrap{width:calc(100% - 32px)}
+      .hx-logo img{height:50px}
+      .hx-seal{width:44px;height:44px}.hx-wordmark{gap:10px}.hx-wm-t{padding-left:10px}.hx-wm-t b{font-size:12.5px}.hx-wm-t small{display:none}.hx-wm-t i{font-size:7.5px;margin-top:3px}
+      .hx-nav a:not(.hx-nav-cta){display:none}
+      .hx-nav a{padding:9px 14px;font-size:13px}
+      .hx-hero,.hx{padding-block:30px 72px}
+      .hx-wrap{gap:44px}
+      .hx-eyebrow{margin-bottom:16px;font-size:10px;letter-spacing:.13em}
+      .hx-title{font-size:clamp(40px,12.6vw,56px)}
+      .hx-sub{margin-top:20px}
+      .hx-ctas{margin-top:24px;gap:10px}
+      .hx-btn{flex:1 1 100%;justify-content:space-between;height:56px}
+      .hx-ghost{flex:1 1 100%;justify-content:center;height:52px}
+      .hx-trust{margin-top:22px}
+      .hx-spark{top:-6px;width:28px}
+      .hx-stage{grid-template-columns:minmax(0,1fr);height:clamp(400px,118vw,500px);margin-top:50px}
+      .hx-side{display:none}
+      .hx-main{border-radius:22px}
+      .hx-badge{left:auto;right:14px;top:-40px;width:92px;height:92px}
+      .hx-badge .hx-ic{width:22px;height:22px}
+      .hx-slide figcaption{left:20px;right:20px;bottom:76px}
+      .hx-count{top:18px;left:20px}
+      .hx-ctrl{left:16px;right:16px;bottom:16px;gap:8px}
+      .hx-seg{max-width:none}
+      .hx-round{width:38px;height:38px}
+      .hx-dots{left:-14px;width:110px;height:100px}
+      .hx-card{border-radius:20px}
+      .hx-card-top{padding:18px 20px 20px}
+      .hx-body{padding:0 20px 16px}
+      .hx-two{gap:8px}
+      .hx-cap{grid-template-columns:118px 34px minmax(0,1fr);gap:8px}
+      .hx-cap-code{font-size:17px}
+      .hx-ctl,.hx-otp-btn{font-size:16px}
+      .hx-otp-btn{font-size:12px}
+      .hx-ctl{height:46px}
+      .hx-fld>.hx-ic{top:23px}
+      .hx-otp-btn{top:8px}
+      .hx-refresh{height:46px}.hx-cap-code{height:46px}
+    }
+    @media (max-width:380px){.hx-two{grid-template-columns:1fr}.hx-cap{grid-template-columns:110px 32px minmax(0,1fr)}}
+    @media (prefers-reduced-motion:reduce){
+      .hx-root *,.hx-root *::before,.hx-root *::after{animation:none!important;transition:none!important}
+      .hx-seg.is-on i{width:100%}
+      .hx-slide img{transform:none}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="hx-root" id="hx-root">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7.5 7.5 5.5 7.5-5.5"/></symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+        <symbol id="i-left" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+        <symbol id="i-right" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5-10-6.5Z"/></symbol>
+        <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.2 5.6"/><path d="M20 4.5V11h-6.5"/></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.2 2.8 7.6 7 9.5 4.2-1.9 7-5.3 7-9.5V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+        <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="m8.8 13.6-1.6 7 4.8-2.6 4.8 2.6-1.6-7"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+        <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+      </defs>
+    </svg>
+
+    <!-- ============================ TOP BAR ============================ -->
+    <header class="hx-bar hx-dark">
+      <div class="hx-bar-in">
+        <a class="hx-logo" href="#" aria-label="Teerthanker Mahaveer University, Moradabad">
+          <img id="hx-logo-img" alt="Teerthanker Mahaveer University, Moradabad" hidden>
+          <span class="hx-wordmark" id="hx-wordmark">
+            <svg class="hx-seal" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#fff"/><circle cx="32" cy="32" r="30" fill="none" stroke="#e9a81f" stroke-width="2.5"/><circle cx="32" cy="32" r="24" fill="none" stroke="#103d83" stroke-width="1" stroke-dasharray="2 3"/><text x="32" y="37" text-anchor="middle" font-family="DM Sans,Arial,sans-serif" font-weight="800" font-size="15" fill="#071d50">TMU</text></svg>
+            <span class="hx-wm-t"><b>TEERTHANKER</b><b>MAHAVEER UNIVERSITY</b><small>Moradabad</small><i>Accredited with NAAC <em>A</em> Grade</i></span>
+          </span>
+        </a>
+        <nav class="hx-nav" aria-label="Admissions">
+          <a href="#programmes">Programmes</a>
+          <a class="hx-nav-cta" href="#apply" data-apply>Apply now</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ============================ HERO ============================ -->
+    <section class="hx" id="hero" aria-labelledby="hx-title">
+      <div class="hx-bg" aria-hidden="true">
+        <svg viewBox="0 0 640 640" fill="none"><g stroke="#103d83"><circle cx="400" cy="240" r="130" stroke-opacity=".10"/><circle cx="400" cy="240" r="200" stroke-opacity=".07" stroke-dasharray="2 8"/><circle cx="400" cy="240" r="280" stroke-opacity=".05"/></g><circle cx="400" cy="110" r="4" fill="#e9a81f" fill-opacity=".85"/></svg>
+      </div>
+
+      <div class="hx-wrap">
+        <div class="hx-left">
+          <div class="hx-copy">
+            <p class="hx-eyebrow hx-in" style="--d:.05"><i aria-hidden="true"></i>A new chapter starts here · 2026–27</p>
+            <h1 class="hx-title" id="hx-title">
+              <span class="hx-line"><span style="--d:.12">Your future.</span></span>
+              <span class="hx-line"><span style="--d:.26">Full of <span class="hx-poss">possibility.<svg class="hx-ul" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 11C70 3 170 3 297 9" pathLength="1"/></svg></span></span></span>
+            </h1>
+            <svg class="hx-spark" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg>
+            <p class="hx-sub hx-in" style="--d:.5">Find your passion, meet your people, and make your next big move at Teerthanker Mahaveer University.</p>
+            <div class="hx-ctas hx-in" style="--d:.62">
+              <a class="hx-btn" href="#apply" data-apply>Start your application <b aria-hidden="true"><svg class="hx-ic"><use href="#i-arrow"/></svg></b></a>
+              <a class="hx-ghost" href="#programmes">Explore <span id="hx-pcount">all</span> programmes <svg class="hx-ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+            <ul class="hx-trust hx-in" style="--d:.74" aria-label="Recognition">
+              <li><svg class="hx-ic" aria-hidden="true"><use href="#i-shield"/></svg>NAAC A Accredited</li>
+              <li><svg class="hx-ic" aria-hidden="true"><use href="#i-award"/></svg>12-B Status from UGC</li>
+              <li><svg class="hx-ic" aria-hidden="true"><use href="#i-spark"/></svg><small>Recognised excellence</small> TMU in THE World University Rankings 2027</li>
+            </ul>
+          </div>
+
+          <!-- ---------- image stage ---------- -->
+          <div class="hx-stage hx-in" id="hx-stage" style="--d:.45">
+            <span class="hx-dots" aria-hidden="true"></span>
+
+            <div class="hx-main hx-dark" id="hx-main" role="region" aria-roledescription="carousel" aria-label="Life at TMU" aria-live="off">
+              <div id="hx-slides"></div>
+              <noscript><img src="assets/story/innovation.webp" alt="TMU Innovation and Incubation Centre" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></noscript>
+              <p class="hx-count" aria-hidden="true"><span id="hx-cur">01</span> / <em style="font-style:normal" id="hx-tot">06</em></p>
+              <div class="hx-ctrl">
+                <button type="button" class="hx-round" id="hx-prev" aria-label="Previous slide"><svg class="hx-ic" aria-hidden="true"><use href="#i-left"/></svg></button>
+                <div class="hx-segs" id="hx-segs"></div>
+                <button type="button" class="hx-round" id="hx-next" aria-label="Next slide"><svg class="hx-ic" aria-hidden="true"><use href="#i-right"/></svg></button>
+                <button type="button" class="hx-round hx-play is-playing" id="hx-play" aria-label="Pause slideshow"><svg class="hx-ic p1" aria-hidden="true"><use href="#i-play"/></svg><svg class="hx-ic p2" aria-hidden="true"><use href="#i-pause"/></svg></button>
+              </div>
+            </div>
+
+            <div class="hx-side">
+              <button type="button" class="hx-arch hx-dark" id="hx-arch" aria-label="Show the next slide">
+                <span id="hx-arch-imgs-wrap" hidden></span>
+                <span>Up next <b aria-hidden="true"><svg class="hx-ic"><use href="#i-right"/></svg></b></span>
+              </button>
+              <div class="hx-note">
+                <svg aria-hidden="true"><use href="#i-spark"/></svg>
+                <small>Space to become</small>
+                <strong>One campus. Endless possibilities.</strong>
+              </div>
+            </div>
+
+            <a class="hx-badge hx-dark" href="#apply" data-apply aria-label="Admissions open 2026–27. Apply now">
+              <svg class="ring" viewBox="0 0 108 108" aria-hidden="true"><defs><path id="hx-circ" d="M54 54m-39 0a39 39 0 1 1 78 0a39 39 0 1 1-78 0"/></defs><text><textPath href="#hx-circ">Admissions open · 2026–27 · Apply today ·</textPath></text></svg>
+              <svg class="hx-ic" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- ---------- registration / login ---------- -->
+        <aside class="hx-card" id="apply" aria-labelledby="hx-card-title">
+          <div class="hx-card-top hx-dark">
+            <div class="hx-card-row"><span class="hx-open"><b aria-hidden="true"></b>Admissions open</span><span class="hx-yr">2026–27</span></div>
+            <h2 id="hx-card-title">Your next move. <span>Starts at TMU.</span></h2>
+            <p>A new beginning, <em>one application away.</em></p>
+          </div>
+
+          <div class="hx-body">
+            <div class="hx-tabs" id="hx-tabs" role="tablist" aria-label="Register or log in">
+              <button type="button" class="hx-tab" role="tab" id="tab-register" aria-controls="panel-register" aria-selected="true"><small>01</small>Register<svg class="hx-ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              <button type="button" class="hx-tab" role="tab" id="tab-login" aria-controls="panel-login" aria-selected="false" tabindex="-1"><small>02</small>Login<svg class="hx-ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              <span class="hx-ind" aria-hidden="true"></span>
+            </div>
+
+            <!-- REGISTER -->
+            <div id="panel-register" role="tabpanel" aria-labelledby="tab-register">
+              <form class="hx-form" id="admission-form" novalidate autocomplete="on">
+                <div class="hx-f"><label class="hx-fld"><span class="hx-vh">Full name</span><svg class="hx-ic" aria-hidden="true"><use href="#i-user"/></svg>
+                  <input class="hx-ctl" name="name" type="text" placeholder="Full name *" autocomplete="name" data-rule="name" required></label><p class="hx-err"></p></div>
+                <div class="hx-f"><label class="hx-fld"><span class="hx-vh">Email address</span><svg class="hx-ic" aria-hidden="true"><use href="#i-mail"/></svg>
+                  <input class="hx-ctl" name="email" type="email" placeholder="Email address *" autocomplete="email" data-rule="email" required></label><p class="hx-err"></p></div>
+                <div class="hx-f"><div class="hx-phone">
+                    <select class="hx-ctl" name="country-code" aria-label="Country code"><option value="+91" selected>+91</option><option value="+1">+1</option><option value="+44">+44</option><option value="+61">+61</option><option value="+65">+65</option><option value="+971">+971</option><option value="+977">+977</option><option value="+880">+880</option><option value="+94">+94</option></select>
+                    <label class="hx-fld"><span class="hx-vh">Mobile number</span><svg class="hx-ic" aria-hidden="true"><use href="#i-phone"/></svg>
+                      <input class="hx-ctl" name="mobile" type="tel" inputmode="numeric" placeholder="Mobile number *" autocomplete="tel-national" data-rule="mobile" data-otp-source required></label>
+                  </div><p class="hx-err"></p></div>
+                <div class="hx-f hx-otp"><label class="hx-fld"><span class="hx-vh">One-time password</span><svg class="hx-ic" aria-hidden="true"><use href="#i-lock"/></svg>
+                  <input class="hx-ctl" name="otp" type="text" inputmode="numeric" maxlength="6" placeholder="Enter OTP" autocomplete="one-time-code" data-rule="otp" required>
+                  <button type="button" class="hx-otp-btn" data-otp>Send OTP</button></label><p class="hx-hint" data-hint aria-live="polite"></p><p class="hx-err"></p></div>
+                <div class="hx-two">
+                  <div class="hx-f"><select class="hx-ctl" name="state" aria-label="State" data-rule="select" required></select><p class="hx-err"></p></div>
+                  <div class="hx-f"><select class="hx-ctl" name="city" aria-label="City" data-rule="select" required></select><p class="hx-err"></p></div>
+                </div>
+                <div class="hx-f"><select class="hx-ctl" name="programme-type" aria-label="Programme type" data-rule="select" required></select><p class="hx-err"></p></div>
+                <div class="hx-two">
+                  <div class="hx-f"><select class="hx-ctl" name="stream" aria-label="Stream" data-rule="select" required></select><p class="hx-err"></p></div>
+                  <div class="hx-f"><select class="hx-ctl" name="specialization" aria-label="Specialization" data-rule="select" required></select><p class="hx-err"></p></div>
+                </div>
+                <div class="hx-f"><div class="hx-cap">
+                    <div class="hx-cap-code" id="hx-cap-code" role="img"></div>
+                    <button type="button" class="hx-refresh" id="hx-cap-new" aria-label="Get a new captcha"><svg class="hx-ic" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+                    <label class="hx-fld"><span class="hx-vh">Enter captcha</span><input class="hx-ctl" name="captcha" type="text" placeholder="Enter Captcha" autocomplete="off" autocapitalize="off" spellcheck="false" data-rule="captcha" required></label>
+                  </div><p class="hx-err"></p></div>
+                <div class="hx-f"><label class="hx-agree"><input type="checkbox" name="consent" data-rule="consent" required><span>I agree to receive information by signing up on Teerthanker Mahaveer University, Moradabad *</span></label><p class="hx-err"></p></div>
+                <p class="hx-status" data-status role="status" aria-live="polite"></p>
+                <button type="submit" class="hx-submit">Create my account <b aria-hidden="true"><svg class="hx-ic"><use href="#i-arrow"/></svg></b></button>
+              </form>
+              <p class="hx-swap">Already have an Account? <button type="button" data-goto="login">Login</button></p>
+            </div>
+
+            <!-- LOGIN -->
+            <div id="panel-login" role="tabpanel" aria-labelledby="tab-login" hidden>
+              <form class="hx-form" id="login-form" novalidate>
+                <div class="hx-f"><label class="hx-fld"><span class="hx-vh">Email or mobile number</span><svg class="hx-ic" aria-hidden="true"><use href="#i-user"/></svg>
+                  <input class="hx-ctl" name="identifier" type="text" placeholder="Email or mobile number *" autocomplete="username" data-rule="ident" data-otp-source required></label><p class="hx-err"></p></div>
+                <div class="hx-f hx-otp"><label class="hx-fld"><span class="hx-vh">One-time password</span><svg class="hx-ic" aria-hidden="true"><use href="#i-lock"/></svg>
+                  <input class="hx-ctl" name="otp" type="text" inputmode="numeric" maxlength="6" placeholder="Enter OTP" autocomplete="one-time-code" data-rule="otp" required>
+                  <button type="button" class="hx-otp-btn" data-otp>Send OTP</button></label><p class="hx-hint" data-hint aria-live="polite"></p><p class="hx-err"></p></div>
+                <p class="hx-status" data-status role="status" aria-live="polite"></p>
+                <button type="submit" class="hx-submit">Login <b aria-hidden="true"><svg class="hx-ic"><use href="#i-arrow"/></svg></b></button>
+              </form>
+              <p class="hx-swap">New to TMU? <button type="button" data-goto="register">Create an account</button></p>
+            </div>
+
+            <div class="hx-done" id="hx-done" role="status" hidden>
+              <span class="tick" aria-hidden="true"><svg class="hx-ic"><use href="#i-check"/></svg></span>
+              <h2 id="hx-done-title">You’re in!</h2>
+              <p>Your application account request has been received. Keep exploring programmes while we get in touch.</p>
+              <a class="hx-ghost" href="#programmes">Explore programmes</a>
+            </div>
+
+            <div class="hx-foot"><span>NAAC A Accredited</span><span>12-B Status from UGC</span></div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="hx-sticky" id="hx-sticky"><a class="hx-btn" href="#apply" data-apply>Start your application <b aria-hidden="true"><svg class="hx-ic"><use href="#i-arrow"/></svg></b></a></div>
+    </section>
+  </div>
+
+  <script>
+  (() => {
+    'use strict';
+    const root = document.getElementById('hx-root');
+    if (!root) return;
+    const $ = (s, c = root) => c.querySelector(s);
+    const $$ = (s, c = root) => [...c.querySelectorAll(s)];
+    const RM = matchMedia('(prefers-reduced-motion: reduce)');
+    const pad = (n) => String(n).padStart(2, '0');
+
+    /* ====================================================================
+       CONFIG — images are read from the project's assets folder.
+       Each entry gives the file path WITHOUT its extension; the loader tries
+       .webp, .jpg, .jpeg and .png in turn, so any of them will work.
+       (A path that already ends in an extension is used exactly as written.)
+       ==================================================================== */
+    const IMG_EXTS = ['webp', 'jpg', 'jpeg', 'png'];
+    const SLIDES = [
+      { base: 'assets/story/innovation',   kicker: 'Ideas into possibilities', title: '“Big ideas deserve room to grow.”', hi: 'room to grow.', alt: 'The TMU Incubation and Innovation Centre reception', pos: '50% 55%' },
+      { base: 'assets/story/clock-tower',  kicker: 'A fresh perspective',      title: 'A place to call your own.',          hi: 'call your own.', alt: 'The TMU clock tower with the Indian flag against a blue sky', pos: '50% 30%' },
+      { base: 'assets/story/student',      kicker: 'Real-world learning',      title: 'Big dreams. Hands-on starts.',       hi: 'Hands-on starts.', alt: 'Two students working together in a laboratory', pos: '50% 30%' },
+      { base: 'assets/story/student-life', kicker: 'Watch life at TMU',        title: 'Your story starts here.',            hi: 'starts here.', alt: 'A TMU student studying at her desk', pos: '50% 28%' },
+      { base: 'assets/story/fitness',      kicker: 'Find your balance',        title: 'Strong minds. Stronger you.',        hi: 'Stronger you.', alt: 'The campus fitness centre', pos: '50% 50%' },
+      { base: 'assets/story/sports',       kicker: 'Life, a little larger',    title: 'Make yourself at home.',             hi: 'at home.', alt: 'The TMU campus and sports ground under a pink sunset sky', pos: '50% 60%' }
+    ];
+    /* Logo: put your logo at assets/logo.(png|webp|svg|jpg|jpeg) – or add other paths here. The text wordmark shows if none is found. */
+    const LOGO_BASES = ['assets/logo', 'assets/tmu-logo', 'assets/logo/tmu-logo'];
+    const AUTOPLAY_MS = 6500;
+
+    /* ------------------------------------------------------- image loader */
+    const imgCache = new Map();
+    const probe = (url) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(true); i.onerror = () => ok(false); i.src = url; });
+    function resolveImage(base, exts = IMG_EXTS) {
+      const key = base + '|' + exts.join();
+      if (imgCache.has(key)) return imgCache.get(key);
+      const list = /\.(webp|png|jpe?g|gif|avif|svg)$/i.test(base) ? [base] : exts.map((e) => `${base}.${e}`);
+      const p = (async () => { for (const u of list) { if (await probe(u)) return u; } return null; })();
+      imgCache.set(key, p); return p;
+    }
+
+    /* --------------------------------------------------------------- logo */
+    (async () => {
+      const img = $('#hx-logo-img');
+      for (const b of LOGO_BASES) {
+        const u = await resolveImage(b, ['png', 'webp', 'svg', 'jpg', 'jpeg']);
+        if (u) { img.src = u; img.hidden = false; $('#hx-wordmark').hidden = true; return; }
+      }
+    })();
+
+    /* ---------------------------------------------------------- carousel */
+    const main = $('#hx-main'), slidesEl = $('#hx-slides'), segsEl = $('#hx-segs'), arch = $('#hx-arch');
+    const archWrap = $('#hx-arch-imgs-wrap');
+    const n = SLIDES.length;
+    $('#hx-tot').textContent = pad(n);
+    main.style.setProperty('--dur', AUTOPLAY_MS + 'ms');
+
+    const figs = SLIDES.map((s, i) => {
+      const fig = document.createElement('figure');
+      fig.className = 'hx-slide';
+      fig.setAttribute('role', 'group'); fig.setAttribute('aria-roledescription', 'slide'); fig.setAttribute('aria-label', `${i + 1} of ${n}`); fig.setAttribute('aria-hidden', 'true');
+      const img = new Image(); img.alt = s.alt; img.decoding = 'async'; img.style.objectPosition = s.pos || '50% 50%'; if (i) img.loading = 'lazy';
+      const cap = document.createElement('figcaption');
+      const k = document.createElement('span'); k.className = 'hx-k'; k.textContent = `${pad(i + 1)} · ${s.kicker}`;
+      const t = document.createElement('strong');
+      if (s.hi && s.title.includes(s.hi)) {
+        const [a, b] = s.title.split(s.hi); const em = document.createElement('em'); em.textContent = s.hi; t.append(a, em, b);
+      } else t.textContent = s.title;
+      cap.append(k, t); fig.append(img, cap); slidesEl.append(fig);
+      return { fig, img };
+    });
+    const archImgs = SLIDES.map((s) => { const im = new Image(); im.alt = ''; im.decoding = 'async'; im.style.objectPosition = s.pos || '50% 50%'; arch.prepend(im); return im; });
+    archWrap.remove();
+    const segs = SLIDES.map((s, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'hx-seg';
+      b.setAttribute('aria-label', `Go to slide ${i + 1}: ${s.kicker}`); b.append(document.createElement('i'));
+      b.addEventListener('click', () => go(i)); segsEl.append(b); return b;
+    });
+
+    SLIDES.forEach((s, i) => resolveImage(s.base).then((url) => {
+      if (!url) { figs[i].fig.classList.add('is-missing'); return; }
+      [figs[i].img, archImgs[i]].forEach((im) => { im.onload = () => im.classList.add('is-loaded'); im.src = url; if (im.complete && im.naturalWidth) im.classList.add('is-loaded'); });
+    }));
+
+    let cur = -1;
+    function go(i) {
+      i = (i + n) % n;
+      figs.forEach((f, k) => { const on = k === i; f.fig.classList.toggle('is-on', on); f.fig.setAttribute('aria-hidden', String(!on)); });
+      segs.forEach((b, k) => { b.classList.remove('is-on'); b.classList.toggle('is-done', k < i); b.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+      void segsEl.offsetWidth;                                           // restart the progress animation
+      segs[i].classList.add('is-on');
+      archImgs.forEach((im, k) => im.classList.toggle('is-on', k === (i + 1) % n));
+      $('#hx-cur').textContent = pad(i + 1);
+      cur = i;
+    }
+    segsEl.addEventListener('animationend', (e) => { if (e.animationName === 'hx-fill') go(cur + 1); });
+    $('#hx-next').addEventListener('click', () => go(cur + 1));
+    $('#hx-prev').addEventListener('click', () => go(cur - 1));
+    arch.addEventListener('click', () => go(cur + 1));
+
+    /* autoplay: pauses on hover, keyboard focus, hidden tab and by user choice; off entirely for reduced motion */
+    let auto = !RM.matches, hover = false, focused = false;
+    const play = $('#hx-play');
+    function applyPlay() {
+      const paused = !auto || hover || focused || document.hidden;
+      main.classList.toggle('is-paused', paused);
+      main.setAttribute('aria-live', auto ? 'off' : 'polite');
+      play.classList.toggle('is-playing', auto);
+      play.setAttribute('aria-label', auto ? 'Pause slideshow' : 'Play slideshow');
+    }
+    play.addEventListener('click', () => { auto = !auto; applyPlay(); });
+    play.hidden = RM.matches;
+    main.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hover = true; applyPlay(); } });
+    main.addEventListener('pointerleave', () => { hover = false; applyPlay(); });
+    main.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) { focused = true; applyPlay(); } });
+    main.addEventListener('focusout', () => { focused = false; applyPlay(); });
+    document.addEventListener('visibilitychange', applyPlay);
+    main.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') go(cur + 1); else if (e.key === 'ArrowLeft') go(cur - 1); });
+
+    let sx = null;                                                      // swipe / drag
+    main.addEventListener('pointerdown', (e) => { if (!e.target.closest('button')) sx = e.clientX; });
+    main.addEventListener('pointerup', (e) => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1)); });
+    main.addEventListener('pointercancel', () => { sx = null; });
+    go(0); applyPlay();
+
+    /* gentle pointer parallax on the layered stage pieces */
+    const stage = $('#hx-stage');
+    if (matchMedia('(hover:hover)').matches && !RM.matches) {
+      let raf = 0, px = 0, py = 0;
+      stage.addEventListener('pointermove', (e) => {
+        const r = stage.getBoundingClientRect();
+        px = ((e.clientX - r.left) / r.width - .5) * 2; py = ((e.clientY - r.top) / r.height - .5) * 2;
+        if (!raf) raf = requestAnimationFrame(() => { raf = 0; stage.style.setProperty('--px', px.toFixed(3)); stage.style.setProperty('--py', py.toFixed(3)); });
+      });
+      stage.addEventListener('pointerleave', () => { stage.style.setProperty('--px', 0); stage.style.setProperty('--py', 0); });
+    }
+
+    /* ====================================================================
+       PROGRAMME CATALOGUE (U = Undergraduate, P = Postgraduate, D = Diploma)
+       Powers the Programme type → Stream → Specialization dropdowns.
+       ==================================================================== */
+    const LV = { U: 'Undergraduate', P: 'Postgraduate', D: 'Diploma' };
+    const CATALOGUE = {
+      'Medical': [['U', 'MBBS (Bachelor of Medicine, Bachelor of Surgery)'], ['P', 'MD (Doctor of Medicine) in Radio-Diagnosis/Radiology'], ['P', 'MD (Doctor of Medicine) in Dermatology, Venereology and Leprosy'], ['P', 'MD (Doctor of Medicine) in General Medicine'], ['P', 'MD (Doctor of Medicine) in Paediatrics'], ['P', 'MD (Doctor of Medicine) in Respiratory Medicine/TB & Chest'], ['P', 'MD (Doctor of Medicine) in Psychiatry'], ['P', 'MD (Doctor of Medicine) in Anesthesiology'], ['P', 'MD (Doctor of Medicine) in Pathology'], ['P', 'MD (Doctor of Medicine) in Biochemistry'], ['P', 'MD (Doctor of Medicine) in Microbiology'], ['P', 'MD (Doctor of Medicine) in Community Medicine'], ['P', 'MD (Doctor of Medicine) in Pharmacology'], ['P', 'MSc Medical in Anatomy'], ['P', 'MD (Doctor of Medicine) in Physiology'], ['P', 'MD (Doctor of Medicine) in Forensic Medicine'], ['P', 'MS (Master of Science) in ENT/Oto-Rhinlaryngology'], ['P', 'MS (Master of Science) in General Surgery'], ['P', 'MS (Master of Science) in Ophthalomology'], ['P', 'MS (Master of Science) in Orthopaedics'], ['P', 'MS (Master of Science) in Obstetrics and Gynaecology'], ['P', 'MSc Medical in Pharmacology'], ['P', 'MD (Doctor of Medicine) in Anatomy'], ['P', 'MSc Medical in Physiology'], ['P', 'MSc Medical in Biochemistry'], ['P', 'MSc Medical in Microbiology']],
+      'Dental': [['U', 'BDS (Bachelor of Dental Surgery)'], ['P', 'MDS in Conservation Dentistry & Endodontics'], ['P', 'MDS in Oral & Maxillofacial Surgery'], ['P', 'MDS in Orthodontics & Dentofacial Orthopedics'], ['P', 'MDS In Prosthodontics and Crown & Bridge'], ['P', 'MDS in Paedodontics & Preventive Dentistry'], ['P', 'MDS in Periodontology'], ['P', 'MDS in Public Health Dentistry'], ['P', 'MDS in Oral Medicine and Radiology'], ['P', 'MDS in Oral Maxillofacial Pathology & Oral Microbiology']],
+      'Nursing': [['U', 'BSc in Nursing'], ['U', 'Post Basic BSc in Nursing'], ['P', 'MSc in Medical Surgical Nursing'], ['P', 'M.Sc. in Child Health (Paediatric) Nursing'], ['P', 'MSc in Obstetrics & Gynaecology Nursing'], ['P', 'MSc in Community Health Nursing'], ['P', 'M.Sc. in Mental Health (Psychiatric) Nursing'], ['D', 'ANM (Auxiliary Nurse Midwifery)']],
+      'Pharmacy': [['U', 'BPharm (Bachelor of Pharmacy)'], ['P', 'Pharm D (Doctor of Pharmacy)'], ['P', 'Pharm D PB (Post Baccalaureate)'], ['P', 'M Pharm (Master of Pharmacy) in Pharmacology'], ['P', 'M Pharm (Master of Pharmacy) in Pharmaceutics'], ['D', 'Diploma in Pharmacy']],
+      'Paramedical': [['D', 'Diploma in OT Technician'], ['U', 'Bachelor of Medical Radiology and Imaging Technology (BMRIT)'], ['U', 'Bachelor of Medical Laboratory Science (BMLS)'], ['U', 'BSc in Forensic Science (Honours / Honours with Research)'], ['U', 'Bachelor of Optometry'], ['P', 'Master of Medical Radiology and Imaging Technology (MMRIT)'], ['P', 'Master of Medical Laboratory Science (MMLS)'], ['P', 'Master of Optometry'], ['P', 'MSc in Forensic Science'], ['D', 'Diploma in Dialysis Technician']],
+      'Physiotherapy': [['U', 'Bachelor of Physiotherapy (BPT)'], ['P', 'Master of Physiotherapy (MPT) in Musculoskeletal Sciences'], ['P', 'Master of Physiotherapy (MPT) in Neurosciences'], ['P', 'Master of Physiotherapy (MPT) in Cardio-Pulmonary Sciences'], ['P', 'Master of Physiotherapy (MPT) in Sports Sciences'], ['P', 'Master of Physiotherapy (MPT) in Obstetrics and Gynaecology'], ['P', 'Master of Physiotherapy (MPT) in Paediatrics and Neonatal Sciences']],
+      'Management': [['U', 'B.Com (Honours / Honours with Research)'], ['U', 'BBA (Honours / Honours with Research) in International Business and Entrepreneurship'], ['U', 'BBA (Honours / Honours with Research) in Data Analytics'], ['U', 'BBA (Hons) (Honours / Honours with Research)'], ['P', 'Master of Business Administration (MBA)'], ['P', 'Master of Business Administration (Specialization in Agri-Business Management)'], ['P', 'MBA in Hospital Management (MBA)'], ['U', 'B.Com (Honours) with ACCA']],
+      'Law': [['U', 'BA LLB (Hons)'], ['U', 'BBA LLB (Hons)'], ['P', 'LLM']],
+      'Computer Science': [['U', 'BTech Computer Science & Engineering'], ['U', 'BTech CSE in Cloud Technology and Information Security'], ['U', 'BTech CSE in Data Science'], ['U', 'BTech CSE in Cyber Security'], ['U', 'Artificial Intelligence & Blockchain (In Collaboration with IBM)'], ['P', 'MTech (Computer Science & Engineering)'], ['U', 'BCA (Hons / Hons with Research)'], ['P', 'MCA (Master of Computer Applications)'], ['U', 'B.Sc. (Animation) (Honours/Honours with Research)'], ['U', 'BSc Computer Science (Hons / Hons with Research)'], ['P', 'MSc (Master of Science) in Artificial Intelligence (In collaboration with Aivancity, France)'], ['P', 'MSc (Master of Science) in Data Science (In collaboration with Aivancity, France)'], ['U', 'BTech CSE- Specialisation in Artificial Intelligence, Machine Learning & Deep Learning'], ['P', 'MSc Animation']],
+      'Engineering': [['U', 'BTech (AICTE Approved) in Computer Science & Engineering'], ['U', 'BTech (AICTE Approved) in Mechanical Engineering'], ['U', 'BTech (AICTE Approved) in Electronics & Communication (EC) Engineering'], ['U', 'BTech (AICTE Approved) In Civil Engineering'], ['U', 'BTech (AICTE Approved) In Electrical Engineering'], ['P', 'MTech in Machine Learning & Data Science'], ['P', 'MTech in Electrical Power and Energy System'], ['P', 'M Tech in Structural and Construction Engineering'], ['P', 'MTech (Master of Technology) in Additive Manufacturing']],
+      'Fine Arts': [['U', 'BFA (Honours / Honours with Research)'], ['P', 'Masters of Fine Arts (MFA)']],
+      'Education': [['U', 'B Ed (Bachelor of Education)'], ['P', 'M Ed (Master of Education)'], ['U', 'ITEP B Sc B Ed (Integrated)'], ['U', 'BA-B Ed (Integrated)'], ['U', 'BElEd (Bachelor of Elementary Education)']],
+      'Agriculture': [['U', 'BSc (Hons.) Agriculture (ICAR-Accredited)'], ['P', 'MSc (AG) Agronomy']],
+      'Physical Education': [['U', 'B.P.E.S (Honours / Honours with Research)'], ['U', 'B.P. Ed.'], ['P', 'M.P.Ed.']]
+    };
+    $('#hx-pcount').textContent = Object.values(CATALOGUE).reduce((t, a) => t + a.length, 0);
+
+    /* Sample state → city list: replace with the site's full dataset or API. */
+    const GEO = {
+      'Uttar Pradesh': ['Moradabad', 'Bareilly', 'Rampur', 'Sambhal', 'Amroha', 'Bijnor', 'Meerut', 'Ghaziabad', 'Noida', 'Greater Noida', 'Lucknow', 'Agra', 'Aligarh', 'Kanpur', 'Varanasi', 'Prayagraj', 'Other'],
+      'Uttarakhand': ['Dehradun', 'Haridwar', 'Rishikesh', 'Haldwani', 'Rudrapur', 'Kashipur', 'Other'],
+      'Delhi': ['New Delhi', 'Dwarka', 'Rohini', 'Saket', 'Other'],
+      'Haryana': ['Gurugram', 'Faridabad', 'Panipat', 'Karnal', 'Ambala', 'Other'],
+      'Punjab': ['Ludhiana', 'Amritsar', 'Jalandhar', 'Patiala', 'Other'],
+      'Rajasthan': ['Jaipur', 'Jodhpur', 'Udaipur', 'Kota', 'Other'],
+      'Madhya Pradesh': ['Bhopal', 'Indore', 'Gwalior', 'Jabalpur', 'Other'],
+      'Bihar': ['Patna', 'Gaya', 'Muzaffarpur', 'Bhagalpur', 'Other'],
+      'Himachal Pradesh': ['Shimla', 'Solan', 'Mandi', 'Other'],
+      'Maharashtra': ['Mumbai', 'Pune', 'Nagpur', 'Other'],
+      'Jharkhand': ['Ranchi', 'Jamshedpur', 'Other'], 'West Bengal': ['Kolkata', 'Other'], 'Gujarat': ['Ahmedabad', 'Surat', 'Other'],
+      'Karnataka': ['Bengaluru', 'Other'], 'Tamil Nadu': ['Chennai', 'Other'], 'Telangana': ['Hyderabad', 'Other'], 'Jammu & Kashmir': ['Srinagar', 'Jammu', 'Other'], 'Other': ['Other']
+    };
+
+    /* ----------------------------------------------------- dependent selects */
+    const reg = $('#admission-form'), login = $('#login-form');
+    const F = (name, form = reg) => form.elements[name];
+    function fill(sel, placeholder, items, { keep = sel.value, force = false } = {}) {
+      sel.replaceChildren(new Option(placeholder, ''));
+      items.forEach((v) => sel.add(new Option(v, v)));
+      if (keep) {
+        if (!items.includes(keep) && force) { const o = new Option(keep, keep); o.dataset.catalogueOption = 'true'; sel.add(o); }
+        sel.value = items.includes(keep) || force ? keep : '';
+      }
+    }
+    const typeCode = () => Object.keys(LV).find((k) => LV[k] === F('programme-type').value);
+    function streamsFor(code) { return Object.keys(CATALOGUE).filter((a) => !code || CATALOGUE[a].some(([l]) => l === code)); }
+    function specsFor(area, code) { return (CATALOGUE[area] || []).filter(([l]) => !code || l === code).map(([, t]) => t); }
+    function buildStreams(force) { fill(F('stream'), 'Select Stream *', streamsFor(typeCode()), { force }); }
+    function buildSpecs(force) {
+      const area = F('stream').value, sp = F('specialization');
+      fill(sp, area ? 'Select Specialization *' : 'Select Specialization *', specsFor(area, typeCode()), { force });
+      sp.disabled = !area;
+    }
+    function buildCities(force) {
+      const st = F('state').value, c = F('city');
+      fill(c, 'Select City *', GEO[st] || [], { force }); c.disabled = !st;
+    }
+    fill(F('state'), 'Select State *', Object.keys(GEO));
+    fill(F('programme-type'), 'Select Programme Type *', Object.values(LV));
+    buildCities(); buildStreams(); buildSpecs();
+    F('state').addEventListener('change', () => buildCities());
+    F('programme-type').addEventListener('change', () => { buildStreams(); buildSpecs(); });
+    F('stream').addEventListener('change', () => buildSpecs());
+    /* re-sync after another section pre-fills the form programmatically (e.g. the "Enquire Now" buttons) */
+    const syncSelectors = () => { buildCities(true); buildStreams(true); buildSpecs(true); };
+
+    /* ----------------------------------------------------------- captcha */
+    const capBox = $('#hx-cap-code'); let capCode = '';
+    function newCaptcha() {
+      const set = 'abcdefghjkmnpqrstuvwxyz23456789';
+      capCode = Array.from({ length: 6 }, () => set[Math.floor(Math.random() * set.length)]).join('');
+      capBox.replaceChildren(...[...capCode].map((ch) => { const s = document.createElement('span'); s.textContent = ch; s.style.transform = `translateY(${(Math.random() * 6 - 3).toFixed(1)}px) rotate(${(Math.random() * 20 - 10).toFixed(1)}deg)`; return s; }));
+      capBox.setAttribute('aria-label', 'Captcha code: ' + [...capCode].join(' '));
+      F('captcha').value = '';
+    }
+    $('#hx-cap-new').addEventListener('click', () => { newCaptcha(); F('captcha').focus(); });
+    newCaptcha();
+
+    /* -------------------------------------------------------- validation */
+    const RULES = {
+      name: (v) => v.trim().length >= 2 || 'Please enter your full name',
+      email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || 'Please enter a valid email address',
+      mobile: (v, f) => { const d = v.replace(/\D/g, ''); return (f.elements['country-code'].value === '+91' ? /^[6-9]\d{9}$/.test(d) : /^\d{6,14}$/.test(d)) || 'Please enter a valid mobile number'; },
+      ident: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || /^[6-9]\d{9}$/.test(v.replace(/\D/g, '')) || 'Enter your email or 10-digit mobile number',
+      otp: (v) => /^\d{4,6}$/.test(v.trim()) || 'Please enter the OTP you received',
+      select: (v) => !!v || 'Please make a selection',
+      captcha: (v) => (v.trim().toLowerCase() === capCode) || 'The captcha does not match',
+      consent: (v) => v === true || 'Please accept to continue'
+    };
+    function setError(ctl, msg) {
+      const wrap = ctl.closest('.hx-f'); if (!wrap) return;
+      const err = $('.hx-err', wrap);
+      if (!err.id) err.id = 'err-' + Math.random().toString(36).slice(2, 8);
+      wrap.classList.toggle('has-err', !!msg); err.textContent = msg || '';
+      if (msg) { ctl.setAttribute('aria-invalid', 'true'); ctl.setAttribute('aria-describedby', err.id); } else { ctl.removeAttribute('aria-invalid'); ctl.removeAttribute('aria-describedby'); }
+    }
+    function check(ctl) {
+      const rule = RULES[ctl.dataset.rule]; if (!rule) return true;
+      const res = rule(ctl.type === 'checkbox' ? ctl.checked : ctl.value, ctl.form);
+      setError(ctl, res === true ? '' : res); return res === true;
+    }
+    function validate(form) {
+      const bad = $$('[data-rule]', form).filter((c) => !c.disabled || c.tagName !== 'SELECT').filter((c) => !check(c));
+      if (bad.length) bad[0].focus();
+      return !bad.length;
+    }
+    [reg, login].forEach((f) => {
+      f.addEventListener('input', (e) => { if (e.target.dataset && e.target.dataset.rule && e.target.closest('.hx-f').classList.contains('has-err')) check(e.target); });
+      f.addEventListener('change', (e) => { if (e.target.dataset && e.target.dataset.rule && e.target.closest('.hx-f').classList.contains('has-err')) check(e.target); });
+    });
+
+    /* --------------------------------------------------------------- OTP */
+    /* Integration hooks: listen for "tmu:send-otp", "tmu:register" and "tmu:login" on #hx-root and call event.preventDefault()
+       once your own backend has taken over. Without a listener the card simply shows its local confirmation state. */
+    const timers = new WeakMap();
+    $$('[data-otp]').forEach((btn) => btn.addEventListener('click', () => {
+      const form = btn.closest('form'), src = $('[data-otp-source]', form), box = btn.closest('.hx-f'), hint = $('[data-hint]', box);
+      if (!check(src)) { src.focus(); return; }
+      const detail = { form: form.id, target: src.value.trim(), countryCode: form.elements['country-code'] ? form.elements['country-code'].value : '' };
+      root.dispatchEvent(new CustomEvent('tmu:send-otp', { bubbles: true, cancelable: true, detail }));
+      const masked = '••••' + src.value.replace(/\D/g, '').slice(-4);
+      hint.textContent = /@/.test(src.value) ? 'OTP requested for your email address.' : `OTP requested for ${detail.countryCode} ${masked}.`.replace('  ', ' ');
+      let left = 30; btn.disabled = true; btn.textContent = `Resend in ${left}s`;
+      clearInterval(timers.get(btn));
+      const t = setInterval(() => { left -= 1; if (left <= 0) { clearInterval(t); btn.disabled = false; btn.textContent = 'Resend OTP'; } else btn.textContent = `Resend in ${left}s`; }, 1000);
+      timers.set(btn, t);
+      $('input[name="otp"]', form).focus();
+    }));
+
+    /* -------------------------------------------------------------- tabs */
+    const tabsEl = $('#hx-tabs'), tabs = $$('.hx-tab'), panels = { register: $('#panel-register'), login: $('#panel-login') }, done = $('#hx-done');
+    function showTab(name, focus) {
+      name = name === 'login' ? 'login' : 'register';
+      done.hidden = true; tabsEl.hidden = false;
+      tabs.forEach((t) => { const on = t.id === 'tab-' + name; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
+      Object.entries(panels).forEach(([k, p]) => { p.hidden = k !== name; });
+      tabsEl.classList.toggle('is-login', name === 'login');
+    }
+    tabs.forEach((t) => {
+      t.addEventListener('click', () => showTab(t.id.replace('tab-', '')));
+      t.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Home' || e.key === 'End') { e.preventDefault(); showTab(t.id === 'tab-register' ? 'login' : 'register', true); } });
+    });
+    $$('[data-goto]').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.goto)));
+
+    /* ------------------------------------------------------------ submit */
+    function finish(form, kind, detail) {
+      const status = $('[data-status]', form);
+      const handled = !root.dispatchEvent(new CustomEvent('tmu:' + kind, { bubbles: true, cancelable: true, detail }));
+      if (handled) { status.textContent = 'Submitting…'; return; }
+      status.textContent = '';
+      if (kind === 'register') {
+        $('#hx-done-title').textContent = `You’re in, ${detail.name.trim().split(/\s+/)[0]}!`;
+        panels.register.hidden = true; panels.login.hidden = true; tabsEl.hidden = true; done.hidden = false; done.focus && done.setAttribute('tabindex', '-1'); done.focus({ preventScroll: true });
+      } else {
+        status.textContent = 'Login request submitted. Welcome back!';
+      }
+    }
+    reg.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const status = $('[data-status]', reg); status.textContent = '';
+      if (!validate(reg)) { status.textContent = 'Please check the highlighted fields.'; return; }
+      const fd = Object.fromEntries(new FormData(reg).entries()); delete fd.captcha;
+      finish(reg, 'register', fd);
+    });
+    login.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const status = $('[data-status]', login); status.textContent = '';
+      if (!validate(login)) { status.textContent = 'Please check the highlighted fields.'; return; }
+      finish(login, 'login', Object.fromEntries(new FormData(login).entries()));
+    });
+
+    /* ----------------- public hook used by the programme "Enquire Now" buttons ----------------- */
+    window.returnToApplication = function (tab, selector) {
+      showTab(tab || 'register'); syncSelectors();
+      const card = $('#apply');
+      card.scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' });
+      const f = selector ? card.querySelector(selector) : null;
+      if (f) setTimeout(() => f.focus({ preventScroll: true }), RM.matches ? 0 : 450);
+    };
+    $$('[data-apply]').forEach((a) => a.addEventListener('click', (e) => {
+      e.preventDefault(); window.returnToApplication('register', '[name="name"]');
+    }));
+
+    /* ------------------------------------- mobile sticky call-to-action */
+    const sticky = $('#hx-sticky'), hero = $('#hero'), card = $('#apply');
+    if ('IntersectionObserver' in window) {
+      let heroIn = true, cardIn = false;
+      const upd = () => sticky.classList.toggle('is-show', heroIn && !cardIn);
+      new IntersectionObserver((es) => { heroIn = es[0].isIntersecting; upd(); }, { threshold: 0, rootMargin: '-80px 0px 0px 0px' }).observe(hero);
+      new IntersectionObserver((es) => { cardIn = es[0].isIntersecting; upd(); }, { threshold: 0.12 }).observe(card);
+    }
+  })();
+  </script>
+</body>
+
+</html>
