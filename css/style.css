@@ -2962,9 +2962,8 @@ body.video-open {
   .aw-accent { grid-area: acc; margin: 2px 0; }
   .aw-desc { grid-area: desc; }
   .aw-panel > .aw-actions { grid-area: act; flex-wrap: nowrap; align-items: center; gap: 10px; }
-  /* trophy: own column beside counter/title/subtitle, top and bottom flush with that block, never overlapped.
-     Height is at least width x (1393/1129) so the whole artwork shows uncropped at its true proportions;
-     a very long title only adds a few px of letterbox (object-fit: contain, never cover/stretch). */
+  /* trophy: own column beside counter/title/subtitle; the image fills its cell corner to corner (top-right to bottom-left).
+     Cell height is kept between 1.234x width (the image's own ratio, no crop) and 1.5x width, so cover only trims a few % off the sides. */
   .aw-trophy {
     position: relative;
     inset: auto;
@@ -2974,8 +2973,9 @@ body.video-open {
     width: var(--tw);
     height: auto;
     min-height: calc(var(--tw) * 1.234);
-    object-fit: contain;
-    object-position: center;
+    max-height: calc(var(--tw) * 1.5);
+    object-fit: cover;
+    object-position: 50% 50%;
     -webkit-mask-image: none;
     mask-image: none;
     filter: drop-shadow(0 8px 12px #071d5033);
@@ -3008,6 +3008,15 @@ body.video-open {
   --gold-soft: #e8cf8c;
   --slate: #6c7a99;
   --ease: cubic-bezier(.2, .8, .2, 1);
+
+  /* ===== ADJUSTABLE SIZING VARIABLES (edit only these three) =====
+     --rcr-logo-scale-mobile   : recruiter logo size on phones   (<=760px). 1 = original size, 1.4 = +40%
+     --rcr-logo-scale-desktop  : recruiter logo size on desktop  (>760px).  1 = original size, 1.2 = +20%
+     --rcr-arc-scale-mobile    : size of the semicircle on phones only.     1 = original size, 1.05 = +5%
+     Each one is used by exactly one breakpoint, so changing one never affects the other layout. */
+  --rcr-logo-scale-mobile: 1.4;
+  --rcr-logo-scale-desktop: 1.2;
+  --rcr-arc-scale-mobile: 1.05;
 }
 
 .recruiters-section *,
@@ -3162,6 +3171,8 @@ body.video-open {
   height: 100%;
   padding: calc(var(--u)*(9 - var(--dh, 0))) calc(var(--u)*(16 - var(--dw, 0)));
   border-radius: calc(var(--u)*22);
+  /* logo size: scales the button about its centre, so the JS-placed card position / orbit path is untouched */
+  scale: var(--rcr-logo-scale-desktop);
   background: linear-gradient(180deg, #fff, #fdfbf6);
   border: 1px solid var(--gold-soft);
   box-shadow: 0 calc(var(--u)*2) 0 #fff inset, 0 calc(var(--u)*-3) calc(var(--u)*6) #f0c35a66 inset, 0 0 calc(var(--u)*14) #ffd04455, 0 calc(var(--u)*12) calc(var(--u)*24) #020e3a66;
@@ -3373,6 +3384,9 @@ body.video-open {
     overflow: visible;
     padding: 28px 16px 28px;
     --u: 1px;
+    /* mobile order: heading, semicircle, button (visual order only; HTML is unchanged) */
+    display: flex;
+    flex-direction: column;
   }
 
   .recruiters-section .rcr-head,
@@ -3387,7 +3401,8 @@ body.video-open {
 
   .recruiters-section .rcr-head {
     --u: 1px;
-    margin-top: 22px;
+    order: 1;
+    margin-top: 0;
   }
 
   /* heading matches the Awards / Gallery mobile headings */
@@ -3415,7 +3430,8 @@ body.video-open {
   /* arc scaled so the whole ring set (x 76-1596 of the 1672 scene) fits the screen width;
      the SVGs may draw outside their cropped viewBox, but never below the arc's bottom edge */
   .recruiters-section .rcr-arc {
-    --aw: calc((100cqw + 32px) * .85);
+    --aw: calc((100cqw + 32px) * .85 * var(--rcr-arc-scale-mobile));
+    order: 2;
     position: relative;
     inset: auto;
     aspect-ratio: 1290/610;
@@ -3437,6 +3453,7 @@ body.video-open {
     width: 100%;
     max-width: 306px;
     height: 50px;
+    order: 3;
     margin: 18px auto 0;
     font-size: 13.5px;
     gap: 11px;
@@ -3455,6 +3472,9 @@ body.video-open {
 
   .recruiters-section .rcr-logo {
     padding: calc(var(--u)*(7 - var(--dh, 0))) calc(var(--u)*(12 - var(--dw, 0)));
+    /* script.js sizes the cards in proportion to the arc width, so the arc scale is divided out here:
+       the logo variable is the final size relative to the original, independent of the arc variable */
+    scale: calc(var(--rcr-logo-scale-mobile) / var(--rcr-arc-scale-mobile));
   }
 
   .recruiters-section .rcr-logo::after {
