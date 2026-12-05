@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffc400">
+  <title>Footer | TMU Admissions 2027-2028</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #071d50;
+      --yellow: #ffd044;
+      --paper: #f8f7f2;
+      font-family: "DM Sans", "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--paper);
+    }
+
+    .site-footer {
+      margin-top: clamp(32px, 5vw, 72px);
+      color: #fff;
+      background: var(--navy);
+      overflow-x: clip;
+    }
+
+    .site-footer-inner {
+      width: min(calc(100% - 80px), 1280px);
+      margin-inline: auto;
+      padding: 34px 0 38px;
+      text-align: center;
+    }
+
+    .footer-title {
+      margin: 0;
+      color: var(--yellow);
+      font-size: clamp(18px, 1.7vw, 22px);
+      font-weight: 700;
+      letter-spacing: .01em;
+      text-transform: uppercase;
+    }
+
+    .footer-contact-list {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      gap: 20px 32px;
+      margin: 26px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .footer-contact-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      font-size: 16px;
+      font-weight: 500;
+      color: #fff;
+      overflow-wrap: anywhere;
+      text-align: left;
+    }
+
+    .footer-icon {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    .footer-icon svg {
+      width: 15px;
+      height: 15px;
+      fill: var(--navy);
+    }
+
+    .footer-bottom {
+      padding: 18px 20px;
+      text-align: center;
+      background: linear-gradient(#0000004d, #0000004d), var(--navy);
+    }
+
+    .footer-copy {
+      margin: 0;
+      color: #fff;
+      font-size: 15px;
+    }
+
+    @media (max-width: 760px) {
+      .site-footer-inner {
+        width: calc(100% - 32px);
+        padding: 28px 0 30px;
+      }
+
+      .footer-contact-list {
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        margin-top: 22px;
+      }
+
+      .footer-contact-list li {
+        font-size: 15px;
+      }
+
+      .footer-copy {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <footer class="site-footer" aria-label="Admissions contact">
+    <div class="site-footer-inner">
+      <p class="footer-title">Admissions Open for 2027 - 2028</p>
+      <ul class="footer-contact-list">
+        <li>
+          <span class="footer-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v.4l-9 5.6-9-5.6zM3 9.3v8.2A2.5 2.5 0 0 0 5.5 20h13a2.5 2.5 0 0 0 2.5-2.5V9.3l-8.5 5.3a1 1 0 0 1-1 0z"/></svg></span>
+          <span><span class="visually-hidden">Email: </span>admissions@tmu.ac.in</span>
+        </li>
+        <li>
+          <span class="footer-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span>
+          <span><span class="visually-hidden">Call: </span>1800-270-1490</span>
+        </li>
+        <li>
+          <span class="footer-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.3.3c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></span>
+          <span><span class="visually-hidden">WhatsApp: </span>+91 9258112544</span>
+        </li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 TMU. All Rights Reserved.</p>
+    </div>
+  </footer>
+  <style>
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</body>
+
+</html>

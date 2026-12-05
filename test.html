@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffc400">
+    <title>Recruiters &amp; Career Connections | TMU Admissions 2027-2028</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: light;
+            --navy: #071d50;
+            --blue: #103d83;
+            --yellow: #ffd044;
+            --ink: #172444;
+            --muted: #6b7180;
+            --paper: #f8f7f2;
+            font-family: "DM Sans", "Segoe UI", sans-serif;
+            font-synthesis: none;
+            text-rendering: optimizeLegibility;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 24px;
+        }
+
+        body {
+            margin: 0;
+            min-width: 320px;
+            color: var(--ink);
+            background: var(--paper);
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+        a {
+            color: inherit;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        a:focus-visible {
+            outline: 3px solid #9c6c00;
+            outline-offset: 4px;
+        }
+
+        /* ================= Recruiters showcase (all names prefixed rcr-) ================= */
+        .recruiters-section {
+            --gold: #e9a81f;
+            --gold-soft: #f0cf7a;
+            --slate: #6c7a99;
+            --ease: cubic-bezier(.2, .8, .2, 1);
+            background: linear-gradient(180deg, #fdfcf9, #f6f8fc);
+            overflow-x: clip;
+        }
+
+        .recruiters-section *,
+        .recruiters-section *::before,
+        .recruiters-section *::after {
+            box-sizing: border-box;
+        }
+
+        .rcr-stage {
+            container-type: inline-size;
+            width: min(100%, 1672px);
+            margin-inline: auto;
+        }
+
+        .rcr-in {
+            --u: calc(100cqw / 1672);
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1672 / 941;
+            overflow: hidden;
+        }
+
+        /* ---- background: building, dots, curves ---- */
+        .rcr-bld {
+            position: absolute;
+            left: calc(var(--u)*900);
+            top: calc(var(--u)*120);
+            width: calc(var(--u)*760);
+            height: calc(var(--u)*720);
+            pointer-events: none;
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%), linear-gradient(180deg, #000 55%, transparent);
+            -webkit-mask-composite: source-in;
+            mask-composite: intersect;
+            mask-image: linear-gradient(90deg, transparent, #000 35%), linear-gradient(180deg, #000 55%, transparent);
+        }
+
+        .rcr-dots {
+            position: absolute;
+            right: calc(var(--u)*50);
+            top: calc(var(--u)*60);
+            width: calc(var(--u)*130);
+            height: calc(var(--u)*90);
+            pointer-events: none;
+            background: radial-gradient(circle, #cfd6e6 calc(var(--u)*2.4), transparent calc(var(--u)*3)) 0 0 / calc(var(--u)*20) calc(var(--u)*20);
+        }
+
+        /* Decorative concentric arcs, anchored to the top-right corner of the section */
+        .rcr-arcs {
+            position: absolute;
+            top: 0;
+            right: 0;
+            display: block;
+            overflow: hidden;
+            pointer-events: none;
+            width: calc(var(--u)*330);
+            height: auto;
+            aspect-ratio: 333 / 322;
+            transform: rotate(180deg);
+transform-origin: center;
+        }
+
+        .rcr-arcs path {
+            fill: none;
+            stroke: #e3e3e3;
+            stroke-width: 1.2;
+            vector-effect: non-scaling-stroke;
+        }
+
+        .rcr-arcs .rcr-arc-dot {
+            stroke: #c4c4c4;
+            stroke-dasharray: 1.2 3.8;
+            stroke-linecap: round;
+        }
+
+        .rcr-arcs .rcr-arc-gold {
+            stroke: #f6b70c;
+            stroke-width: 1.8;
+        }
+
+        .rcr-arcs circle {
+            fill: #f6b70c;
+        }
+
+        .rcr-curves {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .rcr-curves-m {
+            display: none;
+        }
+
+        /* ---- heading ---- */
+        .rcr-head {
+            position: absolute;
+            left: calc(var(--u)*62);
+            top: calc(var(--u)*62);
+            z-index: 2;
+        }
+
+        .rcr-eyebrow {
+            margin: 0;
+            font-family: "DM Sans", "Segoe UI", sans-serif;
+            font-size: 8.0323px;
+            font-weight: 700;
+            line-height: 16.0646px;
+            letter-spacing: 1.12452px;
+            font-style: normal;
+            color: #A9751A;
+            text-transform: none;
+            text-decoration: none;
+        }
+
+        .rcr-head h2 {
+            margin: calc(var(--u)*22) 0 0;
+            font-family: "DM Sans", "Segoe UI", sans-serif;
+            font-size: 41.7679px;
+            font-weight: 700;
+            line-height: 44.9809px;
+            letter-spacing: -1.87956px;
+            font-style: normal;
+            text-transform: none;
+            text-decoration: none;
+            color: #0a1d4d;
+        }
+
+        .rcr-head h2 span {
+            display: block;
+            color: var(--slate);
+        }
+
+        .rcr-head i {
+            display: block;
+            width: calc(var(--u)*110);
+            height: calc(var(--u)*7);
+            margin-top: calc(var(--u)*34);
+            border-radius: 9px;
+            background: var(--gold);
+        }
+
+        /* ---- field: panel + logo slots ---- */
+        .rcr-field {
+            position: absolute;
+            inset: 0;
+        }
+
+        .rcr-panel {
+            position: absolute;
+            left: calc(var(--u)*640);
+            top: calc(var(--u)*362);
+            width: calc(var(--u)*500);
+            height: calc(var(--u)*254);
+            color: #fff;
+            text-align: center;
+            z-index: 2;
+            filter: drop-shadow(0 calc(var(--u)*14) calc(var(--u)*22) #071d5066);
+        }
+
+        .rcr-pbg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .rcr-pbody {
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding-left: calc(var(--u)*50);
+            padding-top: calc(var(--u)*6);
+        }
+
+        .rcr-pbody svg {
+            width: calc(var(--u)*76);
+            height: calc(var(--u)*56);
+        }
+
+        .rcr-k {
+            margin: calc(var(--u)*8) 0 0;
+            font-size: calc(var(--u)*25);
+            line-height: 1.2;
+            font-weight: 600;
+            letter-spacing: .36em;
+            padding-left: .36em;
+        }
+
+        .rcr-t {
+            margin: calc(var(--u)*2) 0 0;
+            font-size: calc(var(--u)*55);
+            line-height: 1.1;
+            font-weight: 700;
+            letter-spacing: -.02em;
+        }
+
+        .rcr-t b {
+            color: #f6b11c;
+            font-weight: 800;
+            font-size: 1.12em;
+        }
+
+        .rcr-rule {
+            width: calc(var(--u)*222);
+            height: 1px;
+            margin-top: calc(var(--u)*16);
+            background: linear-gradient(90deg, transparent, #c9962a, transparent);
+            position: relative;
+        }
+
+        .rcr-rule::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: calc(var(--u)*-1.5);
+            width: calc(var(--u)*70);
+            height: calc(var(--u)*4);
+            transform: translateX(-50%);
+            background: #e9a81f;
+            border-radius: 3px;
+        }
+
+        .rcr-count {
+            margin: calc(var(--u)*14) 0 0;
+            font-size: calc(var(--u)*22);
+            font-weight: 500;
+        }
+
+        .rcr-slot {
+            position: absolute;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            left: calc(var(--u)*var(--x));
+            top: calc(var(--u)*var(--y));
+            width: calc(var(--u)*var(--w));
+            aspect-ratio: 325 / 185;
+            transform: translate(-50%, -50%) rotate(var(--r, 0deg));
+            z-index: 1;
+            animation: rcr-appear .9s var(--ease) both;
+            animation-delay: calc(var(--n, 0)*.08s);
+        }
+
+        .rcr-card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            display: block;
+            border-radius: calc(var(--u)*24);
+            background: linear-gradient(180deg, #fff, #fdfaf2);
+            border: 1.5px solid var(--gold-soft);
+            box-shadow: 0 calc(var(--u)*2) 0 #fff inset, 0 calc(var(--u)*-4) calc(var(--u)*8) #f3c96a55 inset,
+                0 0 calc(var(--u)*22) #ffd04466, 0 calc(var(--u)*14) calc(var(--u)*26) #1a2a5a33;
+            transition: transform .4s var(--ease);
+        }
+
+        .rcr-slot:hover .rcr-card {
+            transform: scale(1.06);
+        }
+
+        .rcr-face {
+            position: absolute;
+            inset: 0;
+            padding: 6%;
+            overflow: hidden;
+            border-radius: inherit;
+        }
+
+        .rcr-face img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            object-position: center;
+            pointer-events: none;
+        }
+
+        .rcr-face.rcr-out {
+            animation: rcr-out .42s cubic-bezier(.4, 0, 1, 1) both;
+        }
+
+        .rcr-face.rcr-inn {
+            animation: rcr-inn .7s var(--ease) both;
+        }
+
+        @keyframes rcr-appear {
+            from {
+                opacity: 0;
+                translate: 0 calc(var(--u)*18);
+            }
+
+            to {
+                opacity: 1;
+                translate: 0 0;
+            }
+        }
+
+        @keyframes rcr-out {
+            to {
+                opacity: 0;
+                transform: translateY(calc(var(--u)*-12)) scale(.94);
+                filter: blur(3px);
+            }
+        }
+
+        @keyframes rcr-inn {
+            from {
+                opacity: 0;
+                transform: translateY(calc(var(--u)*16)) scale(.94);
+                filter: blur(3px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+                filter: blur(0);
+            }
+        }
+
+        /* ---- CTA ---- */
+        .rcr-cta-row {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: calc(var(--u)*796);
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: calc(var(--u)*28);
+        }
+
+        .rcr-cta-row::before,
+        .rcr-cta-row::after {
+            content: "";
+            width: calc(var(--u)*185);
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #e9a81f);
+            opacity: .9;
+        }
+
+        .rcr-cta-row::after {
+            transform: scaleX(-1);
+        }
+
+        .rcr-cta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: calc(var(--u)*22);
+            width: calc(var(--u)*478);
+            height: calc(var(--u)*70);
+            border-radius: 999px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: calc(var(--u)*21);
+            background: linear-gradient(180deg, #0c2663, #061a4a);
+            border: calc(var(--u)*3) solid #e2a92b;
+            box-shadow: 0 0 0 calc(var(--u)*4) #f6d98a66, 0 0 calc(var(--u)*24) #ffd04488, 0 calc(var(--u)*10) calc(var(--u)*24) #071d5055;
+            transition: background .25s, color .25s, transform .3s var(--ease);
+        }
+
+        .rcr-cta svg {
+            width: calc(var(--u)*22);
+            height: calc(var(--u)*22);
+            flex: none;
+        }
+
+        .rcr-cta:hover,
+        .rcr-cta:focus-visible {
+            background: var(--yellow);
+            color: var(--navy);
+            transform: translateY(-2px);
+        }
+
+        .rcr-cta:hover svg path,
+        .rcr-cta:focus-visible svg path {
+            stroke: var(--navy);
+        }
+
+        /* ================= Mobile: built on container-width units (cqw), not scaled desktop ================= */
+        @media (max-width: 760px) {
+            .rcr-in {
+                aspect-ratio: auto;
+                height: auto;
+                padding: clamp(28px, 9cqw, 48px) 5.5cqw clamp(64px, 20cqw, 100px);
+            }
+
+            .rcr-dots {
+                right: 4cqw;
+                top: 7cqw;
+                width: 22cqw;
+                height: 13cqw;
+            }
+
+            .rcr-arcs {
+                width: 48cqw;
+            }
+
+            .rcr-curves-d {
+                display: none;
+            }
+
+            .rcr-curves-m {
+                display: block;
+                inset: auto 0 0 0;
+                height: clamp(120px, 36cqw, 200px);
+                z-index: 0;
+            }
+
+            .rcr-head {
+                position: relative;
+                left: auto;
+                top: auto;
+            }
+
+            .rcr-head h2 {
+                margin-top: 3.5cqw;
+            }
+
+            .rcr-head i {
+                width: 15cqw;
+                height: max(4px, 1.1cqw);
+                margin-top: 5cqw;
+            }
+
+            .rcr-field {
+                position: relative;
+                inset: auto;
+                z-index: 2;
+                margin-top: 8cqw;
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 2.8cqw 3.2cqw;
+            }
+
+            .rcr-slot {
+                position: relative;
+                left: auto;
+                top: auto;
+                width: auto;
+                transform: none;
+                order: var(--mo);
+            }
+
+            .rcr-card {
+                border-radius: clamp(14px, 4.2cqw, 22px);
+            }
+
+            .rcr-panel {
+                position: relative;
+                left: auto;
+                top: auto;
+                width: auto;
+                height: auto;
+                grid-column: 1 / -1;
+                order: 4;
+                margin: 1.5cqw 0;
+                padding: 5cqw 3cqw 5.5cqw;
+                border-radius: clamp(22px, 7cqw, 34px);
+                background: radial-gradient(ellipse at 50% 15%, #14357a, #061841 72%);
+                border: 2px solid #e9a81f;
+                box-shadow: 0 0 22px #ffc84a77, 0 12px 26px #071d5055;
+                filter: none;
+            }
+
+            .rcr-pbg {
+                display: none;
+            }
+
+            .rcr-pbody {
+                height: auto;
+                padding: 0;
+            }
+
+            .rcr-pbody svg {
+                width: 11cqw;
+                height: 8cqw;
+            }
+
+            .rcr-k {
+                font-size: clamp(11px, 3.4cqw, 16px);
+                margin-top: 1.5cqw;
+            }
+
+            .rcr-t {
+                font-size: clamp(30px, 10.6cqw, 50px);
+            }
+
+            .rcr-rule {
+                width: 30cqw;
+                margin-top: 3cqw;
+            }
+
+            .rcr-rule::after {
+                width: 9cqw;
+                height: 3px;
+                top: -1px;
+            }
+
+            .rcr-count {
+                font-size: clamp(13px, 3.9cqw, 18px);
+                margin-top: 2.5cqw;
+            }
+
+            .rcr-cta-row {
+                position: relative;
+                top: auto;
+                margin-top: 9cqw;
+            }
+
+            .rcr-cta-row::before,
+            .rcr-cta-row::after {
+                display: none;
+            }
+
+            .rcr-cta {
+                width: 100%;
+                max-width: 420px;
+                height: clamp(46px, 13.5cqw, 60px);
+                padding: 0 3cqw;
+                gap: 2.5cqw;
+                border-width: 2px;
+                white-space: nowrap;
+                font-size: clamp(12.5px, 3.8cqw, 17px);
+                box-shadow: 0 0 0 3px #f6d98a66, 0 0 18px #ffd04477, 0 8px 18px #071d5055;
+            }
+
+            .rcr-cta svg {
+                width: clamp(15px, 4.4cqw, 20px);
+                height: clamp(15px, 4.4cqw, 20px);
+            }
+        }
+
+        /* Reduced motion: no movement, but logos still rotate with a gentle cross-fade */
+        @keyframes rcr-fade-out {
+            to {
+                opacity: 0;
+            }
+        }
+
+        @keyframes rcr-fade-in {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .rcr-slot {
+                animation: none;
+            }
+
+            .rcr-card {
+                transition: none;
+            }
+
+            .rcr-face.rcr-out {
+                animation: rcr-fade-out .3s both;
+            }
+
+            .rcr-face.rcr-inn {
+                animation: rcr-fade-in .5s both;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <section class="recruiters-section" id="recruiters" aria-labelledby="recruiters-title">
+            <div class="rcr-stage">
+                <div class="rcr-in">
+                    <div class="rcr-bld" aria-hidden="true"></div>
+                    <div class="rcr-dots" aria-hidden="true"></div>
+                    <svg class="rcr-arcs" viewBox="0 0 333 322" preserveAspectRatio="xMaxYMin meet" aria-hidden="true"
+                        focusable="false">
+                        <path d="M3 279.3A42.7 42.7 0 0 1 45.7 322" />
+                        <path d="M3 236.6A85.4 85.4 0 0 1 88.4 322" />
+                        <path class="rcr-arc-gold" d="M3 193.9A128.1 128.1 0 0 1 131.1 322" />
+                        <path d="M3 151.2A170.8 170.8 0 0 1 173.8 322" />
+                        <path class="rcr-arc-dot" d="M3 108.5A213.5 213.5 0 0 1 216.5 322" />
+                        <circle cx="100.7" cy="239.1" r="4.5" />
+                    </svg>
+
+                    <!-- Desktop curves -->
+                    <svg class="rcr-curves rcr-curves-d" viewBox="0 0 1672 941" preserveAspectRatio="none"
+                        aria-hidden="true">
+                        <defs>
+                            <linearGradient id="rcr-nv" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0" stop-color="#0a2152" />
+                                <stop offset="1" stop-color="#143f86" />
+                            </linearGradient>
+                            <linearGradient id="rcr-nv2" x1="1" y1="0" x2="0" y2="0">
+                                <stop offset="0" stop-color="#0a2152" />
+                                <stop offset="1" stop-color="#143f86" />
+                            </linearGradient>
+                            <linearGradient id="rcr-sw" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stop-color="#dfe6f4" />
+                                <stop offset="1" stop-color="#f7f8fc" stop-opacity="0" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M0 600C120 700 330 770 600 790C320 790 90 740 0 690Z" fill="#dfe6f4" opacity=".6" />
+                        <path d="M0 520C60 600 260 750 620 788C320 790 110 700 0 610Z" fill="url(#rcr-nv)" />
+                        <path d="M0 448C50 560 280 740 620 786" fill="none" stroke="#f0b52a" stroke-width="4"
+                            stroke-linecap="round" />
+                        <path d="M1672 640C1560 720 1330 790 1075 800C1360 790 1560 740 1672 690Z" fill="#dfe6f4"
+                            opacity=".6" />
+                        <path d="M1672 560C1560 680 1330 770 1075 792C1360 800 1560 740 1672 660Z"
+                            fill="url(#rcr-nv2)" />
+                        <path d="M1672 488C1580 600 1330 760 1075 790" fill="none" stroke="#f0b52a" stroke-width="4"
+                            stroke-linecap="round" />
+                    </svg>
+                    <!-- Mobile curves -->
+                    <svg class="rcr-curves rcr-curves-m" viewBox="0 0 1024 560" preserveAspectRatio="none"
+                        aria-hidden="true">
+                        <defs>
+                            <linearGradient id="rcr-mn" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0" stop-color="#0a2152" />
+                                <stop offset="1" stop-color="#143f86" />
+                            </linearGradient>
+                            <linearGradient id="rcr-mn2" x1="1" y1="0" x2="0" y2="0">
+                                <stop offset="0" stop-color="#0a2152" />
+                                <stop offset="1" stop-color="#143f86" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M0 150C70 330 260 430 440 460C240 470 90 420 0 330Z" fill="url(#rcr-mn)" />
+                        <path d="M0 20C80 230 250 400 440 455" fill="none" stroke="#f0b52a" stroke-width="5"
+                            stroke-linecap="round" />
+                        <path d="M1024 250C920 350 760 430 600 455C800 470 940 420 1024 360Z" fill="url(#rcr-mn2)" />
+                        <path d="M1024 205C920 330 760 420 600 452" fill="none" stroke="#f0b52a" stroke-width="5"
+                            stroke-linecap="round" />
+                    </svg>
+
+                    <div class="rcr-head">
+                        <p class="rcr-eyebrow">02 / RECRUITERS &amp; CAREER CONNECTIONS</p>
+                        <h2 id="recruiters-title">From campus.<span>Towards your career.</span></h2>
+                        <i></i>
+                    </div>
+
+                    <div class="rcr-field" id="rcr-field" role="list" aria-label="Featured recruiters">
+                        <div class="rcr-panel" id="rcr-panel">
+                            <svg class="rcr-pbg" viewBox="0 0 500 254" preserveAspectRatio="none" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="rcr-pg" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0" stop-color="#0d2558" />
+                                        <stop offset="1" stop-color="#051640" />
+                                    </linearGradient>
+                                    <linearGradient id="rcr-pb" x1="0" y1="0" x2="1" y2="0">
+                                        <stop offset="0" stop-color="#15357a" />
+                                        <stop offset="1" stop-color="#0a2152" />
+                                    </linearGradient>
+                                </defs>
+                                <polygon points="30,70 110,52 80,236 -20,240" fill="url(#rcr-pb)" stroke="#f1b92e"
+                                    stroke-opacity=".35" stroke-width="1" stroke-linejoin="round" />
+                                <polygon points="470,62 552,70 530,238 450,242" fill="url(#rcr-pb)" stroke="#f1b92e"
+                                    stroke-opacity=".35" stroke-width="1" stroke-linejoin="round" />
+                                <polygon points="104,0 492,18 446,252 0,238" fill="url(#rcr-pg)" stroke="#f1b92e"
+                                    stroke-width="2.5" stroke-linejoin="round" />
+                                <polyline points="0,238 446,252" fill="none" stroke="#ffcf5a" stroke-width="3"
+                                    stroke-opacity=".9" />
+                            </svg>
+                            <div class="rcr-pbody">
+                                <svg viewBox="0 0 76 56" fill="none" stroke="#f0b52a" stroke-width="3"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="38" cy="12" r="8" />
+                                    <path d="M22 38c0-9 7-14 16-14s16 5 16 14" />
+                                    <circle cx="14" cy="22" r="6" />
+                                    <path d="M3 42c0-7 5-10 11-10" />
+                                    <circle cx="62" cy="22" r="6" />
+                                    <path d="M73 42c0-7-5-10-11-10" />
+                                    <path d="M20 48h36" />
+                                </svg>
+                                <p class="rcr-k">FEATURED</p>
+                                <p class="rcr-t"><b>R</b>ECRUITERS</p>
+                                <div class="rcr-rule"></div>
+                                <p class="rcr-count" id="rcr-count">12+ Organisations</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rcr-cta-row">
+                        <a class="rcr-cta" href="https://www.tmu.ac.in/tmu/corporate-resource-centre" target="_blank"
+                            rel="noopener">
+                            Meet the Corporate Resource Centre
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#ffd044" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M4 12h15M13 6l6 6-6 6" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        (function initRecruiters() {
+            const root = document.getElementById('recruiters');
+            const field = document.getElementById('rcr-field');
+            if (!root || !field || root.dataset.rcrInit) return;
+            root.dataset.rcrInit = '1';
+
+            /* ===== CONFIG: easy to tweak ===== */
+            const CONFIG = {
+                basePath: 'assets/recruiters/',  /* folder that holds the logo files */
+                mobileSlots: 8,                  /* cards visible at once on phones (2 columns x 4 rows) */
+                cycleMs: 2400,                   /* time between swap rounds */
+                swapsPerCycle: 2,                /* cards replaced each round */
+                staggerMs: 260,                  /* delay between cards inside a round */
+                outMs: 450                       /* fade-out time before the new logo appears */
+            };
+
+            /* ===== Recruiter list: add one line per logo, nothing else needs to change. [name, file] ===== */
+            const RECRUITERS = [
+                ['Justdial', 'recruiter-06.webp'], ['Tata Consultancy Services', 'recruiter-02.webp'],
+                ['Lenskart', 'recruiter-07.webp'], ['Tech Mahindra', 'recruiter-05.webp'],
+                ['Vivo', 'recruiter-11.webp'], ['ICICI Securities', 'recruiter-18.webp'],
+                ['HCL', 'recruiter-04.webp'], ['Yokohama', 'recruiter-09.webp'],
+                ['KENT', 'recruiter-10.webp'],
+                ['Infosys', 'recruiter-01.webp'], ['Wipro', 'recruiter-03.webp'], ['ITC', 'recruiter-08.webp']
+            ].map(([name, f]) => ({ name, src: CONFIG.basePath + f }));
+
+            /* Desktop positions on the 1672x941 reference: x, y (centre), width, rotation; height follows the 325:185 ratio. More recruiters than slots
+               simply means more rotation; extra slots can be added here. Mobile uses the first mobileSlots in a grid. */
+            const SLOTS = [
+                [590, 355, 215, -6], [912, 288, 215, -1], [1245, 350, 215, 3],
+                [480, 486, 215, -5], [330, 632, 215, -5], [608, 672, 215, -3],
+                [1075, 685, 215, 2], [1320, 491, 215, 2], [1334, 628, 215, 3]
+            ];
+
+            const MOBILE = matchMedia('(max-width:760px)');
+            const RM = matchMedia('(prefers-reduced-motion: reduce)');
+            const panel = document.getElementById('rcr-panel');
+            document.getElementById('rcr-count').textContent = RECRUITERS.length + '+ Organisations';
+
+            let pool = RECRUITERS, slots = [], shown = new Set(), ptr = 0, cursor = 0, step = 1, paused = false, inView = true;
+
+            const faceHTML = (r) => `<img src="${r.src}" alt="${r.name}" width="325" height="185" decoding="async">`;
+            const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+
+            /* Preload every logo; a logo whose file fails to load is skipped (and reported) instead of showing a blank card */
+            const check = (r) => new Promise((res) => {
+                const i = new Image();
+                i.onload = () => res(true);
+                i.onerror = () => { console.warn('Recruiter logo not found:', r.src); res(false); };
+                i.src = r.src;
+            });
+
+            function build() {
+                slots.forEach((s) => s.li.remove());
+                slots = []; shown = new Set();
+                const count = Math.min(MOBILE.matches ? CONFIG.mobileSlots : SLOTS.length, pool.length);
+                for (let i = 0; i < count; i++) {
+                    const li = document.createElement('li');
+                    li.className = 'rcr-slot'; li.setAttribute('role', 'listitem');
+                    const [x, y, w, r] = SLOTS[i];
+                    li.style.cssText = `--x:${x};--y:${y};--w:${w};--r:${r}deg;--n:${i};--mo:${i < 4 ? i : i + 1}`;
+                    li.innerHTML = `<div class="rcr-card"><div class="rcr-face">${faceHTML(pool[i])}</div></div>`;
+                    field.insertBefore(li, panel);
+                    slots.push({ li, face: li.querySelector('.rcr-face'), idx: i });
+                    shown.add(i);
+                }
+                ptr = count % pool.length; cursor = 0;
+                /* step through slots with a stride that spreads consecutive swaps far apart */
+                step = Math.max(1, Math.floor(count / 2) + 1);
+                while (count > 1 && gcd(step, count) !== 1) step++;
+            }
+
+            function swapOne() {
+                const slot = slots[(cursor++ * step) % slots.length];
+                let next = ptr, guard = 0;
+                while (shown.has(next) && guard++ < pool.length) next = (next + 1) % pool.length;
+                if (shown.has(next)) return;                       /* nothing new to show */
+                ptr = (next + 1) % pool.length;
+                shown.delete(slot.idx); shown.add(next); slot.idx = next;
+                const r = pool[next];
+                slot.face.classList.remove('rcr-inn'); slot.face.classList.add('rcr-out');
+                setTimeout(() => {
+                    slot.face.innerHTML = faceHTML(r);
+                    slot.face.classList.remove('rcr-out'); slot.face.classList.add('rcr-inn');
+                }, RM.matches ? 300 : CONFIG.outMs);
+            }
+
+            function round() {
+                if (paused || !inView || document.hidden || pool.length <= slots.length) return;
+                const n = Math.min(CONFIG.swapsPerCycle, slots.length);
+                for (let k = 0; k < n; k++) setTimeout(swapOne, k * CONFIG.staggerMs);
+            }
+
+            /* Pause only while the mouse is over a logo card (on desktop .rcr-field spans the whole section) */
+            const onCard = (el) => !!(el && el.closest && el.closest('.rcr-slot'));
+            field.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse' && onCard(e.target)) paused = true; });
+            field.addEventListener('pointerout', (e) => { if (e.pointerType === 'mouse' && onCard(e.target) && !onCard(e.relatedTarget)) paused = false; });
+            if (window.IntersectionObserver)
+                new IntersectionObserver((en) => { inView = en.some((x) => x.isIntersecting); }, { rootMargin: '80px' }).observe(root);
+
+            Promise.all(RECRUITERS.map(check)).then((ok) => {
+                const good = RECRUITERS.filter((_, i) => ok[i]);
+                pool = good.length ? good : RECRUITERS;
+                build();
+                MOBILE.addEventListener('change', build);
+                setInterval(round, CONFIG.cycleMs);
+            });
+        })();
+    </script>
+</body>
+
+</html>
