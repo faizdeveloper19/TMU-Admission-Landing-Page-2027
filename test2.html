@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffc400">
+    <title>Recruiters &amp; Career Connections | TMU Admissions 2027-2028</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: light;
+            --navy: #071d50;
+            --blue: #103d83;
+            --yellow: #ffd044;
+            --ink: #172444;
+            --muted: #6b7180;
+            --paper: #f8f7f2;
+            font-family: "DM Sans", "Segoe UI", sans-serif;
+            font-synthesis: none;
+            text-rendering: optimizeLegibility;
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+        body { margin: 0; min-width: 320px; color: var(--ink); background: var(--paper); }
+        button, input, select { font: inherit; }
+        a { color: inherit; -webkit-tap-highlight-color: transparent; }
+        a:focus-visible { outline: 3px solid #9c6c00; outline-offset: 4px; }
+
+        /* ================= Recruiters showcase (all names prefixed rcr-) ================= */
+        .recruiters-section {
+            --gold: #e9a81f;
+            --gold-soft: #f0cf7a;
+            --slate: #6c7a99;
+            --ease: cubic-bezier(.2, .8, .2, 1);
+            background: linear-gradient(180deg, #fdfcf9, #f6f8fc);
+            overflow-x: clip;
+        }
+        .recruiters-section *, .recruiters-section *::before, .recruiters-section *::after { box-sizing: border-box; }
+
+        .rcr-stage { container-type: inline-size; width: min(100%, 1672px); margin-inline: auto; }
+        .rcr-in {
+            --u: calc(100cqw / 1672);
+            --rt: max(calc(var(--u) * 270), 190px); /* top of the two rows */
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1672 / 800;
+            min-height: calc(var(--rt) + var(--u) * 540);
+            overflow: hidden;
+        }
+
+        /* ---- background: dots ---- */
+        .rcr-dots {
+            position: absolute; right: calc(var(--u)*50); top: calc(var(--u)*60);
+            width: calc(var(--u)*130); height: calc(var(--u)*90); pointer-events: none;
+            background: radial-gradient(circle, #cfd6e6 calc(var(--u)*2.4), transparent calc(var(--u)*3)) 0 0 / calc(var(--u)*20) calc(var(--u)*20);
+        }
+
+        /* floating accents (desktop only) */
+        .rcr-fl { position: absolute; pointer-events: none; animation: rcr-float 6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+        .rcr-fl.s { left: calc(var(--u)*var(--x)); top: calc(var(--u)*var(--y)); width: calc(var(--u)*var(--z)); height: calc(var(--u)*var(--z)); transform: translate(-50%, -50%); }
+        .rcr-star { clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+        .rcr-sq { border-radius: 28%; }
+        .rcr-ci { border-radius: 50%; }
+        .rcr-g { background: var(--yellow); }
+        .rcr-b { background: var(--blue); }
+        .rcr-l { background: #dbe3f4; }
+        .rcr-m { background: #a9b9e0; }
+        @keyframes rcr-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 calc(var(--u)*-8); } }
+
+        /* ---- heading ---- */
+        .rcr-head { position: absolute; left: calc(var(--u)*62); top: calc(var(--u)*62); z-index: 2; }
+        .rcr-eyebrow {
+            margin: 0; font-family: "DM Sans", "Segoe UI", sans-serif; font-size: 8.0323px; font-weight: 700;
+            line-height: 16.0646px; letter-spacing: 1.12452px; font-style: normal; color: #A9751A;
+            text-transform: none; text-decoration: none;
+        }
+        .rcr-head h2 {
+            margin: calc(var(--u)*22) 0 0; font-family: "DM Sans", "Segoe UI", sans-serif; font-size: 41.7679px;
+            font-weight: 700; line-height: 44.9809px; letter-spacing: -1.87956px; font-style: normal;
+            text-transform: none; text-decoration: none; color: #0a1d4d;
+        }
+        .rcr-head h2 span { display: block; color: var(--slate); }
+        .rcr-head i {
+            display: block; width: calc(var(--u)*110); height: calc(var(--u)*7);
+            margin-top: calc(var(--u)*34); border-radius: 9px; background: var(--gold);
+        }
+
+        /* ---- infinity carousel: two rows ----
+           .rcr-field holds two stationary rows. Each .rcr-row has its own oval mask (a wide ellipse, solid in the
+           middle and dissolving towards its left and right ends) that never moves, while its .rcr-track slides
+           underneath. A track holds two identical sets of logos and travels exactly one set-width, so the loop is
+           seamless. Row 1 slides left to right, row 2 (.rcr-rev) slides right to left. */
+        .rcr-field {
+            --card-w: calc(var(--u)*187.5);
+            --gap: calc(var(--u)*45);
+            --row-h: calc(var(--u)*240);
+            --row-gap: calc(var(--u)*60);   /* clear vertical space between the logo cards of row 1 and row 2 */
+            --card-h: calc(var(--card-w) * 185 / 325);
+            --row-shift: calc(var(--row-gap) - (var(--row-h) - var(--card-h)));
+            position: absolute; left: 0; right: 0; top: var(--rt); height: calc(var(--row-h) * 2 + var(--row-shift));
+            z-index: 3; display: flex; flex-direction: column; pointer-events: none;
+        }
+        .rcr-row {
+            --dur: 26s;
+            position: relative; flex: none; width: 100%; height: var(--row-h);
+            overflow: hidden; display: flex; align-items: center; pointer-events: auto;
+            isolation: isolate; transform: translateZ(0);
+            -webkit-mask-image: radial-gradient(ellipse 50% 99% at 50% 50%, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 58%, rgba(0,0,0,0.86) 65%, rgba(0,0,0,0.6) 74%, rgba(0,0,0,0.3) 85%, rgba(0,0,0,0.1) 94%, rgba(0,0,0,0) 100%);
+            mask-image: radial-gradient(ellipse 50% 99% at 50% 50%, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 58%, rgba(0,0,0,0.86) 65%, rgba(0,0,0,0.6) 74%, rgba(0,0,0,0.3) 85%, rgba(0,0,0,0.1) 94%, rgba(0,0,0,0) 100%);
+            -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+            -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+            -webkit-mask-position: 0 0; mask-position: 0 0;
+        }
+        .rcr-rev { --dur: 30s; margin-top: var(--row-shift); }
+        .rcr-track {
+            display: flex; flex-wrap: nowrap; align-items: center; width: max-content; flex: none;
+            margin: 0; padding: 0; list-style: none; opacity: 0;
+            will-change: transform; transform: translate3d(-50%, 0, 0);
+            transition: opacity .8s ease;
+        }
+        .rcr-rev .rcr-track { transform: translate3d(0, 0, 0); }
+        .rcr-ready .rcr-track { opacity: 1; animation: rcr-run var(--dur) linear infinite; }
+        .rcr-ready .rcr-rev .rcr-track { animation-name: rcr-run-rev; }
+        .rcr-off .rcr-track { animation-play-state: paused; }
+        @keyframes rcr-run { from { transform: translate3d(-50%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
+        @keyframes rcr-run-rev { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+        @media (hover: hover) {
+            .rcr-row:hover .rcr-track { animation-play-state: paused; }
+        }
+
+        .rcr-item {
+            flex: none; margin: 0 var(--gap) 0 0; padding: 0; list-style: none;
+            width: var(--card-w); aspect-ratio: 325 / 185;
+        }
+        .rcr-card {
+            width: 100%; height: 100%; position: relative; display: block;
+            border-radius: calc(var(--u)*24);
+            background: linear-gradient(180deg, #fff, #fdfaf2);
+            border: 1.5px solid var(--gold-soft);
+            box-shadow: 0 calc(var(--u)*2) 0 #fff inset, 0 calc(var(--u)*-4) calc(var(--u)*8) #f3c96a55 inset,
+                0 0 calc(var(--u)*22) #ffd04466, 0 calc(var(--u)*14) calc(var(--u)*26) #1a2a5a33;
+            transition: transform .4s var(--ease);
+        }
+        .rcr-item:hover .rcr-card { transform: scale(1.06); }
+        .rcr-face { position: absolute; inset: 0; padding: 6%; overflow: hidden; border-radius: inherit; }
+        .rcr-face img {
+            display: block; width: 100%; height: 100%; max-width: 100%; max-height: 100%;
+            object-fit: contain; object-position: center; pointer-events: none;
+        }
+
+        /* ================= Mobile: its own composition (heading, carousel) ================= */
+        @media (max-width: 760px) {
+            .rcr-in { aspect-ratio: auto; height: auto; min-height: 0; padding: clamp(28px, 9cqw, 48px) 5.5cqw clamp(28px, 9cqw, 48px); }
+            .rcr-dots { right: 4cqw; top: 7cqw; width: 22cqw; height: 13cqw; }
+            .rcr-fl { display: none; }
+
+            .rcr-head { position: relative; left: auto; top: auto; }
+            .rcr-head h2 { margin-top: 3.5cqw; }
+            .rcr-head i { width: 15cqw; height: max(4px, 1.1cqw); margin-top: 5cqw; }
+
+            /* both rows stay visible: full-bleed (100cqw) block, two stacked rows, each with its own oval mask */
+            .rcr-field {
+                position: relative; inset: auto; left: auto; right: auto; top: auto;
+                --card-w: 23.25cqw;
+                --gap: 5cqw;
+                --row-h: 30cqw;
+                --row-gap: 15.1cqw;
+                width: 100cqw; max-width: 100cqw; height: calc(var(--row-h) * 2 + var(--row-shift)); margin: 6cqw -5.5cqw 0;
+            }
+            .rcr-row {
+                --dur: 32s;
+                width: 100%; height: var(--row-h);
+                -webkit-mask-image: radial-gradient(ellipse 50% 100% at 50% 50%, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 50%, rgba(0,0,0,0.86) 57%, rgba(0,0,0,0.6) 66%, rgba(0,0,0,0.3) 77%, rgba(0,0,0,0.1) 86%, rgba(0,0,0,0) 100%);
+                mask-image: radial-gradient(ellipse 50% 100% at 50% 50%, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 50%, rgba(0,0,0,0.86) 57%, rgba(0,0,0,0.6) 66%, rgba(0,0,0,0.3) 77%, rgba(0,0,0,0.1) 86%, rgba(0,0,0,0) 100%);
+            }
+            .rcr-rev { --dur: 37s; }
+            .rcr-card { border-radius: clamp(14px, 4.2cqw, 22px); }
+        }
+
+        /* Reduced motion: logos keep drifting, but much more slowly; no floating accents or hover zoom */
+        @media (prefers-reduced-motion: reduce) {
+            .rcr-fl { animation: none; }
+            .rcr-ready .rcr-track { animation-duration: calc(var(--dur) * 4); }
+            .rcr-track, .rcr-card { transition: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <section class="recruiters-section" id="recruiters" aria-labelledby="recruiters-title">
+            <div class="rcr-stage">
+                <div class="rcr-in" id="rcr-in">
+                    <div class="rcr-dots" aria-hidden="true"></div>
+
+                    <div class="rcr-head">
+                        <p class="rcr-eyebrow">02 / RECRUITERS &amp; CAREER CONNECTIONS</p>
+                        <h2 id="recruiters-title">From campus.<span>Towards your career.</span></h2>
+                        <i></i>
+                    </div>
+
+                    <!-- floating accents (desktop only, sit behind the carousel) -->
+                    <span class="rcr-fl s rcr-star rcr-g" style="--x:776;--y:375;--z:36" aria-hidden="true"></span>
+                    <span class="rcr-fl s rcr-star rcr-g" style="--x:1438;--y:594;--z:36;--d:-2s" aria-hidden="true"></span>
+                    <span class="rcr-fl s rcr-star rcr-b" style="--x:1345;--y:643;--z:34;--d:-4s" aria-hidden="true"></span>
+                    <span class="rcr-fl s rcr-sq rcr-l" style="--x:223;--y:488;--z:38;--d:-1s" aria-hidden="true"></span>
+                    <span class="rcr-fl s rcr-sq rcr-g" style="--x:163;--y:553;--z:25;--d:-3s" aria-hidden="true"></span>
+                    <span class="rcr-fl s rcr-sq rcr-m" style="--x:248;--y:609;--z:32;--d:-5s" aria-hidden="true"></span>
+                    <span class="rcr-fl s rcr-sq rcr-g" style="--x:1510;--y:542;--z:28;--d:-2.5s" aria-hidden="true"></span>
+                    <span class="rcr-fl s rcr-ci rcr-g" style="--x:1282;--y:240;--z:24;--d:-1.5s" aria-hidden="true"></span>
+
+                    <div class="rcr-field" id="rcr-field" role="group" aria-label="Featured recruiters">
+                        <div class="rcr-row"><ul class="rcr-track" role="list"></ul></div>
+                        <div class="rcr-row rcr-rev"><ul class="rcr-track" role="list"></ul></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        (function initRecruiters() {
+            const root = document.getElementById('recruiters');
+            const tracks = root ? root.querySelectorAll('.rcr-track') : [];
+            if (!root || tracks.length < 2 || root.dataset.rcrInit) return;
+            root.dataset.rcrInit = '1';
+            const scene = document.getElementById('rcr-in');
+
+            /* ===== CONFIG: easy to tweak ===== */
+            const CONFIG = {
+                basePath: 'assets/recruiters/',  /* folder that holds the logo files */
+                minPerSet: 1                     /* floor only; the real repeat count is measured so a set always out-spans its row */
+            };
+
+            /* ===== Recruiter list: add one line per logo, nothing else needs to change. [name, file] ===== */
+            const RECRUITERS = [
+                ['Justdial', 'recruiter-06.webp'], ['Tata Consultancy Services', 'recruiter-02.webp'],
+                ['Lenskart', 'recruiter-07.webp'], ['Tech Mahindra', 'recruiter-05.webp'],
+                ['Vivo', 'recruiter-11.webp'], ['ICICI Securities', 'recruiter-18.webp'],
+                ['HCL', 'recruiter-04.webp'], ['Yokohama', 'recruiter-09.webp'],
+                ['KENT', 'recruiter-10.webp'],
+                ['Infosys', 'recruiter-01.webp'], ['Wipro', 'recruiter-03.webp'], ['ITC', 'recruiter-08.webp']
+            ].map(([name, f]) => ({ name, src: CONFIG.basePath + f }));
+
+            /* Preload every logo; a file that fails to load is skipped (and reported) instead of leaving a blank card */
+            const check = (r) => new Promise((res) => {
+                const i = new Image();
+                i.onload = () => res(true);
+                i.onerror = () => { console.warn('Recruiter logo not found:', r.src); res(false); };
+                i.src = r.src;
+            });
+
+            /* Each row gets its own logos (the list is split in half, so every logo is used once before any repeats).
+               A track holds two identical sets and slides one full set, then restarts invisibly. */
+            function fill(track, list, repeats) {
+                const set = [];
+                for (let k = 0; k < repeats; k++) set.push(...list);
+                const frag = document.createDocumentFragment();
+                for (let copy = 0; copy < 2; copy++) {
+                    set.forEach((r) => {
+                        const li = document.createElement('li');
+                        li.className = 'rcr-item';
+                        li.setAttribute('role', 'listitem');
+                        const hidden = copy === 1;
+                        if (hidden) li.setAttribute('aria-hidden', 'true');
+                        li.innerHTML = `<div class="rcr-card"><div class="rcr-face"><img src="${r.src}" alt="${hidden ? '' : r.name}" width="325" height="185" decoding="async"></div></div>`;
+                        frag.appendChild(li);
+                    });
+                }
+                track.replaceChildren(frag);
+            }
+
+            let rows = [];
+            function build(pool) {
+                const half = Math.ceil(pool.length / 2);
+                rows = [pool.slice(0, half), pool.slice(half)].map((l) => (l.length ? l : pool));
+                layout();
+            }
+            /* One set must be at least as wide as its row, otherwise the loop would show a gap.
+               Measure it, and repeat the row's own logos only as many times as that takes. */
+            function layout() {
+                tracks.forEach((track, i) => {
+                    const list = rows[i];
+                    if (!list) return;
+                    let repeats = CONFIG.minPerSet;
+                    fill(track, list, repeats);
+                    const setW = track.offsetWidth / 2, rowW = track.parentElement.clientWidth;
+                    if (setW > 0 && setW < rowW) { repeats = Math.ceil(rowW / setW) * CONFIG.minPerSet; fill(track, list, repeats); }
+                });
+            }
+            let lastW = 0, rz = 0;
+            const onResize = () => {
+                cancelAnimationFrame(rz);
+                rz = requestAnimationFrame(() => {
+                    const w = tracks[0].parentElement.clientWidth;
+                    if (rows.length && Math.abs(w - lastW) > 1) { lastW = w; layout(); }
+                });
+            };
+            if (window.ResizeObserver) new ResizeObserver(onResize).observe(scene); else addEventListener('resize', onResize);
+
+            /* Pause the slide while the section is off-screen */
+            if (window.IntersectionObserver) {
+                new IntersectionObserver((en) => {
+                    scene.classList.toggle('rcr-off', !en.some((x) => x.isIntersecting));
+                }, { rootMargin: '80px' }).observe(scene);
+            }
+
+            Promise.all(RECRUITERS.map(check)).then((ok) => {
+                const good = RECRUITERS.filter((_, i) => ok[i]);
+                build(good.length ? good : RECRUITERS); lastW = tracks[0].parentElement.clientWidth;
+                scene.classList.add('rcr-ready');
+            });
+        })();
+    </script>
+</body>
+
+</html>

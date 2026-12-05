@@ -1709,16 +1709,25 @@ body.video-open {
   }
 }
 
-/* Size the desktop composition to the available height without clipping content. */
+/* Desktop hero (>= 961px). The hero keeps its single-screen height (100svh minus the 94px header).
+   The mosaic is sized from the height left after the heading block, and the whole composition is then
+   widened to use the screen. Mobile / tablet (<= 960px) is untouched. */
 @media (min-width: 961px) {
   .admission-page {
-    --form-width: 390px;
-    --hero-gap: clamp(32px, 4vw, 64px);
-    min-height: calc(100svh - 94px);
-    width: min(calc(100% - 64px), 1280px, calc((100svh - 335px) * 1.333333 + var(--form-width) + var(--hero-gap)));
+    --header-h: 94px;
+    --hero-pad: clamp(10px, 1.8svh, 20px);
+    --form-width: clamp(350px, calc(250px + 10.5vw), 464px);
+    --hero-gap: clamp(28px, 3.2vw, 64px);
+    --mosaic-r: 1.5;
+    --h1-size: clamp(38px, 6svh, 76px);
+    --desc-size: clamp(12px, 1.7svh, 18px);
+    --intro-h: calc(58px + 2.04 * var(--h1-size) + 3.1 * var(--desc-size));
+    --mosaic-h: calc(100svh - var(--header-h) - 2 * var(--hero-pad) - var(--intro-h));
+    min-height: calc(100svh - var(--header-h));
+    width: min(calc(100% - clamp(40px, 5vw, 120px)), 2100px, calc(var(--mosaic-h) * var(--mosaic-r) + var(--form-width) + var(--hero-gap)));
     grid-template-columns: minmax(0, 1fr) var(--form-width);
     gap: var(--hero-gap);
-    padding-block: 12px;
+    padding-block: var(--hero-pad);
   }
 
   .hero-intro {
@@ -1726,27 +1735,197 @@ body.video-open {
   }
 
   .hero-intro .hero-eyebrow {
-    margin-bottom: 10px;
-    font-size: 9px;
+    margin-bottom: 12px;
+    font-size: clamp(9px, 1.25svh, 11px);
   }
 
   h1 {
-    font-size: clamp(36px, 4.8svh, 50px);
+    font-size: var(--h1-size);
+  }
+
+  .headline-accent svg {
+    bottom: calc(var(--h1-size) * -.12);
+    height: calc(var(--h1-size) * .3);
   }
 
   .headline-spark {
-    right: -46px;
-    font-size: 40px;
+    right: calc(var(--h1-size) * -.95);
+    top: 0;
+    font-size: calc(var(--h1-size) * .9);
   }
 
   .hero-description {
-    margin-top: 10px;
-    font-size: 12px;
-    line-height: 1.5;
+    margin-top: 12px;
+    font-size: var(--desc-size);
+    line-height: 1.55;
   }
 
+  /* --- Mosaic: 3:2 canvas (wider than the old 4:3) so it fills the width without growing taller --- */
+  .mosaic {
+    aspect-ratio: var(--mosaic-r);
+  }
+
+  .tile {
+    border-radius: 16px;
+  }
+
+  .tile-idea {
+    width: 77.56%;
+    height: 49.67%;
+  }
+
+  .tile-leader {
+    left: 78.89%;
+    width: 21.11%;
+    height: 47.67%;
+  }
+
+  .tile-work {
+    left: 41.78%;
+    top: 21.67%;
+    width: 35.78%;
+    height: 54.33%;
+    padding: 1.35%;
+    border-radius: 22px 0 16px 0;
+  }
+
+  .gym-flip-card,
+  .gym-flip-face {
+    border-radius: 13px;
+  }
+
+  .tile-video {
+    top: 51.67%;
+    width: 19.56%;
+    height: 23.33%;
+  }
+
+  .tile-rank {
+    left: 20.89%;
+    top: 51.67%;
+    width: 19.56%;
+    height: 23.33%;
+  }
+
+  .tile-campus {
+    left: 78.89%;
+    top: 49.67%;
+    width: 21.11%;
+    height: 50.33%;
+  }
+
+  .tile-award {
+    width: 30.89%;
+  }
+
+  .tile-campus-photo {
+    left: 32.22%;
+    width: 67.78%;
+  }
+
+  /* Tile copy keeps its cqw scaling, with higher ceilings so text grows with the larger mosaic */
+  .idea-copy {
+    font-size: clamp(14px, 3cqw, 40px);
+  }
+
+  .idea-eyebrow {
+    font-size: clamp(7px, 1.2cqw, 15px);
+  }
+
+  .idea-dot {
+    width: clamp(22px, 3cqw, 34px);
+    height: clamp(24px, 3cqw, 34px);
+  }
+
+  .idea-pause {
+    width: clamp(26px, 3cqw, 34px);
+    height: clamp(26px, 3cqw, 34px);
+  }
+
+  .tile-number {
+    font-size: clamp(6px, 1.1cqw, 12px);
+  }
+
+  .tile-leader-copy {
+    font-size: clamp(11px, 2.1cqw, 30px);
+  }
+
+  .tile-leader-copy span {
+    font-size: clamp(6px, 1.1cqw, 13px);
+  }
+
+  .gym-caption {
+    font-size: clamp(15px, 3cqw, 40px);
+  }
+
+  .gym-caption small {
+    font-size: clamp(7px, 1.1cqw, 14px);
+  }
+
+  .gym-flip-hint {
+    width: clamp(26px, 3.6cqw, 46px);
+  }
+
+  .video-play-button {
+    top: 31%;
+    width: clamp(26px, 3.8cqw, 48px);
+  }
+
+  .award-flip-card {
+    padding-top: clamp(24px, 3.1cqw, 40px);
+  }
+
+  .video-caption {
+    font-size: clamp(10px, 2cqw, 28px);
+  }
+
+  .video-caption small {
+    font-size: clamp(6px, 1.05cqw, 12px);
+  }
+
+  .rank-label {
+    font-size: clamp(6px, 1.1cqw, 12px);
+  }
+
+  .tile-campus p {
+    font-size: clamp(11px, 2.1cqw, 30px);
+  }
+
+  .tile-campus small {
+    font-size: clamp(6px, 1.1cqw, 13px);
+  }
+
+  .campus-star {
+    font-size: clamp(16px, 3.6cqw, 48px);
+  }
+
+  .tile-award p {
+    font-size: clamp(10px, 2cqw, 28px);
+  }
+
+  .tile-award p small {
+    font-size: clamp(5px, .9cqw, 11px);
+  }
+
+  .tile-award p>span {
+    font-size: clamp(6px, 1cqw, 12px);
+  }
+
+  .campus-photo-caption {
+    font-size: clamp(12px, 2.7cqw, 38px);
+  }
+
+  .campus-photo-caption small {
+    font-size: clamp(7px, 1.2cqw, 15px);
+  }
+
+  .campus-gallery-link {
+    font-size: clamp(7px, 1.1cqw, 13px);
+  }
+
+  /* --- Registration card --- */
   .form-card-header {
-    padding-block: clamp(12px, 1.8svh, 17px);
+    padding-block: clamp(12px, 1.8svh, 20px);
   }
 
   .form-header-meta {
@@ -1754,7 +1933,7 @@ body.video-open {
   }
 
   #page-title {
-    font-size: clamp(23px, 3svh, 28px);
+    font-size: clamp(23px, 3svh, 32px);
   }
 
   .form-description {
@@ -1779,22 +1958,137 @@ body.video-open {
   }
 
   .admission-form {
-    gap: clamp(6px, 1svh, 9px);
+    gap: clamp(6px, 1svh, 11px);
   }
 
   .field,
   .captcha-code,
   .refresh-captcha {
-    height: clamp(30px, 4.2svh, 36px);
+    height: clamp(30px, 4.2svh, 42px);
   }
 
   .submit-button {
-    height: clamp(36px, 4.7svh, 42px);
+    height: clamp(36px, 4.7svh, 48px);
   }
 
   .form-assurance {
     margin-top: 11px;
     padding-top: 9px;
+  }
+}
+
+/* Wide / short viewports (browser windows about 1.7:1 or wider, e.g. a laptop with the toolbar and taskbar showing).
+   A height-limited 3:2 mosaic would leave wide empty margins here, so the heading and description sit side by side
+   (saving height), and the mosaic switches to a wider 1.8:1 canvas. Same tiles, same design; only the proportions change. */
+@media (min-width: 961px) and (min-aspect-ratio: 17/10) {
+  .admission-page {
+    --mosaic-r: 1.8;
+    --form-width: clamp(370px, calc(235px + 15vw), 470px);
+    --intro-h: calc(45px + 2.04 * var(--h1-size));
+  }
+
+  .hero-intro {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: end;
+    column-gap: clamp(24px, 3vw, 56px);
+  }
+
+  .hero-intro .hero-eyebrow {
+    grid-column: 1 / -1;
+  }
+
+  .hero-description {
+    max-width: 44ch;
+    margin: 0 0 calc(var(--h1-size) * .08);
+    padding-left: clamp(16px, 1.6vw, 26px);
+    border-left: 2px solid #ead9a0;
+  }
+
+  .desktop-break {
+    display: none;
+  }
+
+  /* y-geometry for the 1.8:1 canvas (x positions are unchanged) */
+  .tile-idea {
+    height: 46.4%;
+  }
+
+  .tile-leader {
+    height: 44%;
+  }
+
+  .tile-campus {
+    top: 46.4%;
+    height: 53.6%;
+  }
+
+  .tile-video,
+  .tile-rank {
+    top: 48.8%;
+    height: 24.6%;
+  }
+
+  .tile-work {
+    top: 21%;
+    height: 54.9%;
+  }
+
+  .tile-award,
+  .tile-campus-photo {
+    top: 75.8%;
+    height: 24.2%;
+  }
+
+  .tile-award {
+    padding: 8px 3%;
+    gap: 6%;
+  }
+
+  .tile-award p>span {
+    margin-top: 5px;
+  }
+
+  .video-play-button {
+    top: 28%;
+    width: clamp(24px, 3.3cqw, 44px);
+  }
+
+  .video-caption {
+    font-size: clamp(10px, 1.9cqw, 26px);
+  }
+
+  .video-caption small {
+    margin-bottom: 4px;
+  }
+
+  .tile-campus p {
+    top: 11%;
+  }
+
+  .tile-campus small {
+    margin-bottom: 7px;
+  }
+}
+
+/* Tall, wide screens: scale the registration card up with the mosaic so it keeps pace (width follows via --form-width) */
+@media (min-width: 1700px) and (min-height: 1000px) {
+  .admission-page {
+    --form-width: 436px;
+  }
+
+  .form-wrap {
+    zoom: 1.12;
+  }
+}
+
+@media (min-width: 2200px) and (min-height: 1300px) {
+  .admission-page {
+    --form-width: 500px;
+  }
+
+  .form-wrap {
+    zoom: 1.28;
   }
 }
 
@@ -1859,7 +2153,41 @@ body.video-open {
 
 @media (min-width: 961px) and (max-height: 660px) {
   .admission-page {
+    --hero-pad: 8px;
     padding-block: 8px;
+  }
+
+  .form-card-header {
+    padding-block: 8px;
+  }
+
+  .form-header-meta {
+    margin-bottom: 4px;
+  }
+
+  #page-title {
+    font-size: 21px;
+  }
+
+  .form-card-body {
+    padding-bottom: 8px;
+  }
+
+  .mode-switch {
+    margin-bottom: 6px;
+  }
+
+  .mode-switch button {
+    padding-block: 6px 5px;
+  }
+
+  .existing-account {
+    margin-top: 0;
+  }
+
+  .form-assurance {
+    margin-top: 6px;
+    padding-top: 6px;
   }
 
   .form-description {
@@ -1878,6 +2206,23 @@ body.video-open {
 
   .submit-button {
     height: 34px;
+  }
+}
+
+/* Very short windows (<= 620px tall): tighten the form a little more so the hero still fits one screen */
+@media (min-width: 961px) and (max-height: 620px) {
+  .admission-form {
+    gap: 4px;
+  }
+
+  .field,
+  .captcha-code,
+  .refresh-captcha {
+    height: 26px;
+  }
+
+  .submit-button {
+    height: 31px;
   }
 }
 
@@ -2592,20 +2937,67 @@ body.video-open {
   .awards-section .section-heading { flex-direction: column; align-items: start; gap: 20px; margin-bottom: 28px; }
   .awards-section .section-eyebrow { font-size: 8px; }
   .awards-section .section-heading>p { max-width: 100%; }
-  .aw-frame { width: min(100%, 370px); }
+  .aw-frame { width: min(100%, 320px); }
   .aw-actions { gap: 13px; justify-content: space-between; }
 }
 
-/* Phones / narrow screens: certificate viewer fills the width, arrows float over its edges */
-@media (max-width: 700px) {
-  .aw-lb { --s: min(calc(100vw - 16px), 86vh); }
-  @supports (height: 100dvh) { .aw-lb { --s: min(calc(100vw - 16px), 86dvh); } }
-  .aw-c-btn { --btn: 44px; }
-  .aw-lb-btn { margin-top: -22px; }
-  .aw-lb-x { margin-top: 0; top: 10px; right: 10px; }
-  .aw-c-btn svg { width: 19px; height: 19px; }
-  .aw-lb-prev { left: 12px; }
-  .aw-lb-next { right: 12px; }
+/* ===== Awards, phones: certificate card + separate info card, trophy in its own reserved column ===== */
+@media (max-width: 600px) {
+  .aw-vault { gap: 20px; }
+  .aw-stage { padding: 12px 12px 15px; border-radius: 20px; }
+  .aw-panel {
+    --tw: clamp(84px, 28vw, 112px);   /* trophy column width */
+    padding: 14px 14px 14px 16px;
+    gap: 8px 12px;
+    border-radius: 20px;
+    grid-template-columns: minmax(0, 1fr) var(--tw);
+    grid-template-rows: auto auto 1fr auto auto auto;
+    grid-template-areas: "cnt trophy" "name trophy" "sub trophy" "acc acc" "desc desc" "act act";
+  }
+  /* the text block's children are placed on the panel grid so the description can run full width under the trophy */
+  .aw-panel > .aw-txt { display: contents; }
+  .aw-panel > .aw-cnt { grid-area: cnt; gap: 10px; align-self: start; }
+  .aw-name { grid-area: name; align-self: start; }
+  .aw-sub { grid-area: sub; align-self: start; }
+  .aw-accent { grid-area: acc; margin: 2px 0; }
+  .aw-desc { grid-area: desc; }
+  .aw-panel > .aw-actions { grid-area: act; flex-wrap: nowrap; align-items: center; gap: 10px; }
+  /* trophy: own column beside counter/title/subtitle; the image fills its cell corner to corner (top-right to bottom-left).
+     Cell height is kept between 1.234x width (the image's own ratio, no crop) and 1.5x width, so cover only trims a few % off the sides. */
+  .aw-trophy {
+    position: relative;
+    inset: auto;
+    grid-area: trophy;
+    justify-self: end;
+    align-self: stretch;
+    width: var(--tw);
+    height: auto;
+    min-height: calc(var(--tw) * 1.234);
+    max-height: calc(var(--tw) * 1.5);
+    object-fit: cover;
+    object-position: 50% 50%;
+    -webkit-mask-image: none;
+    mask-image: none;
+    filter: drop-shadow(0 8px 12px #071d5033);
+  }
+  .aw-cnt-pill { padding: 4px 14px 5px; }
+  .aw-cnt b { font-size: 21px; }
+  .aw-cnt i { margin-left: 6px; font-size: 12px; }
+  .aw-name { font-size: clamp(22px, 6.4vw, 27px); line-height: 1.08; }
+  .aw-sub { font-size: clamp(14px, 3.9vw, 16.5px); margin-top: 0; line-height: 1.25; }
+  .aw-accent { width: 40px; height: 3px; }
+  .aw-desc { font-size: 13.5px; line-height: 1.5; }
+  .aw-explore { gap: 10px; padding: 4px 4px 4px 16px; font-size: 14px; white-space: nowrap; }
+  .aw-explore-ico { width: 34px; height: 34px; }
+  .aw-nav { gap: 8px; }
+  .aw-nav .aw-c-btn { --btn: 42px; }
+  .aw-nav .aw-c-btn svg { width: 18px; height: 18px; }
+}
+@media (max-width: 360px) {
+  .aw-panel { padding: 12px; }
+  .aw-desc { font-size: 13px; }
+  .aw-explore { padding-left: 13px; font-size: 13px; }
+  .aw-nav .aw-c-btn { --btn: 38px; }
 }
 
 /* ---------- Recruiters (orbital showcase) ----------
@@ -2616,6 +3008,15 @@ body.video-open {
   --gold-soft: #e8cf8c;
   --slate: #6c7a99;
   --ease: cubic-bezier(.2, .8, .2, 1);
+
+  /* ===== ADJUSTABLE SIZING VARIABLES (edit only these three) =====
+     --rcr-logo-scale-mobile   : recruiter logo size on phones   (<=760px). 1 = original size, 1.4 = +40%
+     --rcr-logo-scale-desktop  : recruiter logo size on desktop  (>760px).  1 = original size, 1.2 = +20%
+     --rcr-arc-scale-mobile    : size of the semicircle on phones only.     1 = original size, 1.05 = +5%
+     Each one is used by exactly one breakpoint, so changing one never affects the other layout. */
+  --rcr-logo-scale-mobile: 1.4;
+  --rcr-logo-scale-desktop: 1.2;
+  --rcr-arc-scale-mobile: 1.05;
 }
 
 .recruiters-section *,
@@ -2729,6 +3130,14 @@ body.video-open {
   margin: 0;
   padding: 0;
   list-style: none;
+  /* logos that sink below the bands are trimmed here; the outline is set by script.js and hides under the bands */
+  -webkit-clip-path: url(#rcr-orbit-clip);
+  clip-path: url(#rcr-orbit-clip);
+}
+
+/* foreground copy of the blue and golden bands: sits above the logos, never intercepts the pointer */
+.recruiters-section .rcr-fore {
+  pointer-events: none;
 }
 
 .recruiters-section .rcr-card {
@@ -2762,6 +3171,8 @@ body.video-open {
   height: 100%;
   padding: calc(var(--u)*(9 - var(--dh, 0))) calc(var(--u)*(16 - var(--dw, 0)));
   border-radius: calc(var(--u)*22);
+  /* logo size: scales the button about its centre, so the JS-placed card position / orbit path is untouched */
+  scale: var(--rcr-logo-scale-desktop);
   background: linear-gradient(180deg, #fff, #fdfbf6);
   border: 1px solid var(--gold-soft);
   box-shadow: 0 calc(var(--u)*2) 0 #fff inset, 0 calc(var(--u)*-3) calc(var(--u)*6) #f0c35a66 inset, 0 0 calc(var(--u)*14) #ffd04455, 0 calc(var(--u)*12) calc(var(--u)*24) #020e3a66;
@@ -2971,8 +3382,11 @@ body.video-open {
   .recruiters-section .rcr-stage {
     aspect-ratio: auto;
     overflow: visible;
-    padding: 36px 16px 32px;
+    padding: 28px 16px 28px;
     --u: 1px;
+    /* mobile order: heading, semicircle, button (visual order only; HTML is unchanged) */
+    display: flex;
+    flex-direction: column;
   }
 
   .recruiters-section .rcr-head,
@@ -2987,48 +3401,68 @@ body.video-open {
 
   .recruiters-section .rcr-head {
     --u: 1px;
+    order: 1;
+    margin-top: 0;
   }
 
+  /* heading matches the Awards / Gallery mobile headings */
   .recruiters-section .rcr-eyebrow {
-    font-size: 10px;
+    font-size: 8px;
     line-height: 14px;
+    font-weight: 600;
+    letter-spacing: .14em;
   }
 
   .recruiters-section .rcr-head h2 {
-    font-size: clamp(34px, 10.5vw, 50px);
-    line-height: 1.04;
+    font-size: 34px;
+    line-height: 1.06;
+    font-weight: 600;
+    letter-spacing: -.05em;
     margin-top: 14px;
   }
 
   .recruiters-section .rcr-head i {
     width: 64px;
     height: 5px;
-    margin-top: 20px;
+    margin-top: 18px;
   }
 
+  /* arc scaled so the whole ring set (x 76-1596 of the 1672 scene) fits the screen width;
+     the SVGs may draw outside their cropped viewBox, but never below the arc's bottom edge */
   .recruiters-section .rcr-arc {
+    --aw: calc((100cqw + 32px) * .85 * var(--rcr-arc-scale-mobile));
+    order: 2;
     position: relative;
     inset: auto;
     aspect-ratio: 1290/610;
-    margin: 18px -16px 0;
+    width: var(--aw);
+    margin: calc(var(--aw) * .1 + 6px) auto 0;
     --u: calc(100cqw / 1290);
   }
 
+  .recruiters-section .rcr-scene {
+    overflow: visible;
+    -webkit-clip-path: inset(-25% -30% 0 -30%);
+    clip-path: inset(-25% -30% 0 -30%);
+  }
+
+  /* button ~10% smaller than before (56px / 15px / 340px) */
   .recruiters-section .rcr-cta {
     --u: 1px;
     display: flex;
     width: 100%;
-    max-width: 340px;
-    height: 56px;
-    margin: 20px auto 0;
-    font-size: 15px;
-    gap: 12px;
+    max-width: 306px;
+    height: 50px;
+    order: 3;
+    margin: 18px auto 0;
+    font-size: 13.5px;
+    gap: 11px;
     border-width: 2px;
   }
 
   .recruiters-section .rcr-cta svg {
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
   }
 
   .recruiters-section .rcr-cta:hover,
@@ -3038,6 +3472,9 @@ body.video-open {
 
   .recruiters-section .rcr-logo {
     padding: calc(var(--u)*(7 - var(--dh, 0))) calc(var(--u)*(12 - var(--dw, 0)));
+    /* script.js sizes the cards in proportion to the arc width, so the arc scale is divided out here:
+       the logo variable is the final size relative to the original, independent of the arc variable */
+    scale: calc(var(--rcr-logo-scale-mobile) / var(--rcr-arc-scale-mobile));
   }
 
   .recruiters-section .rcr-logo::after {
@@ -4608,6 +5045,10 @@ body.media-open {
 :where(.gl-section,.gl-lb) :is(*,*::before,*::after){box-sizing:border-box}
 
 /* ---------- Section frame (height now follows the content) ---------- */
+.gl-section{--gl-blend:clamp(32px,5svh,56px);
+  /* soft dissolve of the section's own bottom edge into the page background, so it meets the Awards section without a visible seam (content never reaches this strip: bottom padding >= 36px) */
+  -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - var(--gl-blend)),#000000d7 calc(100% - var(--gl-blend)*.75),#00000080 calc(100% - var(--gl-blend)*.5),#00000028 calc(100% - var(--gl-blend)*.25),transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 calc(100% - var(--gl-blend)),#000000d7 calc(100% - var(--gl-blend)*.75),#00000080 calc(100% - var(--gl-blend)*.5),#00000028 calc(100% - var(--gl-blend)*.25),transparent 100%)}
 .gl-section{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100svh - clamp(20px,4.5svh,48px));
   padding:clamp(8px,1.8svh,20px) 0 clamp(36px,6svh,64px);
   display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:start;
@@ -5491,3 +5932,364 @@ html.gl-lock{overflow:hidden}
     .faq-section:not(.faq-js) .faq-aside {
       height: auto
     }
+
+/* ==========================================================================
+   WHY CHOOSE TMU? (editorial white strips) - all selectors scoped to .wc / .wc-modal
+   ========================================================================== */
+.wc,.wc-modal{font-family:var(--sans);-webkit-font-smoothing:antialiased;
+  --navy:#071d50;--navy-deep:#041238;--navy-mid:#0c2a6b;--blue:#103d83;--sky:#a9c3ee;
+  --orange:#F6B800;--orange-soft:#F6B800;--ink:#172444;--slate:#5b6a88;--paper:#f7f8fb;
+  --line:#071d5024;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:"DM Sans","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+.wc-card,.wc-close{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+
+/* ================= SECTION : EDITORIAL WHITE STRIPS (compact) ================= */
+.wc{position:relative;isolation:isolate;overflow:hidden;background:#fff;color:var(--navy);min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:clamp(24px,5vh,68px) clamp(16px,2vw,28px) clamp(24px,5vh,68px)}
+.wc-inner{width:min(100%,1330px);margin-inline:auto;display:grid;grid-template-columns:minmax(200px,.27fr) 1fr;gap:clamp(36px,4vw,80px);align-items:center}
+
+/* left: masthead */
+.wc-head{text-align:left;align-self:start}
+.wc-head::after{content:"";display:block;width:60px;height:30px;margin-top:28px;background:radial-gradient(circle,var(--orange) 1.7px,transparent 2.2px) 0 0/12px 12px}
+/* decorative concentric rings, bottom-left */
+.wc-deco{position:absolute;left:0;bottom:0;width:min(28vw,360px);aspect-ratio:1;z-index:-1;pointer-events:none;overflow:hidden}
+.wc-deco svg{display:block;width:100%;height:100%}
+.wc-deco circle{fill:none;stroke:var(--navy);stroke-opacity:.13;stroke-width:1}
+.wc-deco .g{stroke:var(--orange);stroke-opacity:.85;stroke-width:1.6}
+.wc-deco .d{stroke-dasharray:2 7;stroke-linecap:round;stroke-opacity:.25}
+.wc-deco .dot{fill:var(--orange);stroke:none}
+@media (min-width:901px){.wc-head{position:relative;left:clamp(12px,2.2vw,42px)}}
+.wc-eyebrow{font-family:var(--sans);display:inline-flex;align-items:center;gap:12px;margin:0 0 19px;color:var(--navy);font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.wc-eyebrow::before{content:"";width:36px;height:2px;background:var(--orange)}
+.wc-title{margin:0;font-family:var(--sans);font-weight:800;font-size:clamp(35.7px,4.725vw,63px);line-height:1.02;letter-spacing:-.015em;text-transform:uppercase;color:var(--navy)}
+.wc-title span{position:relative;display:inline-block;color:var(--navy)}
+.wc-title span::after{content:"";position:absolute;left:-3%;width:106%;bottom:-.17em;height:.34em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 246 30' preserveAspectRatio='none'%3E%3Cpath d='M9 21 Q123 3 237 17' fill='none' stroke='%23F6B800' stroke-width='12' stroke-linecap='round'/%3E%3Cpath d='M16 23.5 Q128 9 230 21.5' fill='none' stroke='%23F6B800' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none}
+.wc-rule{display:block;width:76px;height:3px;margin:27px 0 0;border-radius:3px;background:var(--orange);transform-origin:left}
+
+/* right: compact strips */
+.wc-grid{margin:0;padding:0;list-style:none;counter-reset:wc}
+.wc-item{position:relative;border-bottom:1px solid var(--line);counter-increment:wc}
+.wc-item::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease);pointer-events:none}
+.wc-card{
+  position:relative;display:grid;grid-template-columns:clamp(62.7px,5.78vw,83.6px) minmax(0,1fr) 44px;align-items:center;gap:clamp(13.9px,1.85vw,25.3px);
+  width:100%;padding:clamp(10.5px,2.02vh,18.5px) 0;text-align:left;overflow:hidden;color:var(--navy);background:transparent;
+  transition:background .5s;
+}
+.wc-card::before{content:counter(wc,decimal-leading-zero);font-family:var(--sans);font-weight:800;font-size:clamp(30px,3vw,39.3px);line-height:1;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.25px var(--navy);font-variant-numeric:tabular-nums;transition:color .5s,-webkit-text-stroke-color .5s,transform .6s var(--ease)}
+.wc-card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s;background:radial-gradient(420px 90px at var(--mx,20%) var(--my,50%),#F6B8001c,transparent 70%)}
+.wc-name{position:relative;z-index:1;min-width:0;color:var(--navy);font-size:clamp(19px,1.73vw,23.1px);line-height:1.25;font-weight:600;letter-spacing:-.01em;transition:transform .6s var(--ease)}
+.wc-go{
+  position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--orange);color:var(--navy);
+  transition:transform .55s var(--ease),box-shadow .4s;
+}
+.wc-go svg{width:19.8px;height:19.8px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s var(--ease)}
+
+@media (hover:hover){
+  .wc-item:hover::after{transform:scaleX(1)}
+  .wc-card:hover::before{color:var(--orange);-webkit-text-stroke-color:var(--orange);transform:translateX(4px)}
+  .wc-card:hover::after{opacity:1}
+  .wc-card:hover .wc-name{transform:translateX(8px)}
+  .wc-card:hover .wc-go{transform:scale(1.1);box-shadow:0 8px 16px -6px #F6B800b3}
+  .wc-card:hover .wc-go svg{transform:translate(1.8px,-1.8px)}
+}
+.wc-card:active{background:#F6B80014}
+.wc-card:focus-visible,.wc-close:focus-visible{outline:2.7px solid var(--orange);outline-offset:2.7px}
+.wc-card.is-pressed .wc-go{animation:wc-pop .5s var(--ease)}
+@keyframes wc-pop{40%{transform:scale(.86)}to{transform:scale(1)}}
+.wc-ripple{position:absolute;border-radius:50%;pointer-events:none;background:#F6B80040;transform:scale(0);animation:wc-rip .7s var(--ease) forwards}
+@keyframes wc-rip{to{transform:scale(1);opacity:0}}
+
+/* entrance (only when JS is on) */
+.wc.wc-js [data-reveal]{opacity:0;transform:translateY(25.2px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0)*.09s)}
+.wc.wc-js.is-in [data-reveal]{opacity:1;transform:none}
+.wc.wc-js .wc-rule{transform:scaleX(0);transition:transform 1s var(--ease) .35s}
+.wc.wc-js.is-in .wc-rule{transform:scaleX(1)}
+
+/* ================= MODAL ================= */
+.wc-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:21.6px;overflow:hidden}
+.wc-modal[hidden]{display:none}
+.wc-overlay{position:absolute;inset:0;background:#041238d9;-webkit-backdrop-filter:blur(7.2px);backdrop-filter:blur(7.2px);opacity:0;transition:opacity .35s ease}
+.wc-dialog{
+  position:relative;width:min(100%,702px);max-height:min(88vh,774px);display:flex;flex-direction:column;overflow:hidden;
+  background:var(--paper);color:var(--ink);border-radius:23.4px;
+  box-shadow:0 45px 99px -27px #000000cc,0 0 0 1px #ffffff26;
+  opacity:0;transform:translateY(30.6px) scale(.96);transition:opacity .4s var(--ease),transform .5s var(--ease);
+}
+.wc-dialog::before{content:"";position:absolute;left:0;right:0;top:0;height:4.5px;background:linear-gradient(90deg,var(--navy),var(--blue) 55%,var(--orange));z-index:2}
+.wc-modal.is-open .wc-overlay{opacity:1}
+.wc-modal.is-open .wc-dialog{opacity:1;transform:none}
+.wc-close{
+  position:absolute;right:14.4px;top:18px;z-index:3;display:grid;place-items:center;width:37.8px;height:37.8px;border-radius:50%;
+  background:#fff;color:var(--navy);border:1px solid #dfe5ee;box-shadow:0 7.2px 16.2px -9px #071d5088;
+  transition:background .3s,color .3s,transform .5s var(--ease),border-color .3s;
+}
+.wc-close svg{width:14.4px;height:14.4px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.wc-close:hover{background:var(--orange);border-color:var(--orange);color:var(--navy);transform:rotate(90deg)}
+.wc-scroll{overflow-y:auto;overscroll-behavior:contain;padding:clamp(30px,3.8vw,40px) clamp(19.8px,4.5vw,50.4px) clamp(27px,3.6vw,41.4px);scrollbar-width:thin;scrollbar-color:#c9d3e6 transparent}
+.wc-mhead{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:21.6px}
+.wc-mtitle{margin:0;padding-inline:30px;font-family:var(--serif);font-size:clamp(21.6px,3.06vw,30.6px);line-height:1.2;font-weight:700;color:var(--navy);letter-spacing:-.005em}
+.wc-mtitle::after{content:"";display:block;width:48.6px;height:2.7px;margin:14.4px auto 0;border-radius:2.7px;background:var(--orange)}
+.wc-body{max-width:62ch;margin-inline:auto}
+.wc-body p{margin:0;font-size:14.4px;line-height:1.85;color:#2c3a5b}
+.wc-centres{display:grid;gap:12.6px;max-width:none}
+.wc-centre{position:relative;padding:18px 19.8px 18px 23.4px;background:#fff;border:1px solid #e1e7f1;border-radius:14.4px;box-shadow:0 10.8px 21.6px -18px #071d5066}
+.wc-centre::before{content:"";position:absolute;left:0;top:14.4px;bottom:14.4px;width:3.6px;border-radius:0 3.6px 3.6px 0;background:linear-gradient(180deg,var(--orange),var(--orange-soft))}
+.wc-centre h4{margin:0 0 7.2px;font-size:15.3px;line-height:1.35;font-weight:700;color:var(--navy)}
+.wc-centre h4 small{display:block;margin-bottom:3.6px;color:var(--orange);font-size:9.45px;font-weight:700;letter-spacing:.18em}
+.wc-centre p{font-size:13.5px;line-height:1.75}
+.wc-modal.is-open .wc-body>*{animation:wc-up .6s var(--ease) both;animation-delay:calc(.12s + var(--k,0)*.07s)}
+@keyframes wc-up{from{opacity:0;transform:translateY(12.6px)}}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width:900px){
+  .wc-head::after{display:none}
+  .wc-deco{width:190px;opacity:.55}
+  .wc{padding:56px 22px}
+  .wc-inner{grid-template-columns:1fr;gap:36px}
+  .wc-card{padding:17.4px 0}
+}
+@media (max-width:720px){
+  .wc{padding:48px 18px}
+  .wc-card{grid-template-columns:50.6px minmax(0,1fr) 44px;gap:15.4px;padding:18.5px 0}
+  .wc-card::before{font-size:30px}
+  .wc-name{font-size:19px}
+  .wc-modal{padding:10.8px;align-items:end}
+  .wc-dialog{max-height:92vh;border-radius:19.8px}
+  .wc-body p{font-size:13.95px;line-height:1.8}
+}
+@media (prefers-reduced-motion:reduce){
+  .wc,.wc *,.wc *::before,.wc *::after,.wc-modal,.wc-modal *,.wc-modal *::before,.wc-modal *::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .wc.wc-js [data-reveal]{opacity:1;transform:none}
+  .wc.wc-js .wc-rule{transform:none}
+}
+
+/* ---------- "Begin your journey" / "Explore programmes" (admission banner) ----------
+   Both actions share one size, weight, height and padding; arrows are inline SVG (no text glyphs). */
+.banner-actions {
+  flex-wrap: wrap;
+  gap: 14px 16px;
+}
+
+.banner-actions>.section-cta,
+.banner-actions>a.banner-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.01em;
+  text-decoration: none;
+  transition: background .2s, border-color .2s, transform .2s;
+}
+
+.banner-actions>a.banner-link {
+  border: 1.5px solid #ffffff6b;
+  color: #fff;
+}
+
+.banner-actions>a.banner-link:hover {
+  border-color: #fff;
+  background: #ffffff1c;
+  text-decoration: none;
+}
+
+.banner-actions .cta-arrow {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  transition: transform .2s;
+}
+
+.banner-actions>a:hover .cta-arrow {
+  transform: translateX(3px);
+}
+
+@media (max-width: 600px) {
+  .banner-actions {
+    align-items: stretch;
+    gap: 12px;
+    width: min(100%, 280px);
+  }
+
+  .banner-actions>.section-cta,
+  .banner-actions>a.banner-link {
+    justify-content: space-between;
+    min-height: 46px;
+    font-size: 14px;
+  }
+}
+
+/* ---------- Footer (minimal) ---------- */
+.site-footer {
+  /* >>> Adjust the footer height here <<<
+     --footer-height         desktop / tablet (wider than 760px)
+     --footer-height-mobile  phones (760px and narrower)
+     They set the footer's minimum height, so increase them freely; they cannot go lower than the content needs. */
+  --footer-height: 217px;
+  --footer-height-mobile: 252px;
+  display: flex;
+  align-items: center;
+  min-height: var(--footer-height);
+  margin-top: clamp(32px, 5vw, 72px);
+  border-top: 3px solid var(--yellow);
+  color: #d5dfed;
+  background: var(--navy);
+}
+
+.site-footer-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "title contact" "copy copy";
+  align-items: center;
+  gap: 14px clamp(32px, 6vw, 96px);
+  width: min(calc(100% - 80px), 1280px);
+  margin-inline: auto;
+  padding: 20px 0 14px;
+}
+
+.footer-title {
+  grid-area: title;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(24px, 2.8vw, 34px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -.04em;
+}
+
+.footer-year {
+  color: var(--yellow);
+  white-space: nowrap;
+}
+
+.footer-contact {
+  grid-area: contact;
+  min-width: 0;
+}
+
+.footer-contact-title {
+  margin: 0 0 2px;
+  color: #ffdc83;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.footer-contact-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-contact-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.footer-contact-list li>span {
+  flex: 0 0 76px;
+  color: #9fb2d1;
+}
+
+.footer-contact-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.footer-contact-list a:hover {
+  color: var(--yellow);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.footer-contact-list a:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.footer-copy {
+  grid-area: copy;
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid #ffffff24;
+  color: #9fb2d1;
+  font-size: 12px;
+  letter-spacing: .01em;
+}
+
+@media (max-width: 760px) {
+  .site-footer {
+    min-height: var(--footer-height-mobile);
+  }
+
+  .site-footer-inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "title" "contact" "copy";
+    gap: 14px;
+    width: calc(100% - 32px);
+    padding-block: 20px 14px;
+  }
+
+  .footer-title {
+    font-size: clamp(20px, 5.6vw, 26px);
+  }
+
+  .footer-contact-list li>span {
+    flex-basis: 74px;
+  }
+
+  .footer-contact-list a {
+    min-height: 38px;
+  }
+}
+
+/* ===== Mobile: collapsed Campus Gallery (first 3 rows) + All Programmes (first 2 cards) ===== */
+@media (max-width: 600px) {
+  /* Gallery: same rows the script computes, laid out in normal flow (script's inline widths/heights are kept)
+     so the grid height follows the visible rows and "See More" sits right under row 3. */
+  .gl-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    justify-content: center;
+    gap: 8px;
+    height: auto !important;
+  }
+  .gl-tile:not(.gl-leaving) {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    flex: 0 0 auto;
+  }
+  .gl-grid .gl-empty-note { flex: 1 0 100%; }
+  /* row 4 = the first batch's 5th photo when it sits alone on its own row (left:0 in the script's inline layout);
+     it waits for "See More", and is shown anyway when no See More exists (only 5 photos) */
+  .gl-exhibit:not(:has(.gl-more.gl-off)):not(:has(.gl-tile:nth-child(6 of .gl-tile:not(.gl-leaving)))) .gl-tile:nth-child(5 of .gl-tile:not(.gl-leaving))[style*="left: 0px"] {
+    display: none;
+  }
+
+  /* Programmes: only the first two cards until "See More" (aria-expanded=true) is pressed.
+     Searching hides the button wrapper, so search results are never capped. */
+  .ap:has(#ap-more-wrap:not([hidden]) #ap-more[aria-expanded="false"]) .ap-card:nth-child(n+3) {
+    display: none;
+  }
+}
