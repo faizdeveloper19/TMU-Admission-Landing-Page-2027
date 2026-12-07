@@ -43,7 +43,14 @@
             scroll-behavior: smooth;
             scroll-padding-top: 16px;
             -webkit-text-size-adjust: 100%;
+            scrollbar-gutter: stable;
         }
+
+@supports not (scrollbar-gutter: stable) {
+    html {
+        overflow-y: scroll;
+    }
+}
 
         body {
             margin: 0;
@@ -137,11 +144,12 @@
             width: auto;
         }
 
+        /* navigation now ends inside the navy part of the header shape (the header Apply Now button was removed) */
         .site-nav {
             display: flex;
             gap: clamp(18px, 2.7vw, 48px);
             margin-left: auto;
-            margin-right: clamp(20px, 6.6vw, 124px);
+            margin-right: calc(14vw - var(--pad));
         }
 
         .site-nav a {
@@ -209,10 +217,6 @@
         .arrow-dot svg {
             width: 52%;
             height: 52%;
-        }
-
-        .header-apply {
-            margin-left: 0;
         }
 
         .nav-toggle {
@@ -462,6 +466,41 @@
             text-underline-offset: .45em;
         }
 
+        /* Accreditation trust indicator (moved here from the admission form) */
+        .trust {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: .5em .9em;
+            margin: clamp(16px, 1.8vw, 30px) 0 0;
+            padding: .6em 1.1em;
+            width: fit-content;
+            max-width: 100%;
+            border: 1px solid #ffffffd0;
+            border-radius: 999px;
+            background: #ffffffb8;
+            box-shadow: 0 6px 18px #4c3fc314;
+            color: #34406a;
+            font-size: clamp(11.5px, .86vw, 15px);
+            font-weight: 600;
+        }
+
+        .trust span {
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .trust i {
+            width: 1px;
+            height: 1.1em;
+            background: #d6d9ea;
+        }
+
+        .trust-mark {
+            margin-right: .5em;
+            color: #e8a400;
+        }
+
         /* ------------------------------------------------------ Central media frame */
         .hero-media {
             position: relative;
@@ -535,24 +574,36 @@
         .media-stage {
             position: absolute;
             inset: 0;
+            overflow: hidden;
             touch-action: pan-y;
         }
 
+        /* Vertical slide: the next slide rises from the bottom over the current one, which sinks downward beneath it.
+           Slides are absolutely positioned, so the hero height never changes. */
         .media-slide {
             position: absolute;
             inset: 0;
             margin: 0;
-            opacity: 0;
+            z-index: 1;
             visibility: hidden;
-            transform: scale(1.035);
-            transition: opacity .3s ease, transform .3s ease, visibility 0s .3s;
+            transform: translate3d(0, 100%, 0);
+            will-change: transform;
+            backface-visibility: hidden;
         }
 
         .media-slide.is-active {
-            opacity: 1;
+            z-index: 2;
             visibility: visible;
             transform: none;
-            transition: opacity .5s ease, transform .8s cubic-bezier(.2, .7, .2, 1), visibility 0s;
+            transition: transform .95s cubic-bezier(.65, 0, .25, 1);
+        }
+
+        .media-slide.is-leaving {
+            z-index: 1;
+            visibility: visible;
+            transform: translate3d(0, 24%, 0) scale(.97);
+            filter: brightness(.72);
+            transition: transform .95s cubic-bezier(.65, 0, .25, 1), filter .95s ease;
         }
 
         .media-slide>img,
@@ -650,59 +701,6 @@
             color: #fff;
             background: #07123acc;
             font-size: 1.05em;
-        }
-
-        .media-nav {
-            position: absolute;
-            z-index: 6;
-            top: 50%;
-            display: grid;
-            place-items: center;
-            width: 3.4em;
-            height: 3.4em;
-            margin-top: -1.7em;
-            padding: 0;
-            border: 1px solid #ffffffb0;
-            border-radius: 50%;
-            color: var(--navy);
-            background: #ffffffd9;
-            box-shadow: 0 8px 20px #0b1f5c33;
-            backdrop-filter: blur(6px);
-            transition: transform .2s, background .2s;
-        }
-
-        .media-nav:hover {
-            background: #fff;
-            transform: scale(1.08);
-        }
-
-        .media-nav svg {
-            width: 44%;
-            height: 44%;
-        }
-
-        .media-prev {
-            left: 1em;
-        }
-
-        .media-next {
-            right: 1em;
-        }
-
-        .media-count {
-            position: absolute;
-            z-index: 6;
-            top: 1.1em;
-            right: 1.1em;
-            padding: .45em .9em;
-            border: 1px solid #ffffff55;
-            border-radius: 999px;
-            color: #fff;
-            background: #0b1f5c8c;
-            backdrop-filter: blur(6px);
-            font-size: .95em;
-            font-weight: 600;
-            letter-spacing: .1em;
         }
 
         .sr-only {
@@ -1062,14 +1060,8 @@
             height: 100%;
         }
 
-        .form-description {
-            margin: clamp(6px, .6vw, 12px) 0 0;
-            color: #dbe5f7;
-            font-size: clamp(13px, 1.02vw, 18px);
-        }
-
         .form-card-body {
-            padding: 0 clamp(18px, 2.2vw, 40px) clamp(10px, 1vw, 18px);
+            padding: 0 clamp(18px, 2.2vw, 40px) clamp(14px, 1.3vw, 22px);
         }
 
         .mode-switch {
@@ -1093,17 +1085,6 @@
             font-size: clamp(14px, 1.08vw, 19px);
             font-weight: 700;
             transition: color .2s;
-        }
-
-        .mode-switch .num {
-            display: grid;
-            place-items: center;
-            min-width: 1.7em;
-            height: 1.7em;
-            border-radius: 50%;
-            color: #8d97b0;
-            font-size: .66em;
-            font-weight: 700;
         }
 
         .mode-switch .mode-arrow {
@@ -1133,11 +1114,6 @@
             transform: scaleX(1);
         }
 
-        .mode-switch button[aria-pressed="true"] .num {
-            color: var(--navy);
-            background: #ffd44d;
-        }
-
         .mode-switch button[aria-pressed="true"] .mode-arrow {
             color: var(--navy);
         }
@@ -1146,6 +1122,35 @@
             display: grid;
             align-content: start;
             gap: clamp(7px, .8svh, 11px);
+        }
+
+        /* Register <-> Login: outgoing fields slide out, incoming fields slide in, height eases to the new size */
+        .admission-form.is-animating {
+            overflow: hidden;
+            transition: height .4s cubic-bezier(.4, 0, .2, 1);
+        }
+
+        .admission-form.is-leaving>* {
+            opacity: 0;
+            transform: translateX(calc(var(--dir, 1) * -26px));
+            transition: opacity .18s ease, transform .18s ease;
+        }
+
+        .admission-form.is-entering>* {
+            animation: form-in .42s cubic-bezier(.22, 1, .36, 1) both;
+            animation-delay: calc(var(--i, 0) * 28ms);
+        }
+
+        @keyframes form-in {
+            from {
+                opacity: 0;
+                transform: translateX(calc(var(--dir, 1) * 26px));
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
         }
 
         .field {
@@ -1378,33 +1383,6 @@
             display: none;
         }
 
-        .form-assurance {
-            display: grid;
-            grid-template-columns: 1fr 1px 1fr;
-            align-items: center;
-            gap: 12px;
-            margin-top: clamp(8px, 1vw, 16px);
-            padding-top: clamp(9px, 1vw, 15px);
-            border-top: 1px solid #e8ebf4;
-            color: #4d5a78;
-            font-size: clamp(11px, .82vw, 14px);
-            font-weight: 500;
-        }
-
-        .form-assurance i {
-            height: 16px;
-            background: #dfe3ee;
-        }
-
-        .form-assurance span:last-child {
-            text-align: right;
-        }
-
-        .assurance-mark {
-            margin-right: 6px;
-            color: #e8a400;
-        }
-
         /* ----------------------------------------------------------------- Dialogs */
         body.dialog-open {
             overflow: hidden;
@@ -1574,7 +1552,6 @@
             }
 
             .site-nav {
-                margin-right: 0;
                 gap: 24px;
             }
 
@@ -1631,10 +1608,6 @@
             .nav-toggle {
                 display: grid;
             }
-
-            .header-apply {
-                display: none;
-            }
         }
 
         @media (max-width: 719px) {
@@ -1676,6 +1649,12 @@
 
             .lead {
                 font-size: clamp(14px, 3.9vw, 19px);
+            }
+
+            .trust {
+                font-size: 12.5px;
+                border-radius: 18px;
+                padding: .65em 1em;
             }
 
             .hero-media {
@@ -1775,14 +1754,6 @@
             }
 
             .existing-account {
-                font-size: 14px;
-            }
-
-            .form-assurance {
-                font-size: 12px;
-            }
-
-            .form-description {
                 font-size: 14px;
             }
 
@@ -2021,10 +1992,6 @@
                             <use href="#i-arrow" />
                         </svg></span></a>
             </nav>
-            <a class="btn-apply header-apply" href="#apply" data-apply-mode="register">Apply Now <span
-                    class="arrow"><svg viewBox="0 0 24 24" aria-hidden="true">
-                        <use href="#i-arrow" />
-                    </svg></span></a>
             <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false"
                 aria-controls="site-nav"><span></span></button>
         </div>
@@ -2065,6 +2032,8 @@
                             <span class="label">Watch Campus Tour</span>
                         </button>
                     </div>
+                    <p class="trust"><span><span class="trust-mark" aria-hidden="true">◆</span>NAAC A
+                            Accredited</span><i aria-hidden="true"></i><span>12-B Status from UGC</span></p>
                 </div>
 
                 <div class="hero-media" id="campus-life">
@@ -2132,17 +2101,6 @@
                                         <p class="video-note" role="status" hidden></p>
                                     </figure>
                                 </div>
-                                <button type="button" class="media-nav media-prev"
-                                    aria-label="Previous photograph or video"><svg viewBox="0 0 24 24"
-                                        aria-hidden="true">
-                                        <use href="#i-chev-l" />
-                                    </svg></button>
-                                <button type="button" class="media-nav media-next"
-                                    aria-label="Next photograph or video"><svg viewBox="0 0 24 24" aria-hidden="true">
-                                        <use href="#i-chev-r" />
-                                    </svg></button>
-                                <span class="media-count" aria-hidden="true">01 / 07</span>
-                                <p class="sr-only" role="status" aria-live="polite" id="media-live"></p>
                             </div>
                         </div>
 
@@ -2215,17 +2173,14 @@
                                 <path d="M6 18 18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="1.6"
                                     stroke-linecap="round" stroke-linejoin="round" />
                             </svg></span>
-                        <p class="form-description">A new beginning, one application away.</p>
                     </div>
                     <div class="form-card-body">
                         <div class="mode-switch" role="group" aria-label="Application mode">
-                            <button type="button" data-mode="register" aria-pressed="true"><span class="num"
-                                    aria-hidden="true">01</span> Register
+                            <button type="button" data-mode="register" aria-pressed="true">Register
                                 <svg class="mode-arrow" viewBox="0 0 24 24" aria-hidden="true">
                                     <use href="#i-ne" />
                                 </svg></button>
-                            <button type="button" data-mode="login" aria-pressed="false"><span class="num"
-                                    aria-hidden="true">02</span> Login
+                            <button type="button" data-mode="login" aria-pressed="false">Login
                                 <svg class="mode-arrow" viewBox="0 0 24 24" aria-hidden="true">
                                     <use href="#i-ne" />
                                 </svg></button>
@@ -2348,8 +2303,6 @@
                                     data-mode="register">Register</button></p>
                             <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
                         </form>
-                        <div class="form-assurance"><span><span class="assurance-mark" aria-hidden="true">◆</span>NAAC A
-                                Accredited</span><i aria-hidden="true"></i><span>12-B Status from UGC</span></div>
                     </div>
                 </div>
             </section>
@@ -2403,25 +2356,19 @@
             window.matchMedia('(min-width: 900px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
         })();
 
-        /* ------------------------------------------- Single featured media showcase */
+        /* ------------------------------- Hero showcase: automatic vertical slide carousel */
         (() => {
             const frame = document.querySelector('.media-frame');
             if (!frame) return;
             const slides = [...frame.querySelectorAll('.media-slide')];
-            const prevBtn = frame.querySelector('.media-prev');
-            const nextBtn = frame.querySelector('.media-next');
-            const count = frame.querySelector('.media-count');
-            const live = frame.querySelector('#media-live');
-            const stage = frame.querySelector('.media-stage');
+            const INTERVAL = 4500;   /* ms between slides */
+            const DURATION = 950;    /* must match the CSS slide transition */
             const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-            const pad = (n) => String(n).padStart(2, '0');
             let index = 0;
             let busy = false;
-
-            function update() {
-                count.textContent = `${pad(index + 1)} / ${pad(slides.length)}`;
-                live.textContent = `Showing ${index + 1} of ${slides.length}: ${slides[index].dataset.label}`;
-            }
+            let inView = false;
+            let hovering = false;
+            let timer = 0;
 
             function stopVideo(slide) {
                 const video = slide.querySelector('video');
@@ -2433,46 +2380,49 @@
                 if (note) note.hidden = true;
             }
 
+            /* The next slide rises from the bottom over the current one, which sinks down beneath it */
             function go(target) {
                 const to = (target + slides.length) % slides.length;
                 if (busy || to === index) return;
                 busy = true;
                 const current = slides[index];
+                const next = slides[to];
                 stopVideo(current);
-                current.classList.remove('is-active');
                 current.setAttribute('aria-hidden', 'true');
+                next.removeAttribute('aria-hidden');
+                current.classList.remove('is-active');
+                current.classList.add('is-leaving');
+                next.classList.add('is-active');
+                index = to;
                 window.setTimeout(() => {
-                    index = to;
-                    const next = slides[index];
-                    next.classList.add('is-active');
-                    next.removeAttribute('aria-hidden');
-                    update();
-                    window.setTimeout(() => { busy = false; }, reduced.matches ? 0 : 420);
-                }, reduced.matches ? 0 : 300);
+                    current.classList.remove('is-leaving');
+                    busy = false;
+                }, reduced.matches ? 0 : DURATION + 60);
             }
 
-            prevBtn.addEventListener('click', () => go(index - 1));
-            nextBtn.addEventListener('click', () => go(index + 1));
+            /* never advance while a visitor is watching the video, hovering the frame, or the tab is hidden */
+            function tick() {
+                if (!inView || hovering || document.hidden) return;
+                if (slides[index].classList.contains('is-playing')) return;
+                go(index + 1);
+            }
 
-            frame.addEventListener('keydown', (e) => {
-                if (e.target.tagName === 'VIDEO') return;
-                if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1); }
-                if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1); }
-            });
+            function begin() { if (!timer) timer = window.setInterval(tick, INTERVAL); }
 
-            /* swipe (images only, so video controls stay usable) */
-            let startX = null;
-            stage.addEventListener('pointerdown', (e) => {
-                if (e.target.closest('video, button')) { startX = null; return; }
-                startX = e.clientX;
-            });
-            stage.addEventListener('pointerup', (e) => {
-                if (startX === null) return;
-                const dx = e.clientX - startX;
-                startX = null;
-                if (Math.abs(dx) > 50) go(index + (dx < 0 ? 1 : -1));
-            });
-            stage.addEventListener('pointercancel', () => { startX = null; });
+            if ('IntersectionObserver' in window) {
+                new IntersectionObserver((entries) => {
+                    inView = entries.some((e) => e.isIntersecting);
+                    if (inView) begin();
+                }, { threshold: 0.4 }).observe(frame);
+            } else {
+                inView = true;
+                begin();
+            }
+
+            frame.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hovering = true; });
+            frame.addEventListener('pointerleave', () => { hovering = false; });
+            frame.addEventListener('focusin', () => { hovering = true; });
+            frame.addEventListener('focusout', () => { hovering = false; });
 
             /* inline video playback */
             slides.forEach((slide) => {
@@ -2499,8 +2449,6 @@
                     showNote('The video could not load. Please try again.');
                 });
             });
-
-            update();
         })();
 
         /* -------------------------------------------------------- Campus tour dialog */
@@ -2592,7 +2540,11 @@
         const form = document.querySelector('#admission-form');
         const message = document.querySelector('#form-message');
 
+        let currentMode = 'register';
+        let switching = false;
+
         function setMode(mode) {
+            currentMode = mode;
             const isRegister = mode === 'register';
             document.body.classList.toggle('login-mode', !isRegister);
             modeButtons.forEach((button) => {
@@ -2613,7 +2565,36 @@
             message.textContent = '';
         }
 
-        modeButtons.forEach((button) => button.addEventListener('click', () => setMode(button.dataset.mode)));
+        /* Animated switch between Register and Login (instant for reduced-motion users) */
+        function switchMode(mode) {
+            if (mode === currentMode || switching) return;
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setMode(mode); return; }
+            switching = true;
+            const dir = mode === 'login' ? 1 : -1;
+            const from = form.offsetHeight;
+            form.style.setProperty('--dir', dir);
+            form.style.height = from + 'px';
+            form.classList.add('is-animating', 'is-leaving');
+            window.setTimeout(() => {
+                setMode(mode);
+                form.style.height = 'auto';
+                const to = form.offsetHeight;
+                form.style.height = from + 'px';
+                let i = 0;
+                [...form.children].forEach((child) => { if (!child.hidden) child.style.setProperty('--i', i++); });
+                void form.offsetHeight;
+                form.classList.remove('is-leaving');
+                form.classList.add('is-entering');
+                form.style.height = to + 'px';
+                window.setTimeout(() => {
+                    form.classList.remove('is-animating', 'is-entering');
+                    form.style.height = '';
+                    switching = false;
+                }, 460);
+            }, 190);
+        }
+
+        modeButtons.forEach((button) => button.addEventListener('click', () => switchMode(button.dataset.mode)));
         document.querySelector('#refresh-captcha').addEventListener('click', () => {
             const letters = 'abcdefghjkmnpqrstuvwxyz23456789';
             document.querySelector('#captcha-code').textContent = Array.from({ length: 6 }, () => letters[Math.floor(Math.random() * letters.length)]).join('');
