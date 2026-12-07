@@ -1487,224 +1487,99 @@ if (storiesSection) {
   }
 }
 
-/* ---------- Recruiters (orbital showcase) ----------
+/* ---------- Recruiters (infinity carousel) ----------
    Self-contained: runs only when the section exists, keeps every name private to this closure. */
-(function initRecruitersOrbit() {
-  const root = document.getElementById('recruiters');
-  if (!root || !root.querySelector('#rcr-orbit') || !root.querySelector('#rcr-scene')) return;
-  if (root.dataset.rcrInit) return;
-  root.dataset.rcrInit = '1';
+(function initRecruiters() {
+    const root = document.getElementById('recruiters');
+    const tracks = root ? root.querySelectorAll('.rcr-track') : [];
+    if (!root || tracks.length < 2 || root.dataset.rcrInit) return;
+    root.dataset.rcrInit = '1';
+    const scene = document.getElementById('rcr-in');
 
-    const RM = matchMedia('(prefers-reduced-motion: reduce)');
-    const MOBILE = matchMedia('(max-width:760px)');
-    const $ = (id) => document.getElementById('rcr-' + id);
+    /* ===== CONFIG: easy to tweak ===== */
+    const CONFIG = {
+        basePath: 'assets/recruiters/',  /* folder that holds the logo files */
+        minPerSet: 1                     /* floor only; the real repeat count is measured so a set always out-spans its row */
+    };
 
-    /* ---- Geometry (reference px, 1672x941). Centre of orbit, outer radii ---- */
-    const CX = 836, CY = 770, RX = 625, RY = 565;
-    const CARD_SCALE = .95; /* outer card container is 5% smaller; logo image size is unchanged */
-    const FS_MOBILE = 1.12, FS_MOBILE_OLD = 1.28; /* phone card scale: slightly smaller so neighbouring lanes keep a gap */
-    const arcPath = (p) => `M${CX - RX * p} ${CY}A${RX * p} ${RY * p} 0 0 1 ${CX + RX * p} ${CY}Z`;
-    const SECTORS = { tech: 'Tech & IT', fin: 'Finance & Consulting', con: 'Consumer & Retail', core: 'Engineering & Core' };
-    /* Orbit lanes. The page has five concentric rings, counted from the inside out: ring 1 = innermost (around the hub),
-       2 = empty, 3 = middle, 4 = empty (its dotted track stays visible), 5 = outermost.
-       Only rings 1, 3 and 5 carry recruiters: 3 on ring 1, 4 on ring 3, 5 on ring 5. dir: -1 = clockwise, +1 = anti-clockwise
-       (theta grows anti-clockwise). om = angular speed (rad/s). g = which dotted track is highlighted for the lane.
-       off = start angle of the lane's first slot. Lane order below: outermost, middle, innermost. */
-    const LANES = [
-      { rho: .97, dir: -1, om: Math.PI / 62, g: 3, off: Math.PI / 8 },        /* 5th ring (outermost): clockwise, 5 cards */
-      { rho: .675, dir: 1, om: Math.PI / 50, g: 1, off: Math.PI / 8 + Math.PI / 16 }, /* 3rd ring (middle): anti-clockwise, 4 cards */
-      { rho: .375, dir: -1, om: Math.PI / 44, g: 0, off: Math.PI / 8 - Math.PI / 16 } /* 1st ring (innermost): clockwise, 3 cards */
-    ];
-    /* [name, logo file, sector, lane, slot, width, height] - cards in a lane are evenly spaced (PI / card count apart);
-       lane/slot chosen so cards on neighbouring lanes can never touch */
+    /* ===== Recruiter list: add one line per logo, nothing else needs to change. [name, file] ===== */
     const RECRUITERS = [
-      ['Yokohama', 'recruiter-09.webp', 'core', 0, 0, 152, 76], ['Lenskart', 'recruiter-07.webp', 'con', 0, 1, 134, 80],
-      ['Tata Consultancy Services', 'recruiter-02.webp', 'fin', 0, 2, 126, 68], ['Justdial', 'recruiter-06.webp', 'con', 0, 3, 144, 82],
-      ['Vivo', 'recruiter-11.webp', 'core', 0, 4, 140, 74],
-      ['ITC', 'recruiter-08.webp', 'con', 1, 0, 130, 80], ['Tech Mahindra', 'recruiter-05.webp', 'tech', 1, 1, 134, 76],
-      ['Infosys', 'recruiter-01.webp', 'tech', 1, 2, 132, 76], ['KENT', 'recruiter-10.webp', 'core', 1, 3, 134, 76],
-      ['ICICI Securities', 'recruiter-18.webp', 'fin', 2, 0, 154, 78], ['Wipro', 'recruiter-03.webp', 'tech', 2, 1, 140, 84],
-      ['HCL', 'recruiter-04.webp', 'tech', 2, 2, 120, 66]
-    ].map(([name, f, k, lane, slot, w, h]) => ({ name, src: 'assets/recruiters/' + f, tag: SECTORS[k], lane, slot, w, h }));
-    LANES.forEach((L, i) => { L.n = RECRUITERS.filter((r) => r.lane === i).length; });
+        ['Justdial', 'recruiter-06.webp'], ['Tata Consultancy Services', 'recruiter-02.webp'],
+        ['Lenskart', 'recruiter-07.webp'], ['Tech Mahindra', 'recruiter-05.webp'],
+        ['Vivo', 'recruiter-11.webp'], ['ICICI Securities', 'recruiter-18.webp'],
+        ['HCL', 'recruiter-04.webp'], ['Yokohama', 'recruiter-09.webp'],
+        ['KENT', 'recruiter-10.webp'],
+        ['Infosys', 'recruiter-01.webp'], ['Wipro', 'recruiter-03.webp'], ['ITC', 'recruiter-08.webp']
+    ].map(([name, f]) => ({ name, src: CONFIG.basePath + f }));
 
-    /* Static rings: concentric navy bands + dotted gold tracks */
-    $('bands').innerHTML =
-      [[1, 'g5'], [.86, 'g4'], [.70, 'g3'], [.52, 'g2']].map(([p, g]) =>
-        `<path d="${arcPath(p)}" fill="url(#rcr-${g})" stroke="#f1c04d" stroke-opacity=".38" stroke-width="1.2" vector-effect="non-scaling-stroke"/>`).join('');
-    const RING_P = [.46, .66, .84, .94];
-    $('rings').innerHTML = RING_P.map((p, i) =>
-      `<path class="rcr-ring" data-ring="${i + 1}" d="M${CX - RX * p} ${CY}A${RX * p} ${RY * p} 0 0 1 ${CX + RX * p} ${CY}"/>`).join('');
-    const ringEls = {};
-    root.querySelectorAll('.rcr-ring').forEach((el) => { ringEls[el.dataset.ring] = el; });
+    /* Preload every logo; a file that fails to load is skipped (and reported) instead of leaving a blank card */
+    const check = (r) => new Promise((res) => {
+        const i = new Image();
+        i.onload = () => res(true);
+        i.onerror = () => { console.warn('Recruiter logo not found:', r.src); res(false); };
+        i.src = r.src;
+    });
 
-    /* Layout: desktop uses the full reference frame, phones use a cropped frame around the arc */
-    const FRAME = () => MOBILE.matches ? { x0: 190, y0: 190, w: 1290, h: 610, s: FS_MOBILE } : { x0: 0, y0: 0, w: 1672, h: 941, s: 1 };
-    const comp = $('comp'), scene = $('scene'), fore = $('fore'), foreComp = $('fore-comp'), clipPathEl = $('clip-path'), hubEl = $('hub'), hubK = $('hub-k'), hubName = $('hub-name'), orbit = $('orbit'), stage = $('stage');
-    /* Composition scale (90%) and drop (5% of the frame height) about a fixed pivot; desktop only */
-    const PY = 530;
-    const T = () => MOBILE.matches ? { S: 1, dy: 0 } : { S: .9, dy: 941 * .05 };
-    const toStage = (x, y) => { const { S, dy } = T(); return [CX + (x - CX) * S, PY + (y - PY) * S + dy]; };
-    let F = FRAME();
-    /* Logos travel a little past both ends of the half-circle (D radians), below the horizon, where the bands and
-       the clip hide them. They re-enter from that hidden zone, so nothing needs to fade out or pop in. */
-    const D = .30, PERIOD = Math.PI + 2 * D;
-    /* Clip outline for the orbit (reference coordinates): everything above the lower edge of the two bands.
-       It runs ~3 units inside the band so no sliver of logo shows at the band edge. */
-    function clipD() {
-      const nx = (x, y) => { const [sx, sy] = toStage(x, y); return ((sx - F.x0) / F.w).toFixed(5) + ' ' + ((sy - F.y0) / F.h).toFixed(5); };
-      return [
-        'M' + nx(-600, -600), 'L' + nx(2300, -600), 'L' + nx(2300, 717), 'L' + nx(1765, 717), 'L' + nx(1672, 742),
-        'C' + nx(1540, 777) + ' ' + nx(1330, 807) + ' ' + nx(1075, 823),
-        'C' + nx(1055, 819) + ' ' + nx(1040, 792) + ' ' + nx(1022, 770),
-        'L' + nx(650, 770),
-        'C' + nx(632, 792) + ' ' + nx(617, 819) + ' ' + nx(600, 817),
-        'C' + nx(340, 797) + ' ' + nx(130, 767) + ' ' + nx(0, 735),
-        'L' + nx(-93, 712), 'L' + nx(-600, 712), 'Z'
-      ].join(' ');
-    }
-    let ready = false;
-    let W = 1, H = 1; /* orbit box in CSS px, cached so the animation loop never reads layout */
-    let DPR = window.devicePixelRatio || 1;
-    /* Snap to a whole device pixel: a moving card never lands on a sub-pixel, so logos stay crisp and don't shimmer */
-    const snap = (v) => Math.round(v * DPR) / DPR;
-    function layout() {
-      F = FRAME();
-      DPR = window.devicePixelRatio || 1;
-      const r = orbit.getBoundingClientRect();
-      W = r.width || 1; H = r.height || 1;
-      scene.setAttribute('viewBox', `${F.x0} ${F.y0} ${F.w} ${F.h}`);
-      const { S, dy } = T();
-      comp.setAttribute('transform', MOBILE.matches ? '' : `translate(${CX} ${PY + dy}) scale(${S}) translate(${-CX} ${-PY})`);
-      fore.setAttribute('viewBox', `${F.x0} ${F.y0} ${F.w} ${F.h}`);
-      foreComp.setAttribute('transform', MOBILE.matches ? '' : `translate(${CX} ${PY + dy}) scale(${S}) translate(${-CX} ${-PY})`);
-      clipPathEl.setAttribute('d', clipD());
-      const [hx, hy] = toStage(CX, MOBILE.matches ? 668 : 648);
-      hubEl.style.left = ((hx - F.x0) / F.w * 100) + '%';
-      hubEl.style.top = ((hy - F.y0) / F.h * 100) + '%';
-      hubEl.style.transform = `translateX(-50%) scale(${S})`;
-      cards.forEach((c) => {
-        const cw = c.w * F.s * S, ch = c.h * F.s * S; /* card size before the 5% reduction, in reference units */
-        c.pw = cw * CARD_SCALE / F.w * W;               /* outer size in px (5% smaller) */
-        c.ph = ch * CARD_SCALE / F.h * H;
-        c.li.style.width = c.pw + 'px';
-        c.li.style.height = c.ph + 'px';
-        if (!MOBILE.matches) {
-          /* padding shrinks by exactly the amount the card shrank per side -> logo image size unchanged */
-          c.li.style.setProperty('--dw', (cw * (1 - CARD_SCALE) / 2).toFixed(4));
-          c.li.style.setProperty('--dh', (ch * (1 - CARD_SCALE) / 2).toFixed(4));
-        } else {
-          /* phones: padding scales with the card, so the logo keeps its place inside it */
-          const r = F.s * CARD_SCALE / FS_MOBILE_OLD;
-          c.li.style.setProperty('--dw', (12 * (1 - r)).toFixed(4));
-          c.li.style.setProperty('--dh', (7 * (1 - r)).toFixed(4));
+    /* Each row gets its own logos (the list is split in half, so every logo is used once before any repeats).
+       A track holds two identical sets and slides one full set, then restarts invisibly. */
+    function fill(track, list, repeats) {
+        const set = [];
+        for (let k = 0; k < repeats; k++) set.push(...list);
+        const frag = document.createDocumentFragment();
+        for (let copy = 0; copy < 2; copy++) {
+            set.forEach((r) => {
+                const li = document.createElement('li');
+                li.className = 'rcr-item';
+                li.setAttribute('role', 'listitem');
+                const hidden = copy === 1;
+                if (hidden) li.setAttribute('aria-hidden', 'true');
+                li.innerHTML = `<div class="rcr-card"><div class="rcr-face"><img src="${r.src}" alt="${hidden ? '' : r.name}" width="325" height="185" decoding="async"></div></div>`;
+                frag.appendChild(li);
+            });
         }
-      });
-      render(true);
-      if (!ready && W > 1 && H > 1) { ready = true; orbit.classList.add('rcr-ready'); } /* reveal only once positions exist */
+        track.replaceChildren(frag);
     }
 
-    /* Each card keeps its own elliptical radius (rho) and starts exactly at its reference position (theta) */
-        let activeEl = null, hovering = false, clearTimer = 0;
-    const cards = RECRUITERS.map((r) => {
-      const L = LANES[r.lane], rho = L.rho, g = L.g;
-      const li = document.createElement('li'); li.className = 'rcr-card';
-      li.innerHTML = `<button type="button" class="rcr-logo" aria-label="${r.name}, ${r.tag}"><img src="${r.src}" alt="${r.name}" width="180" height="90"><span class="rcr-ping" aria-hidden="true"></span></button>`;
-      const c = { ...r, li, rho, g, th0: L.off + r.slot * Math.PI / L.n, pw: 0, ph: 0 };
-      const b = li.querySelector('.rcr-logo'), on = () => activate(c, b);
-      b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') on(); });
-      b.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') deactivate(); });
-      b.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') on(); });
-      b.addEventListener('focus', on); b.addEventListener('blur', deactivate);
-      orbit.appendChild(li);
-      return c;
+    let rows = [];
+    function build(pool) {
+        const half = Math.ceil(pool.length / 2);
+        rows = [pool.slice(0, half), pool.slice(half)].map((l) => (l.length ? l : pool));
+        layout();
+    }
+    /* One set must be at least as wide as its row, otherwise the loop would show a gap.
+       Measure it, and repeat the row's own logos only as many times as that takes. */
+    function layout() {
+        tracks.forEach((track, i) => {
+            const list = rows[i];
+            if (!list) return;
+            let repeats = CONFIG.minPerSet;
+            fill(track, list, repeats);
+            const setW = track.offsetWidth / 2, rowW = track.parentElement.clientWidth;
+            if (setW > 0 && setW < rowW) { repeats = Math.ceil(rowW / setW) * CONFIG.minPerSet; fill(track, list, repeats); }
+        });
+    }
+    let lastW = 0, rz = 0;
+    const onResize = () => {
+        cancelAnimationFrame(rz);
+        rz = requestAnimationFrame(() => {
+            const w = tracks[0].parentElement.clientWidth;
+            if (rows.length && Math.abs(w - lastW) > 1) { lastW = w; layout(); }
+        });
+    };
+    if (window.ResizeObserver) new ResizeObserver(onResize).observe(scene); else addEventListener('resize', onResize);
+
+    /* Pause the slide while the section is off-screen */
+    if (window.IntersectionObserver) {
+        new IntersectionObserver((en) => {
+            scene.classList.toggle('rcr-off', !en.some((x) => x.isIntersecting));
+        }, { rootMargin: '80px' }).observe(scene);
+    }
+
+    Promise.all(RECRUITERS.map(check)).then((ok) => {
+        const good = RECRUITERS.filter((_, i) => ok[i]);
+        build(good.length ? good : RECRUITERS); lastW = tracks[0].parentElement.clientWidth;
+        scene.classList.add('rcr-ready');
     });
-
-    /* One phase per lane: cards in a lane keep their spacing, lanes turn in alternating directions */
-    const phase = LANES.map(() => 0);
-
-    /* Position = one pixel-snapped translate3d (top-left origin). No left/top, no percentage translate. */
-    function render(force) {
-      const dpr = window.devicePixelRatio || 1;
-      if (dpr !== DPR) DPR = dpr;
-      cards.forEach((c) => {
-        const th = ((((c.th0 + phase[c.lane] + D) % PERIOD) + PERIOD) % PERIOD) - D;
-        const [x, y] = toStage(CX + RX * c.rho * Math.cos(th), CY - RY * c.rho * Math.sin(th));
-        const px = (x - F.x0) / F.w * W - c.pw / 2;
-        const py = (y - F.y0) / F.h * H - c.ph / 2;
-        c.li.style.transform = `translate3d(${snap(px)}px,${snap(py)}px,0)`;
-      });
-    }
-
-    /* Text swap (old and new share one grid cell, so layout never shifts) */
-    function swapText(el, text) {
-      const cur = el.querySelector('.rcr-sw:not(.rcr-out)');
-      if (cur && cur.dataset.t === text) return;
-      if (cur) { if (RM.matches) cur.remove(); else { cur.classList.add('rcr-out'); setTimeout(() => cur.remove(), 260); } }
-      const next = document.createElement('span');
-      next.className = 'rcr-sw' + (RM.matches ? '' : ' rcr-enter'); next.dataset.t = text;
-      text.split(' ').forEach((word, i, all) => {
-        const w = document.createElement('span'); w.className = 'rcr-w'; w.style.setProperty('--i', i); w.textContent = word;
-        next.appendChild(w); if (i < all.length - 1) next.appendChild(document.createTextNode(' '));
-      });
-      el.appendChild(next);
-    }
-    function hub(r) {
-      swapText(hubK, r ? 'Active recruiter' : 'Featured recruiters');
-      swapText(hubName, r ? r.name : `${RECRUITERS.length} organisations`);
-      hubName.classList.toggle('rcr-long', !!r && r.name.length > 14);
-    }
-
-    function activate(c, el) {
-      clearTimeout(clearTimer);
-      if (activeEl === el) return;
-      if (activeEl) activeEl.classList.remove('rcr-is-active');
-      Object.values(ringEls).forEach((p) => p.classList.remove('rcr-on'));
-      activeEl = el; el.classList.add('rcr-is-active', 'rcr-seen');
-      orbit.classList.add('rcr-has-active');
-      if (ringEls[c.g + 1]) ringEls[c.g + 1].classList.add('rcr-on');
-      hub(c);
-    }
-    function deactivate() {
-      clearTimeout(clearTimer);
-      clearTimer = setTimeout(() => {
-        if (!activeEl) return;
-        activeEl.classList.remove('rcr-is-active'); activeEl = null;
-        Object.values(ringEls).forEach((p) => p.classList.remove('rcr-on'));
-        orbit.classList.remove('rcr-has-active'); hub(null);
-      }, 90);
-    }
-    document.addEventListener('pointerdown', (e) => {
-      if (e.pointerType !== 'mouse' && activeEl && !e.target.closest('.rcr-logo')) deactivate();
-    });
-    /* Pause only while the mouse is over the concentric rings (or a logo), not over the rest of the section */
-    function overOrbit(e) {
-      if (e.target.closest && e.target.closest('.rcr-logo')) return true;
-      const r = scene.getBoundingClientRect(), { S, dy } = T();
-      const px = F.x0 + (e.clientX - r.left) / r.width * F.w, py = F.y0 + (e.clientY - r.top) / r.height * F.h;
-      const x = CX + (px - CX) / S, y = PY + (py - dy - PY) / S;
-      return y <= CY && Math.hypot((x - CX) / RX, (y - CY) / RY) <= 1;
-    }
-    stage.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') hovering = overOrbit(e); });
-    stage.addEventListener('pointerleave', () => { hovering = false; });
-
-    /* Orbit motion: each ring group sweeps at its own speed, alternating direction; paused on hover/focus/selection */
-    let inView = true;
-    if (window.IntersectionObserver) new IntersectionObserver((en) => { inView = en.some((x) => x.isIntersecting); }, { rootMargin: '120px' }).observe(stage);
-    let last = performance.now();
-    function tick(t) {
-      const dt = Math.min(.05, (t - last) / 1000); last = t;
-      if (ready && inView && !RM.matches && !hovering && !activeEl && !document.hidden) {
-        LANES.forEach((L, i) => { phase[i] = (phase[i] + L.dir * L.om * dt) % PERIOD; });
-        render();
-      }
-      requestAnimationFrame(tick);
-    }
-    MOBILE.addEventListener('change', layout);
-    if (window.ResizeObserver) new ResizeObserver(layout).observe(orbit); else addEventListener('resize', layout);
-    layout();
-    requestAnimationFrame(tick);
-  
 })();
 
 /* ================= CAMPUS GALLERY (04) – self-contained, all ids/classes prefixed gl- ================= */
@@ -1874,7 +1749,7 @@ if (storiesSection) {
   function metrics(W) {
     const mobile = W < 560, tablet = W < 900;
     const target = mobile ? W * 0.62 : tablet ? W * 0.27 : Math.min(300, Math.max(190, W * 0.225));
-    return { g: mobile ? 8 : tablet ? 10 : 12, kmax: mobile ? 2 : 3, target, maxH: target * 1.75, batch: 5 };
+    return { g: mobile ? 8 : tablet ? 10 : 12, kmax: mobile ? 2 : 3, target, maxH: target * 1.75, batch: 5, mobile };
   }
 
   function partition(ars, W, m) {
@@ -1958,12 +1833,12 @@ if (storiesSection) {
   function moveThumb(animate) {
     const t = tabs[active];
     if (!t) return;
-    const x = t.offsetLeft, w = t.offsetWidth;
+    const x = t.offsetLeft, y = t.offsetTop, w = t.offsetWidth, h = t.offsetHeight;
     if (animate && thumbW && !RM.matches && thumb.animate) {
       const tr = track.getBoundingClientRect(), r = thumb.getBoundingClientRect();     // start from where the indicator visually is
       thumb.animate([
-        { transform: `translateX(${r.left - tr.left}px)`, width: r.width + 'px' },
-        { transform: `translateX(${x}px)`, width: w + 'px' }
+        { transform: `translate(${r.left - tr.left}px, ${r.top - tr.top}px)`, width: r.width + 'px', height: r.height + 'px' },
+        { transform: `translate(${x}px, ${y}px)`, width: w + 'px', height: h + 'px' }
       ], { duration: 640, easing: 'cubic-bezier(.62,.02,.18,1.06)' });
       face.animate([
         { transform: 'perspective(520px) rotateX(0deg) scaleY(1)' },
@@ -1971,8 +1846,9 @@ if (storiesSection) {
         { transform: 'perspective(520px) rotateX(0deg) scaleY(1)' }
       ], { duration: 640, easing: 'ease-in-out' });
     }
-    thumb.style.transform = `translateX(${x}px)`;
+    thumb.style.transform = `translate(${x}px, ${y}px)`;
     thumb.style.width = w + 'px';
+    thumb.style.height = h + 'px';
     thumbW = w;
     if (animate && filters.scrollWidth > filters.clientWidth + 1) {
       filters.scrollTo({ left: Math.max(0, x + 6 - (filters.clientWidth - w) / 2), behavior: RM.matches ? 'auto' : 'smooth' });
@@ -2006,8 +1882,9 @@ if (storiesSection) {
 
   function showSkeleton() {
     if (skTiles.length) return;
-    const n = metrics(gridW()).batch;
-    skTiles = [1.5, 1.5, 0.8, 1.5, 1.5, 1.2].slice(0, n).map((ar) => {
+    const sm = metrics(gridW());
+    const skAr = sm.mobile ? [1.5, 1.5, 0.8, 0.8] : [1.5, 1.5, 0.8, 1.5, 1.5, 1.2].slice(0, sm.batch);   // phones: 3 rows
+    skTiles = skAr.map((ar) => {
       const el = document.createElement('figure');
       el.className = 'gl-tile gl-sk';
       el.setAttribute('aria-hidden', 'true');
@@ -2027,7 +1904,11 @@ if (storiesSection) {
 
   /* ---------- batches ---------- */
   async function takeBatch(cat) {
-    const size = metrics(gridW()).batch;
+    const m = metrics(gridW());
+    const firstView = cat.cursor === 0;
+    /* Phones: the first view is probed up to 6 photos (3 rows x 2 max), then trimmed to exactly 3 rows;
+       "See More" then takes every remaining photo. Larger screens keep the original batch of 5. */
+    const size = m.mobile ? (firstView ? 6 : Infinity) : m.batch;
     const out = []; let p = cat.cursor;
     while (out.length < size && p < cat.items.length) {
       const slice = cat.items.slice(p, p + (size - out.length));
@@ -2041,6 +1922,13 @@ if (storiesSection) {
       p += slice.length;
     }
     cat.items = cat.items.filter((it) => !it.bad);                        // broken files are skipped, never blank cards
+    if (m.mobile && firstView && out.length > 3) {
+      const W = gridW(), rowsOf = (n) => partition(out.slice(0, n).map((it) => Math.min(2.8, Math.max(0.5, it.ar || 1.5))), W, m).length;
+      let n = out.length;
+      while (n > 3 && rowsOf(n) !== 3) n--;                               // largest first view that is exactly 3 rows
+      if (rowsOf(n) !== 3) { n = out.length; while (n > 1 && rowsOf(n) > 3) n--; }
+      out.length = n;
+    }
     cat.cursor += out.length;
     return out;
   }

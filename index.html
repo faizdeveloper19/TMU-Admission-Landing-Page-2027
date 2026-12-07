@@ -455,100 +455,32 @@
 </section>
 
     <section class="recruiters-section" id="recruiters" aria-labelledby="recruiters-title">
-      <div class="rcr-stage" id="rcr-stage">
-        <div class="rcr-arc" id="rcr-arc">
-          <svg class="rcr-scene" id="rcr-scene" viewBox="0 0 1672 941" preserveAspectRatio="none" aria-hidden="true"
-            focusable="false">
-            <defs>
-              <linearGradient id="rcr-halo" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#dfe6f4" />
-                <stop offset="1" stop-color="#eef2f9" stop-opacity=".6" />
-              </linearGradient>
-              <linearGradient id="rcr-g5" x1="0" y1="1" x2="0" y2="0">
-                <stop offset="0" stop-color="#17366f" />
-                <stop offset="1" stop-color="#2c4e92" />
-              </linearGradient>
-              <linearGradient id="rcr-g4" x1="0" y1="1" x2="0" y2="0">
-                <stop offset="0" stop-color="#112b63" />
-                <stop offset="1" stop-color="#1d3f80" />
-              </linearGradient>
-              <linearGradient id="rcr-g3" x1="0" y1="1" x2="0" y2="0">
-                <stop offset="0" stop-color="#0d2453" />
-                <stop offset="1" stop-color="#173472" />
-              </linearGradient>
-              <linearGradient id="rcr-g2" x1="0" y1="1" x2="0" y2="0">
-                <stop offset="0" stop-color="#0a1f4d" />
-                <stop offset="1" stop-color="#112c63" />
-              </linearGradient>
-              <linearGradient id="rcr-hubg" x1="0" y1="1" x2="0" y2="0">
-                <stop offset="0" stop-color="#061841" />
-                <stop offset="1" stop-color="#0a2257" />
-              </linearGradient>
-              <linearGradient id="rcr-navyband" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#143f86" />
-                <stop offset="1" stop-color="#0a2152" />
-              </linearGradient>
-              <linearGradient id="rcr-navyband-r" x1="1" y1="0" x2="0" y2="0">
-                <stop offset="0" stop-color="#143f86" />
-                <stop offset="1" stop-color="#0a2152" />
-              </linearGradient>
-              <linearGradient id="rcr-floor" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#fff" stop-opacity="0" />
-                <stop offset=".35" stop-color="#e9eff9" stop-opacity=".85" />
-                <stop offset="1" stop-color="#fff" stop-opacity="0" />
-              </linearGradient>
-            </defs>
-            <g id="rcr-comp">
-              <!-- Outer light navy halo: upper half-ellipse only (same cx=836, cy=770, rx=760, ry=690 as before),
-                   closed along its horizontal diameter at y=770 so nothing extends below it -->
-              <path d="M76 770A760 690 0 0 1 1596 770Z" fill="url(#rcr-halo)" opacity=".75" />
-              <!-- floor reflection + sweeping curves -->
-              <path d="M-93 594L0 640C260 760 560 800 836 800C1110 800 1420 770 1672 670L1765 633V941H-93Z"
-                fill="url(#rcr-floor)" opacity=".7" />
-              <g id="rcr-bands"></g>
-              <path class="rcr-hub-dome" d="M636 770A200 180 0 0 1 1036 770Z" fill="url(#rcr-hubg)" stroke="#f1b92e"
-                stroke-width="3" />
-              <g id="rcr-rings"></g>
-            </g>
-          </svg>
-          <ul class="rcr-orbit" id="rcr-orbit" aria-label="Recruiter logos"></ul>
-          <!-- Foreground layer: the blue and golden curved bands are drawn ABOVE the orbiting logos, so logos
-               slide behind them at the lower ends of their path. The clipPath trims logos that have sunk
-               below the bands (its outline is written by script.js and hides under the bands). -->
-          <svg class="rcr-scene rcr-fore" id="rcr-fore" viewBox="0 0 1672 941" preserveAspectRatio="none"
-            aria-hidden="true" focusable="false">
-            <defs>
-              <clipPath id="rcr-orbit-clip" clipPathUnits="objectBoundingBox"><path id="rcr-clip-path" d="" /></clipPath>
-            </defs>
-            <g id="rcr-fore-comp">
-              <path d="M-93 533L0 598C140 692 340 768 600 820C340 800 130 770 0 738L-93 715Z" fill="url(#rcr-navyband)" />
-              <path d="M-93 531L0 596C140 690 340 766 600 818" fill="none" stroke="#f0b52a" stroke-width="4"
-                stroke-linecap="round" />
-              <path d="M1765 600L1672 648C1530 722 1330 792 1075 826C1330 810 1540 780 1672 745L1765 720Z"
-                fill="url(#rcr-navyband-r)" />
-              <path d="M1765 592L1672 640C1530 716 1330 786 1075 822" fill="none" stroke="#f0b52a" stroke-width="4"
-                stroke-linecap="round" />
-            </g>
-          </svg>
-          <div class="rcr-hub" id="rcr-hub" aria-hidden="true">
-            <p class="rcr-k rcr-swap" id="rcr-hub-k"><span class="rcr-sw">Featured recruiters</span></p>
-            <p class="rcr-n rcr-swap" id="rcr-hub-name"><span class="rcr-sw">12 organisations</span></p>
-            <div class="rcr-rule"></div>
-          </div>
+        <div class="rcr-stage">
+            <div class="rcr-in" id="rcr-in">
+                <div class="rcr-dots" aria-hidden="true"></div>
+
+                <div class="rcr-head">
+                    <p class="rcr-eyebrow">02 / RECRUITERS &amp; CAREER CONNECTIONS</p>
+                    <h2 id="recruiters-title">From campus.<span>Towards your career.</span></h2>
+                    <i></i>
+                </div>
+
+                <!-- floating accents (desktop only, sit behind the carousel) -->
+                <span class="rcr-fl s rcr-star rcr-g" style="--x:776;--y:375;--z:36" aria-hidden="true"></span>
+                <span class="rcr-fl s rcr-star rcr-g" style="--x:1438;--y:594;--z:36;--d:-2s" aria-hidden="true"></span>
+                <span class="rcr-fl s rcr-star rcr-b" style="--x:1345;--y:643;--z:34;--d:-4s" aria-hidden="true"></span>
+                <span class="rcr-fl s rcr-sq rcr-l" style="--x:223;--y:488;--z:38;--d:-1s" aria-hidden="true"></span>
+                <span class="rcr-fl s rcr-sq rcr-g" style="--x:163;--y:553;--z:25;--d:-3s" aria-hidden="true"></span>
+                <span class="rcr-fl s rcr-sq rcr-m" style="--x:248;--y:609;--z:32;--d:-5s" aria-hidden="true"></span>
+                <span class="rcr-fl s rcr-sq rcr-g" style="--x:1510;--y:542;--z:28;--d:-2.5s" aria-hidden="true"></span>
+                <span class="rcr-fl s rcr-ci rcr-g" style="--x:1282;--y:240;--z:24;--d:-1.5s" aria-hidden="true"></span>
+
+                <div class="rcr-field" id="rcr-field" role="group" aria-label="Featured recruiters">
+                    <div class="rcr-row"><ul class="rcr-track" role="list"></ul></div>
+                    <div class="rcr-row rcr-rev"><ul class="rcr-track" role="list"></ul></div>
+                </div>
+            </div>
         </div>
-        <div class="rcr-head">
-          <p class="rcr-eyebrow">02 / RECRUITERS &amp; CAREER CONNECTIONS</p>
-          <h2 id="recruiters-title">From campus.<span>Towards your career.</span></h2>
-          <i></i>
-        </div>
-        <a class="rcr-cta" href="https://www.tmu.ac.in/tmu/corporate-resource-centre" target="_blank" rel="noopener">
-          Meet the Corporate Resource Centre
-          <svg viewBox="0 0 24 24" fill="none" stroke="#ffd044" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 12h15M13 6l6 6-6 6" />
-          </svg>
-        </a>
-      </div>
     </section>
 
     <section class="ap" id="programmes" aria-labelledby="programmes-title" data-ap>
@@ -796,15 +728,23 @@
   </main>
   <footer class="site-footer" aria-label="Admissions contact">
     <div class="site-footer-inner">
-      <p class="footer-title">Admissions Open for <span class="footer-year">2027 - 2028</span></p>
-      <div class="footer-contact">
-        <h2 class="footer-contact-title">Contact Information</h2>
-        <ul class="footer-contact-list">
-          <li><span>Email:</span> <a href="mailto:admissions@tmu.ac.in">admissions@tmu.ac.in</a></li>
-          <li><span>Call:</span> <a href="tel:18002701490">1800-270-1490</a></li>
-          <li><span>WhatsApp:</span> <a href="https://wa.me/919258112544" target="_blank" rel="noopener">+91 9258112544</a></li>
-        </ul>
-      </div>
+      <p class="footer-title">Admissions Open for 2027 - 2028</p>
+      <ul class="footer-contact-list">
+        <li>
+          <span class="footer-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v.4l-9 5.6-9-5.6zM3 9.3v8.2A2.5 2.5 0 0 0 5.5 20h13a2.5 2.5 0 0 0 2.5-2.5V9.3l-8.5 5.3a1 1 0 0 1-1 0z"/></svg></span>
+          <span><span class="visually-hidden">Email: </span>admissions@tmu.ac.in</span>
+        </li>
+        <li>
+          <span class="footer-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span>
+          <span><span class="visually-hidden">Call: </span>1800-270-1490</span>
+        </li>
+        <li>
+          <span class="footer-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.3.3c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></span>
+          <span><span class="visually-hidden">WhatsApp: </span>+91 9258112544</span>
+        </li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
       <p class="footer-copy">© 2026 TMU. All Rights Reserved.</p>
     </div>
   </footer>

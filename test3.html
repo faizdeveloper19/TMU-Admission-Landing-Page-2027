@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffc400">
+    <title>Recruiters &amp; Career Connections | TMU Admissions 2027-2028</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ---------- Base rules inherited from the original site's style.css (needed so the section renders identically) ---------- */
+        :root {
+            color-scheme: light;
+            --navy: #071d50;
+            --blue: #103d83;
+            --yellow: #ffd044;
+            --ink: #172444;
+            --muted: #6b7180;
+            --paper: #f8f7f2;
+            font-family: "DM Sans", "Segoe UI", sans-serif;
+            font-synthesis: none;
+            text-rendering: optimizeLegibility;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 24px;
+        }
+
+        body {
+            margin: 0;
+            min-width: 320px;
+            color: var(--ink);
+            background: radial-gradient(ellipse at 0 42%, #ffe9a32b, transparent 48%), var(--paper);
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+        button,
+        a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid #9c6c00;
+            outline-offset: 4px;
+        }
+
+        /* ---------- Recruiters (orbital showcase) ----------
+       Every selector is scoped under .recruiters-section and every class/id/keyframe is prefixed rcr-, so nothing
+       leaks into other sections and no existing site rule can reach in. */
+        .recruiters-section {
+            --gold: #e9a81f;
+            --gold-soft: #e8cf8c;
+            --slate: #6c7a99;
+            --ease: cubic-bezier(.2, .8, .2, 1);
+        }
+
+        .recruiters-section *,
+        .recruiters-section *::before,
+        .recruiters-section *::after {
+            box-sizing: border-box;
+        }
+
+        .recruiters-section button:focus-visible,
+        .recruiters-section a:focus-visible {
+            outline: 3px solid #9c6c00;
+            outline-offset: 3px;
+        }
+
+        .recruiters-section {
+            background: linear-gradient(180deg, #fcfbf8, #f5f7fb);
+            overflow-x: clip;
+            padding-left: env(safe-area-inset-left, 0px);
+            padding-right: env(safe-area-inset-right, 0px);
+        }
+
+        .recruiters-section .rcr-stage {
+            --u: calc(100cqw / 1672);
+            container-type: inline-size;
+            position: relative;
+            width: min(100%, 1672px);
+            margin-inline: auto;
+            aspect-ratio: 1672/941;
+            overflow: hidden;
+        }
+
+        .recruiters-section .rcr-arc {
+            position: absolute;
+            inset: 0;
+            container-type: inline-size;
+            --u: calc(100cqw / 1672);
+        }
+
+        .recruiters-section .rcr-scene {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .recruiters-section .rcr-ring {
+            fill: none;
+            stroke: #ffd044;
+            stroke-width: 1.4;
+            stroke-dasharray: 1.5 6;
+            stroke-linecap: round;
+            stroke-opacity: .55;
+            vector-effect: non-scaling-stroke;
+            transition: stroke-opacity .5s var(--ease), stroke-width .5s var(--ease);
+        }
+
+        .recruiters-section .rcr-ring.rcr-on {
+            stroke-opacity: 1;
+            stroke-width: 2.2;
+        }
+
+        .recruiters-section .rcr-hub-dome {
+            filter: drop-shadow(0 0 7px #ffc84acc);
+        }
+
+        .recruiters-section .rcr-head {
+            position: absolute;
+            left: calc(var(--u)*56);
+            top: calc(var(--u)*44);
+            z-index: 2;
+        }
+
+        .recruiters-section .rcr-eyebrow {
+            margin: 0;
+            font-size: calc(var(--u)*10);
+            line-height: calc(var(--u)*20);
+            font-weight: 700;
+            letter-spacing: .14em;
+            color: #a9751a;
+        }
+
+        .recruiters-section .rcr-head h2 {
+            margin: calc(var(--u)*25) 0 0;
+            font-size: calc(var(--u)*52);
+            line-height: calc(var(--u)*56);
+            font-weight: 700;
+            letter-spacing: -.045em;
+            color: #0a1d4d;
+        }
+
+        .recruiters-section .rcr-head h2 span {
+            display: block;
+            font-size: inherit;
+            line-height: inherit;
+            color: var(--slate);
+        }
+
+        .recruiters-section .rcr-head i {
+            display: block;
+            width: calc(var(--u)*93);
+            height: calc(var(--u)*6);
+            margin-top: calc(var(--u)*56);
+            border-radius: 9px;
+            background: var(--gold);
+        }
+
+        .recruiters-section .rcr-orbit {
+            position: absolute;
+            inset: 0;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            /* logos that sink below the bands are trimmed here; the outline is set by script.js and hides under the bands */
+            -webkit-clip-path: url(#rcr-orbit-clip);
+            clip-path: url(#rcr-orbit-clip);
+        }
+
+        /* foreground copy of the blue and golden bands: sits above the logos, never intercepts the pointer */
+        .recruiters-section .rcr-fore {
+            pointer-events: none;
+        }
+
+        .recruiters-section .rcr-card {
+            position: absolute;
+            left: 0;
+            top: 0;
+            transform: translate3d(0, 0, 0);
+            transform-origin: 0 0;
+            will-change: transform;
+            backface-visibility: hidden;
+        }
+
+        .recruiters-section .rcr-orbit:not(.rcr-ready) {
+            visibility: hidden;
+        }
+
+        .recruiters-section .rcr-card:has(.rcr-logo:hover),
+        .recruiters-section .rcr-card:has(.rcr-logo.rcr-is-active),
+        .recruiters-section .rcr-card:has(.rcr-logo:focus-visible) {
+            z-index: 5;
+        }
+
+        .recruiters-section .rcr-logo {
+            font: inherit;
+            cursor: pointer;
+            margin: 0;
+            position: relative;
+            display: grid;
+            place-items: center;
+            width: 100%;
+            height: 100%;
+            padding: calc(var(--u)*(9 - var(--dh, 0))) calc(var(--u)*(16 - var(--dw, 0)));
+            border-radius: calc(var(--u)*22);
+            background: linear-gradient(180deg, #fff, #fdfbf6);
+            border: 1px solid var(--gold-soft);
+            box-shadow: 0 calc(var(--u)*2) 0 #fff inset, 0 calc(var(--u)*-3) calc(var(--u)*6) #f0c35a66 inset, 0 0 calc(var(--u)*14) #ffd04455, 0 calc(var(--u)*12) calc(var(--u)*24) #020e3a66;
+            transition: transform .45s var(--ease), box-shadow .35s, opacity .35s, filter .35s;
+        }
+
+        .recruiters-section .rcr-logo img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            pointer-events: none;
+            font-size: calc(var(--u)*14);
+            color: var(--navy);
+        }
+
+        .recruiters-section .rcr-logo:hover,
+        .recruiters-section .rcr-logo:focus-visible,
+        .recruiters-section .rcr-logo.rcr-is-active {
+            transform: scale(1.12);
+            z-index: 2;
+            box-shadow: 0 0 0 calc(var(--u)*3) #fff, 0 0 0 calc(var(--u)*5.5) var(--yellow), 0 calc(var(--u)*14) calc(var(--u)*28) #020e3a77;
+        }
+
+        .recruiters-section .rcr-orbit.rcr-has-active .rcr-logo:not(.rcr-is-active) {
+            opacity: .55;
+            filter: grayscale(.4);
+        }
+
+        .recruiters-section .rcr-ping {
+            position: absolute;
+            inset: 0;
+            border: 1px solid var(--yellow);
+            border-radius: inherit;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .recruiters-section .rcr-logo.rcr-is-active .rcr-ping {
+            animation: rcr-ping 1.1s var(--ease) 1;
+        }
+
+        @keyframes rcr-ping {
+            from {
+                transform: scale(1);
+                opacity: .9;
+            }
+
+            to {
+                transform: scale(1.4, 1.6);
+                opacity: 0;
+            }
+        }
+
+        .recruiters-section .rcr-logo.rcr-seen::before {
+            content: "";
+            position: absolute;
+            top: calc(var(--u)*5);
+            right: calc(var(--u)*16);
+            width: max(4px, calc(var(--u)*9));
+            height: max(4px, calc(var(--u)*9));
+            border-radius: 50%;
+            background: var(--yellow);
+            box-shadow: 0 0 0 1.5px #fff;
+        }
+
+        .recruiters-section .rcr-hub {
+            position: absolute;
+            transform: translateX(-50%);
+            transform-origin: top center;
+            text-align: center;
+            color: #fff;
+            pointer-events: none;
+            width: calc(var(--u)*380);
+        }
+
+        .recruiters-section .rcr-hub .rcr-k {
+            margin: 0;
+            color: var(--yellow);
+            font-size: calc(var(--u)*17);
+            line-height: calc(var(--u)*26);
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            height: calc(var(--u)*26);
+        }
+
+        .recruiters-section .rcr-hub .rcr-n {
+            margin: calc(var(--u)*9) 0 0;
+            font-size: calc(var(--u)*35);
+            line-height: calc(var(--u)*42);
+            font-weight: 600;
+            letter-spacing: -.02em;
+            height: calc(var(--u)*42);
+        }
+
+        .recruiters-section .rcr-hub .rcr-n.rcr-long {
+            font-size: calc(var(--u)*25);
+        }
+
+        .recruiters-section .rcr-hub .rcr-rule {
+            width: calc(var(--u)*64);
+            height: calc(var(--u)*3);
+            margin: calc(var(--u)*13) auto 0;
+            background: var(--gold);
+            border-radius: 3px;
+        }
+
+        .recruiters-section .rcr-swap {
+            display: grid;
+            justify-items: center;
+            align-items: center;
+        }
+
+        .recruiters-section .rcr-swap>.rcr-sw {
+            grid-area: 1/1;
+            white-space: nowrap;
+        }
+
+        .recruiters-section .rcr-sw .rcr-w {
+            display: inline-block;
+        }
+
+        .recruiters-section .rcr-sw.rcr-enter {
+            animation: rcr-sw-fade .4s ease both .06s;
+        }
+
+        .recruiters-section .rcr-sw.rcr-enter .rcr-w {
+            animation: rcr-sw-rise .8s var(--ease) both;
+            animation-delay: calc(.06s + var(--i, 0)*.06s);
+        }
+
+        .recruiters-section .rcr-sw.rcr-out {
+            animation: rcr-sw-out .22s cubic-bezier(.4, 0, 1, 1) both;
+        }
+
+        @keyframes rcr-sw-fade {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes rcr-sw-rise {
+            from {
+                opacity: 0;
+                transform: translateY(.7em);
+                filter: blur(4px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+                filter: blur(0);
+            }
+        }
+
+        @keyframes rcr-sw-out {
+            to {
+                opacity: 0;
+                transform: translateY(-.45em);
+                filter: blur(3px);
+            }
+        }
+
+        .recruiters-section .rcr-cta {
+            --s: .9;
+            position: absolute;
+            left: 50%;
+            top: calc(var(--u)*802.9);
+            transform: translateX(-50%) scale(var(--s));
+            transform-origin: top center;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: calc(var(--u)*22);
+            width: calc(var(--u)*472);
+            height: calc(var(--u)*74);
+            border-radius: 999px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: calc(var(--u)*20);
+            letter-spacing: -.005em;
+            background: linear-gradient(180deg, #0c2663, #061a4a);
+            border: calc(var(--u)*3) solid #e2a92b;
+            box-shadow: 0 0 0 calc(var(--u)*3) #f6d98a66, 0 calc(var(--u)*-1) 0 #fff3 inset, 0 calc(var(--u)*10) calc(var(--u)*24) #071d5055;
+            transition: background .25s, color .25s, transform .3s var(--ease), border-color .25s;
+        }
+
+        .recruiters-section .rcr-cta svg {
+            width: calc(var(--u)*22);
+            height: calc(var(--u)*22);
+            flex: none;
+        }
+
+        .recruiters-section .rcr-cta:hover,
+        .recruiters-section .rcr-cta:focus-visible {
+            background: var(--yellow);
+            color: var(--navy);
+            border-color: #c98f10;
+            transform: translateX(-50%) translateY(-2px) scale(var(--s));
+        }
+
+        @media (max-width:760px) {
+            .recruiters-section .rcr-stage {
+                aspect-ratio: auto;
+                overflow: visible;
+                padding: 28px 16px 28px;
+                --u: 1px;
+            }
+
+            .recruiters-section .rcr-head,
+            .recruiters-section .rcr-cta {
+                position: static;
+                transform: none;
+            }
+
+            .recruiters-section .rcr-cta {
+                --s: 1;
+            }
+
+            .recruiters-section .rcr-head {
+                --u: 1px;
+                margin-top: 22px;
+            }
+
+            /* heading matches the Awards / Gallery mobile headings */
+            .recruiters-section .rcr-eyebrow {
+                font-size: 8px;
+                line-height: 14px;
+                font-weight: 600;
+                letter-spacing: .14em;
+            }
+
+            .recruiters-section .rcr-head h2 {
+                font-size: 34px;
+                line-height: 1.06;
+                font-weight: 600;
+                letter-spacing: -.05em;
+                margin-top: 14px;
+            }
+
+            .recruiters-section .rcr-head i {
+                width: 64px;
+                height: 5px;
+                margin-top: 18px;
+            }
+
+            /* arc scaled so the whole ring set (x 76-1596 of the 1672 scene) fits the screen width;
+         the SVGs may draw outside their cropped viewBox, but never below the arc's bottom edge */
+            .recruiters-section .rcr-arc {
+                --aw: calc((100cqw + 32px) * .85);
+                position: relative;
+                inset: auto;
+                aspect-ratio: 1290/610;
+                width: var(--aw);
+                margin: calc(var(--aw) * .1 + 6px) auto 0;
+                --u: calc(100cqw / 1290);
+            }
+
+            .recruiters-section .rcr-scene {
+                overflow: visible;
+                -webkit-clip-path: inset(-25% -30% 0 -30%);
+                clip-path: inset(-25% -30% 0 -30%);
+            }
+
+            /* button ~10% smaller than before (56px / 15px / 340px) */
+            .recruiters-section .rcr-cta {
+                --u: 1px;
+                display: flex;
+                width: 100%;
+                max-width: 306px;
+                height: 50px;
+                margin: 18px auto 0;
+                font-size: 13.5px;
+                gap: 11px;
+                border-width: 2px;
+            }
+
+            .recruiters-section .rcr-cta svg {
+                width: 16px;
+                height: 16px;
+            }
+
+            .recruiters-section .rcr-cta:hover,
+            .recruiters-section .rcr-cta:focus-visible {
+                transform: translateY(-2px);
+            }
+
+            .recruiters-section .rcr-logo {
+                padding: calc(var(--u)*(7 - var(--dh, 0))) calc(var(--u)*(12 - var(--dw, 0)));
+            }
+
+            .recruiters-section .rcr-logo::after {
+                content: "";
+                position: absolute;
+                inset: -6px;
+                border-radius: 999px;
+            }
+
+            .recruiters-section .rcr-hub .rcr-k,
+            .recruiters-section .rcr-hub .rcr-rule {
+                display: none;
+            }
+
+            .recruiters-section .rcr-hub .rcr-n {
+                font-size: calc(var(--u)*40);
+                line-height: calc(var(--u)*44);
+                height: calc(var(--u)*88);
+                margin-top: 0;
+            }
+
+            .recruiters-section .rcr-hub .rcr-n.rcr-long {
+                font-size: calc(var(--u)*30);
+            }
+
+            .recruiters-section .rcr-swap>.rcr-sw {
+                white-space: normal;
+                text-align: center;
+            }
+
+        }
+
+        @media (hover:none) {
+            .recruiters-section .rcr-cta:hover {
+                transform: translateX(-50%) scale(var(--s));
+            }
+
+        }
+
+        @media (hover:none) and (max-width:760px) {
+            .recruiters-section .rcr-cta:hover {
+                transform: none;
+            }
+
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            .recruiters-section .rcr-sw.rcr-out {
+                display: none;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <section class="recruiters-section" id="recruiters" aria-labelledby="recruiters-title">
+            <div class="rcr-stage" id="rcr-stage">
+                <div class="rcr-arc" id="rcr-arc">
+                    <svg class="rcr-scene" id="rcr-scene" viewBox="0 0 1672 941" preserveAspectRatio="none"
+                        aria-hidden="true" focusable="false">
+                        <defs>
+                            <linearGradient id="rcr-halo" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stop-color="#dfe6f4" />
+                                <stop offset="1" stop-color="#eef2f9" stop-opacity=".6" />
+                            </linearGradient>
+                            <linearGradient id="rcr-g5" x1="0" y1="1" x2="0" y2="0">
+                                <stop offset="0" stop-color="#17366f" />
+                                <stop offset="1" stop-color="#2c4e92" />
+                            </linearGradient>
+                            <linearGradient id="rcr-g4" x1="0" y1="1" x2="0" y2="0">
+                                <stop offset="0" stop-color="#112b63" />
+                                <stop offset="1" stop-color="#1d3f80" />
+                            </linearGradient>
+                            <linearGradient id="rcr-g3" x1="0" y1="1" x2="0" y2="0">
+                                <stop offset="0" stop-color="#0d2453" />
+                                <stop offset="1" stop-color="#173472" />
+                            </linearGradient>
+                            <linearGradient id="rcr-g2" x1="0" y1="1" x2="0" y2="0">
+                                <stop offset="0" stop-color="#0a1f4d" />
+                                <stop offset="1" stop-color="#112c63" />
+                            </linearGradient>
+                            <linearGradient id="rcr-hubg" x1="0" y1="1" x2="0" y2="0">
+                                <stop offset="0" stop-color="#061841" />
+                                <stop offset="1" stop-color="#0a2257" />
+                            </linearGradient>
+                            <linearGradient id="rcr-navyband" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0" stop-color="#143f86" />
+                                <stop offset="1" stop-color="#0a2152" />
+                            </linearGradient>
+                            <linearGradient id="rcr-navyband-r" x1="1" y1="0" x2="0" y2="0">
+                                <stop offset="0" stop-color="#143f86" />
+                                <stop offset="1" stop-color="#0a2152" />
+                            </linearGradient>
+                            <linearGradient id="rcr-floor" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stop-color="#fff" stop-opacity="0" />
+                                <stop offset=".35" stop-color="#e9eff9" stop-opacity=".85" />
+                                <stop offset="1" stop-color="#fff" stop-opacity="0" />
+                            </linearGradient>
+                        </defs>
+                        <g id="rcr-comp">
+                            <!-- Outer light navy halo: upper half-ellipse only (same cx=836, cy=770, rx=760, ry=690 as before),
+                   closed along its horizontal diameter at y=770 so nothing extends below it -->
+                            <path d="M76 770A760 690 0 0 1 1596 770Z" fill="url(#rcr-halo)" opacity=".75" />
+                            <!-- floor reflection + sweeping curves -->
+                            <path
+                                d="M-93 594L0 640C260 760 560 800 836 800C1110 800 1420 770 1672 670L1765 633V941H-93Z"
+                                fill="url(#rcr-floor)" opacity=".7" />
+                            <g id="rcr-bands"></g>
+                            <path class="rcr-hub-dome" d="M636 770A200 180 0 0 1 1036 770Z" fill="url(#rcr-hubg)"
+                                stroke="#f1b92e" stroke-width="3" />
+                            <g id="rcr-rings"></g>
+                        </g>
+                    </svg>
+                    <ul class="rcr-orbit" id="rcr-orbit" aria-label="Recruiter logos"></ul>
+                    <!-- Foreground layer: the blue and golden curved bands are drawn ABOVE the orbiting logos, so logos
+               slide behind them at the lower ends of their path. The clipPath trims logos that have sunk
+               below the bands (its outline is written by script.js and hides under the bands). -->
+                    <svg class="rcr-scene rcr-fore" id="rcr-fore" viewBox="0 0 1672 941" preserveAspectRatio="none"
+                        aria-hidden="true" focusable="false">
+                        <defs>
+                            <clipPath id="rcr-orbit-clip" clipPathUnits="objectBoundingBox">
+                                <path id="rcr-clip-path" d="" />
+                            </clipPath>
+                        </defs>
+                        <g id="rcr-fore-comp">
+                            <path d="M-93 533L0 598C140 692 340 768 600 820C340 800 130 770 0 738L-93 715Z"
+                                fill="url(#rcr-navyband)" />
+                            <path d="M-93 531L0 596C140 690 340 766 600 818" fill="none" stroke="#f0b52a"
+                                stroke-width="4" stroke-linecap="round" />
+                            <path d="M1765 600L1672 648C1530 722 1330 792 1075 826C1330 810 1540 780 1672 745L1765 720Z"
+                                fill="url(#rcr-navyband-r)" />
+                            <path d="M1765 592L1672 640C1530 716 1330 786 1075 822" fill="none" stroke="#f0b52a"
+                                stroke-width="4" stroke-linecap="round" />
+                        </g>
+                    </svg>
+                    <div class="rcr-hub" id="rcr-hub" aria-hidden="true">
+                        <p class="rcr-k rcr-swap" id="rcr-hub-k"><span class="rcr-sw">Featured recruiters</span></p>
+                        <p class="rcr-n rcr-swap" id="rcr-hub-name"><span class="rcr-sw">12 organisations</span></p>
+                        <div class="rcr-rule"></div>
+                    </div>
+                </div>
+                <div class="rcr-head">
+                    <p class="rcr-eyebrow">02 / RECRUITERS &amp; CAREER CONNECTIONS</p>
+                    <h2 id="recruiters-title">From campus.<span>Towards your career.</span></h2>
+                    <i></i>
+                </div>
+                <a class="rcr-cta" href="https://www.tmu.ac.in/tmu/corporate-resource-centre" target="_blank"
+                    rel="noopener">
+                    Meet the Corporate Resource Centre
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#ffd044" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 12h15M13 6l6 6-6 6" />
+                    </svg>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        /* ---------- Recruiters (orbital showcase) ----------
+           Self-contained: runs only when the section exists, keeps every name private to this closure. */
+        (function initRecruitersOrbit() {
+            const root = document.getElementById('recruiters');
+            if (!root || !root.querySelector('#rcr-orbit') || !root.querySelector('#rcr-scene')) return;
+            if (root.dataset.rcrInit) return;
+            root.dataset.rcrInit = '1';
+
+            const RM = matchMedia('(prefers-reduced-motion: reduce)');
+            const MOBILE = matchMedia('(max-width:760px)');
+            const $ = (id) => document.getElementById('rcr-' + id);
+
+            /* ---- Geometry (reference px, 1672x941). Centre of orbit, outer radii ---- */
+            const CX = 836, CY = 770, RX = 625, RY = 565;
+            const CARD_SCALE = .95; /* outer card container is 5% smaller; logo image size is unchanged */
+            const FS_MOBILE = 1.12, FS_MOBILE_OLD = 1.28; /* phone card scale: slightly smaller so neighbouring lanes keep a gap */
+            const arcPath = (p) => `M${CX - RX * p} ${CY}A${RX * p} ${RY * p} 0 0 1 ${CX + RX * p} ${CY}Z`;
+            const SECTORS = { tech: 'Tech & IT', fin: 'Finance & Consulting', con: 'Consumer & Retail', core: 'Engineering & Core' };
+            /* Orbit lanes. The page has five concentric rings, counted from the inside out: ring 1 = innermost (around the hub),
+               2 = empty, 3 = middle, 4 = empty (its dotted track stays visible), 5 = outermost.
+               Only rings 1, 3 and 5 carry recruiters: 3 on ring 1, 4 on ring 3, 5 on ring 5. dir: -1 = clockwise, +1 = anti-clockwise
+               (theta grows anti-clockwise). om = angular speed (rad/s). g = which dotted track is highlighted for the lane.
+               off = start angle of the lane's first slot. Lane order below: outermost, middle, innermost. */
+            const LANES = [
+                { rho: .97, dir: -1, om: Math.PI / 62, g: 3, off: Math.PI / 8 },        /* 5th ring (outermost): clockwise, 5 cards */
+                { rho: .675, dir: 1, om: Math.PI / 50, g: 1, off: Math.PI / 8 + Math.PI / 16 }, /* 3rd ring (middle): anti-clockwise, 4 cards */
+                { rho: .375, dir: -1, om: Math.PI / 44, g: 0, off: Math.PI / 8 - Math.PI / 16 } /* 1st ring (innermost): clockwise, 3 cards */
+            ];
+            /* [name, logo file, sector, lane, slot, width, height] - cards in a lane are evenly spaced (PI / card count apart);
+               lane/slot chosen so cards on neighbouring lanes can never touch */
+            const RECRUITERS = [
+                ['Yokohama', 'recruiter-09.webp', 'core', 0, 0, 152, 76], ['Lenskart', 'recruiter-07.webp', 'con', 0, 1, 134, 80],
+                ['Tata Consultancy Services', 'recruiter-02.webp', 'fin', 0, 2, 126, 68], ['Justdial', 'recruiter-06.webp', 'con', 0, 3, 144, 82],
+                ['Vivo', 'recruiter-11.webp', 'core', 0, 4, 140, 74],
+                ['ITC', 'recruiter-08.webp', 'con', 1, 0, 130, 80], ['Tech Mahindra', 'recruiter-05.webp', 'tech', 1, 1, 134, 76],
+                ['Infosys', 'recruiter-01.webp', 'tech', 1, 2, 132, 76], ['KENT', 'recruiter-10.webp', 'core', 1, 3, 134, 76],
+                ['ICICI Securities', 'recruiter-18.webp', 'fin', 2, 0, 154, 78], ['Wipro', 'recruiter-03.webp', 'tech', 2, 1, 140, 84],
+                ['HCL', 'recruiter-04.webp', 'tech', 2, 2, 120, 66]
+            ].map(([name, f, k, lane, slot, w, h]) => ({ name, src: 'assets/recruiters/' + f, tag: SECTORS[k], lane, slot, w, h }));
+            LANES.forEach((L, i) => { L.n = RECRUITERS.filter((r) => r.lane === i).length; });
+
+            /* Static rings: concentric navy bands + dotted gold tracks */
+            $('bands').innerHTML =
+                [[1, 'g5'], [.86, 'g4'], [.70, 'g3'], [.52, 'g2']].map(([p, g]) =>
+                    `<path d="${arcPath(p)}" fill="url(#rcr-${g})" stroke="#f1c04d" stroke-opacity=".38" stroke-width="1.2" vector-effect="non-scaling-stroke"/>`).join('');
+            const RING_P = [.46, .66, .84, .94];
+            $('rings').innerHTML = RING_P.map((p, i) =>
+                `<path class="rcr-ring" data-ring="${i + 1}" d="M${CX - RX * p} ${CY}A${RX * p} ${RY * p} 0 0 1 ${CX + RX * p} ${CY}"/>`).join('');
+            const ringEls = {};
+            root.querySelectorAll('.rcr-ring').forEach((el) => { ringEls[el.dataset.ring] = el; });
+
+            /* Layout: desktop uses the full reference frame, phones use a cropped frame around the arc */
+            const FRAME = () => MOBILE.matches ? { x0: 190, y0: 190, w: 1290, h: 610, s: FS_MOBILE } : { x0: 0, y0: 0, w: 1672, h: 941, s: 1 };
+            const comp = $('comp'), scene = $('scene'), fore = $('fore'), foreComp = $('fore-comp'), clipPathEl = $('clip-path'), hubEl = $('hub'), hubK = $('hub-k'), hubName = $('hub-name'), orbit = $('orbit'), stage = $('stage');
+            /* Composition scale (90%) and drop (5% of the frame height) about a fixed pivot; desktop only */
+            const PY = 530;
+            const T = () => MOBILE.matches ? { S: 1, dy: 0 } : { S: .9, dy: 941 * .05 };
+            const toStage = (x, y) => { const { S, dy } = T(); return [CX + (x - CX) * S, PY + (y - PY) * S + dy]; };
+            let F = FRAME();
+            /* Logos travel a little past both ends of the half-circle (D radians), below the horizon, where the bands and
+               the clip hide them. They re-enter from that hidden zone, so nothing needs to fade out or pop in. */
+            const D = .30, PERIOD = Math.PI + 2 * D;
+            /* Clip outline for the orbit (reference coordinates): everything above the lower edge of the two bands.
+               It runs ~3 units inside the band so no sliver of logo shows at the band edge. */
+            function clipD() {
+                const nx = (x, y) => { const [sx, sy] = toStage(x, y); return ((sx - F.x0) / F.w).toFixed(5) + ' ' + ((sy - F.y0) / F.h).toFixed(5); };
+                return [
+                    'M' + nx(-600, -600), 'L' + nx(2300, -600), 'L' + nx(2300, 717), 'L' + nx(1765, 717), 'L' + nx(1672, 742),
+                    'C' + nx(1540, 777) + ' ' + nx(1330, 807) + ' ' + nx(1075, 823),
+                    'C' + nx(1055, 819) + ' ' + nx(1040, 792) + ' ' + nx(1022, 770),
+                    'L' + nx(650, 770),
+                    'C' + nx(632, 792) + ' ' + nx(617, 819) + ' ' + nx(600, 817),
+                    'C' + nx(340, 797) + ' ' + nx(130, 767) + ' ' + nx(0, 735),
+                    'L' + nx(-93, 712), 'L' + nx(-600, 712), 'Z'
+                ].join(' ');
+            }
+            let ready = false;
+            let W = 1, H = 1; /* orbit box in CSS px, cached so the animation loop never reads layout */
+            let DPR = window.devicePixelRatio || 1;
+            /* Snap to a whole device pixel: a moving card never lands on a sub-pixel, so logos stay crisp and don't shimmer */
+            const snap = (v) => Math.round(v * DPR) / DPR;
+            function layout() {
+                F = FRAME();
+                DPR = window.devicePixelRatio || 1;
+                const r = orbit.getBoundingClientRect();
+                W = r.width || 1; H = r.height || 1;
+                scene.setAttribute('viewBox', `${F.x0} ${F.y0} ${F.w} ${F.h}`);
+                const { S, dy } = T();
+                comp.setAttribute('transform', MOBILE.matches ? '' : `translate(${CX} ${PY + dy}) scale(${S}) translate(${-CX} ${-PY})`);
+                fore.setAttribute('viewBox', `${F.x0} ${F.y0} ${F.w} ${F.h}`);
+                foreComp.setAttribute('transform', MOBILE.matches ? '' : `translate(${CX} ${PY + dy}) scale(${S}) translate(${-CX} ${-PY})`);
+                clipPathEl.setAttribute('d', clipD());
+                const [hx, hy] = toStage(CX, MOBILE.matches ? 668 : 648);
+                hubEl.style.left = ((hx - F.x0) / F.w * 100) + '%';
+                hubEl.style.top = ((hy - F.y0) / F.h * 100) + '%';
+                hubEl.style.transform = `translateX(-50%) scale(${S})`;
+                cards.forEach((c) => {
+                    const cw = c.w * F.s * S, ch = c.h * F.s * S; /* card size before the 5% reduction, in reference units */
+                    c.pw = cw * CARD_SCALE / F.w * W;               /* outer size in px (5% smaller) */
+                    c.ph = ch * CARD_SCALE / F.h * H;
+                    c.li.style.width = c.pw + 'px';
+                    c.li.style.height = c.ph + 'px';
+                    if (!MOBILE.matches) {
+                        /* padding shrinks by exactly the amount the card shrank per side -> logo image size unchanged */
+                        c.li.style.setProperty('--dw', (cw * (1 - CARD_SCALE) / 2).toFixed(4));
+                        c.li.style.setProperty('--dh', (ch * (1 - CARD_SCALE) / 2).toFixed(4));
+                    } else {
+                        /* phones: padding scales with the card, so the logo keeps its place inside it */
+                        const r = F.s * CARD_SCALE / FS_MOBILE_OLD;
+                        c.li.style.setProperty('--dw', (12 * (1 - r)).toFixed(4));
+                        c.li.style.setProperty('--dh', (7 * (1 - r)).toFixed(4));
+                    }
+                });
+                render(true);
+                if (!ready && W > 1 && H > 1) { ready = true; orbit.classList.add('rcr-ready'); } /* reveal only once positions exist */
+            }
+
+            /* Each card keeps its own elliptical radius (rho) and starts exactly at its reference position (theta) */
+            let activeEl = null, hovering = false, clearTimer = 0;
+            const cards = RECRUITERS.map((r) => {
+                const L = LANES[r.lane], rho = L.rho, g = L.g;
+                const li = document.createElement('li'); li.className = 'rcr-card';
+                li.innerHTML = `<button type="button" class="rcr-logo" aria-label="${r.name}, ${r.tag}"><img src="${r.src}" alt="${r.name}" width="180" height="90"><span class="rcr-ping" aria-hidden="true"></span></button>`;
+                const c = { ...r, li, rho, g, th0: L.off + r.slot * Math.PI / L.n, pw: 0, ph: 0 };
+                const b = li.querySelector('.rcr-logo'), on = () => activate(c, b);
+                b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') on(); });
+                b.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') deactivate(); });
+                b.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') on(); });
+                b.addEventListener('focus', on); b.addEventListener('blur', deactivate);
+                orbit.appendChild(li);
+                return c;
+            });
+
+            /* One phase per lane: cards in a lane keep their spacing, lanes turn in alternating directions */
+            const phase = LANES.map(() => 0);
+
+            /* Position = one pixel-snapped translate3d (top-left origin). No left/top, no percentage translate. */
+            function render(force) {
+                const dpr = window.devicePixelRatio || 1;
+                if (dpr !== DPR) DPR = dpr;
+                cards.forEach((c) => {
+                    const th = ((((c.th0 + phase[c.lane] + D) % PERIOD) + PERIOD) % PERIOD) - D;
+                    const [x, y] = toStage(CX + RX * c.rho * Math.cos(th), CY - RY * c.rho * Math.sin(th));
+                    const px = (x - F.x0) / F.w * W - c.pw / 2;
+                    const py = (y - F.y0) / F.h * H - c.ph / 2;
+                    c.li.style.transform = `translate3d(${snap(px)}px,${snap(py)}px,0)`;
+                });
+            }
+
+            /* Text swap (old and new share one grid cell, so layout never shifts) */
+            function swapText(el, text) {
+                const cur = el.querySelector('.rcr-sw:not(.rcr-out)');
+                if (cur && cur.dataset.t === text) return;
+                if (cur) { if (RM.matches) cur.remove(); else { cur.classList.add('rcr-out'); setTimeout(() => cur.remove(), 260); } }
+                const next = document.createElement('span');
+                next.className = 'rcr-sw' + (RM.matches ? '' : ' rcr-enter'); next.dataset.t = text;
+                text.split(' ').forEach((word, i, all) => {
+                    const w = document.createElement('span'); w.className = 'rcr-w'; w.style.setProperty('--i', i); w.textContent = word;
+                    next.appendChild(w); if (i < all.length - 1) next.appendChild(document.createTextNode(' '));
+                });
+                el.appendChild(next);
+            }
+            function hub(r) {
+                swapText(hubK, r ? 'Active recruiter' : 'Featured recruiters');
+                swapText(hubName, r ? r.name : `${RECRUITERS.length} organisations`);
+                hubName.classList.toggle('rcr-long', !!r && r.name.length > 14);
+            }
+
+            function activate(c, el) {
+                clearTimeout(clearTimer);
+                if (activeEl === el) return;
+                if (activeEl) activeEl.classList.remove('rcr-is-active');
+                Object.values(ringEls).forEach((p) => p.classList.remove('rcr-on'));
+                activeEl = el; el.classList.add('rcr-is-active', 'rcr-seen');
+                orbit.classList.add('rcr-has-active');
+                if (ringEls[c.g + 1]) ringEls[c.g + 1].classList.add('rcr-on');
+                hub(c);
+            }
+            function deactivate() {
+                clearTimeout(clearTimer);
+                clearTimer = setTimeout(() => {
+                    if (!activeEl) return;
+                    activeEl.classList.remove('rcr-is-active'); activeEl = null;
+                    Object.values(ringEls).forEach((p) => p.classList.remove('rcr-on'));
+                    orbit.classList.remove('rcr-has-active'); hub(null);
+                }, 90);
+            }
+            document.addEventListener('pointerdown', (e) => {
+                if (e.pointerType !== 'mouse' && activeEl && !e.target.closest('.rcr-logo')) deactivate();
+            });
+            /* Pause only while the mouse is over the concentric rings (or a logo), not over the rest of the section */
+            function overOrbit(e) {
+                if (e.target.closest && e.target.closest('.rcr-logo')) return true;
+                const r = scene.getBoundingClientRect(), { S, dy } = T();
+                const px = F.x0 + (e.clientX - r.left) / r.width * F.w, py = F.y0 + (e.clientY - r.top) / r.height * F.h;
+                const x = CX + (px - CX) / S, y = PY + (py - dy - PY) / S;
+                return y <= CY && Math.hypot((x - CX) / RX, (y - CY) / RY) <= 1;
+            }
+            stage.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') hovering = overOrbit(e); });
+            stage.addEventListener('pointerleave', () => { hovering = false; });
+
+            /* Orbit motion: each ring group sweeps at its own speed, alternating direction; paused on hover/focus/selection */
+            let inView = true;
+            if (window.IntersectionObserver) new IntersectionObserver((en) => { inView = en.some((x) => x.isIntersecting); }, { rootMargin: '120px' }).observe(stage);
+            let last = performance.now();
+            function tick(t) {
+                const dt = Math.min(.05, (t - last) / 1000); last = t;
+                if (ready && inView && !RM.matches && !hovering && !activeEl && !document.hidden) {
+                    LANES.forEach((L, i) => { phase[i] = (phase[i] + L.dir * L.om * dt) % PERIOD; });
+                    render();
+                }
+                requestAnimationFrame(tick);
+            }
+            MOBILE.addEventListener('change', layout);
+            if (window.ResizeObserver) new ResizeObserver(layout).observe(orbit); else addEventListener('resize', layout);
+            layout();
+            requestAnimationFrame(tick);
+
+        })();
+    </script>
+</body>
+
+</html>
