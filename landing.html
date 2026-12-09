@@ -466,6 +466,52 @@
             text-underline-offset: .45em;
         }
 
+        /* Falling-letter assembly for "Possibilities." (letters are split by script; reduced-motion users keep the plain word) */
+        .grad-text.is-split {
+            background: none;
+            white-space: nowrap;
+        }
+
+        .grad-text .fl {
+            display: inline-block;
+            opacity: 0;
+            transform-origin: 50% 100%;
+            will-change: transform;
+            backface-visibility: hidden;
+            background-image: linear-gradient(90deg, #7a1fa6, var(--magenta) 70%);
+            background-repeat: no-repeat;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: var(--magenta);
+        }
+
+        .grad-text .fl.is-done {
+            opacity: 1;
+            will-change: auto;
+        }
+
+        /* Headline lines 1 and 2: per-letter entrance (3D flip-up, horizontal blur-glide) */
+        .ln .lt {
+            display: inline-block;
+            opacity: 0;
+            will-change: transform, opacity, filter;
+            backface-visibility: hidden;
+        }
+
+        .ln .lt.is-done {
+            opacity: 1;
+            will-change: auto;
+        }
+
+        .accent>svg {
+            transition: opacity .7s ease;
+        }
+
+        .accent.fall-pending>svg {
+            opacity: 0;
+        }
+
         /* Accreditation trust indicator (moved here from the admission form) */
         .trust {
             display: flex;
@@ -750,66 +796,6 @@
             font-size: 1.05em;
         }
 
-        .float-awards {
-            left: -4%;
-            bottom: 3%;
-            display: flex;
-            align-items: center;
-            gap: .8em;
-            padding: .9em 1em .9em 1.1em;
-            border-radius: 1.7em;
-            box-shadow: 0 18px 38px #3b34b033;
-            transform: rotate(-4deg);
-            transition: transform .25s;
-        }
-
-        .float-awards:hover {
-            transform: rotate(-4deg) translateY(-3px);
-        }
-
-        .float-awards .tro {
-            width: 3.6em;
-            height: 3.6em;
-            flex-shrink: 0;
-        }
-
-        .float-awards .txt {
-            display: block;
-            line-height: 1.1;
-        }
-
-        .float-awards b {
-            display: block;
-            font-family: "Poppins", sans-serif;
-            font-size: 2.35em;
-            font-weight: 700;
-            letter-spacing: -.04em;
-        }
-
-        .float-awards small {
-            display: block;
-            margin-top: .15em;
-            font-size: 1.05em;
-            font-weight: 600;
-            white-space: nowrap;
-        }
-
-        .float-awards .go {
-            display: grid;
-            place-items: center;
-            width: 2.2em;
-            height: 2.2em;
-            border-radius: 50%;
-            color: #f08a00;
-            background: #fff1d6;
-            flex-shrink: 0;
-        }
-
-        .float-awards .go svg {
-            width: 55%;
-            height: 55%;
-        }
-
         .sparkle {
             position: absolute;
             z-index: 8;
@@ -837,12 +823,11 @@
             position: relative;
             z-index: 5;
             display: grid;
-            grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+            grid-template-columns: minmax(0, 1fr);
             gap: clamp(10px, 1.1vw, 20px);
         }
 
-        .stat-group,
-        .family-card {
+        .stat-group {
             border-radius: clamp(20px, 2vw, 34px);
             background: #ffffffeb;
             box-shadow: 0 16px 40px #3b34b01f;
@@ -889,60 +874,6 @@
             font-size: clamp(11.5px, .95vw, 17px);
             font-weight: 500;
             line-height: 1.2;
-        }
-
-        .family-card {
-            display: flex;
-            align-items: center;
-            gap: clamp(10px, 1vw, 18px);
-            padding: clamp(10px, 1vw, 18px) clamp(14px, 1.3vw, 24px);
-            color: var(--navy);
-            text-decoration: none;
-            transition: transform .2s, box-shadow .2s;
-        }
-
-        .family-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 20px 44px #3b34b030;
-        }
-
-        .family-card .smile {
-            flex-shrink: 0;
-            width: clamp(34px, 3.2vw, 56px);
-            height: clamp(34px, 3.2vw, 56px);
-        }
-
-        .family-card strong {
-            display: block;
-            font-size: clamp(14px, 1.2vw, 21px);
-            font-weight: 700;
-            line-height: 1.15;
-            letter-spacing: -.02em;
-        }
-
-        .family-card small {
-            display: block;
-            margin-top: 3px;
-            color: #4a557c;
-            font-size: clamp(10.5px, .8vw, 14px);
-            line-height: 1.3;
-        }
-
-        .family-card .pink {
-            display: grid;
-            place-items: center;
-            flex-shrink: 0;
-            margin-left: auto;
-            width: clamp(32px, 2.8vw, 48px);
-            height: clamp(32px, 2.8vw, 48px);
-            border-radius: 50%;
-            color: #fff;
-            background: linear-gradient(140deg, #ff5f92, #e8176a);
-        }
-
-        .family-card .pink svg {
-            width: 46%;
-            height: 46%;
         }
 
         /* ------------------------------------------------------- Registration card */
@@ -1388,15 +1319,13 @@
             overflow: hidden;
         }
 
-        .student-video-dialog,
-        .award-dialog {
+        .student-video-dialog {
             border: 0;
             color: #fff;
             box-shadow: 0 30px 100px #0006;
         }
 
-        .student-video-dialog::backdrop,
-        .award-dialog::backdrop {
+        .student-video-dialog::backdrop {
             background: #041439c9;
             backdrop-filter: blur(7px);
         }
@@ -1410,8 +1339,7 @@
             background: #091c3b;
         }
 
-        .video-dialog-header,
-        .award-heading {
+        .video-dialog-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -1419,8 +1347,7 @@
             margin-bottom: 13px;
         }
 
-        .video-dialog-header p,
-        .award-heading p {
+        .video-dialog-header p {
             margin: 0 0 5px;
             color: var(--gold);
             font-size: 10px;
@@ -1428,16 +1355,14 @@
             text-transform: uppercase;
         }
 
-        .video-dialog-header h2,
-        .award-heading h2 {
+        .video-dialog-header h2 {
             margin: 0;
             font-size: clamp(18px, 4.5vw, 24px);
             font-weight: 600;
             letter-spacing: -.03em;
         }
 
-        .video-close,
-        .award-close {
+        .video-close {
             display: grid;
             place-items: center;
             flex-shrink: 0;
@@ -1451,8 +1376,7 @@
             font-size: 24px;
         }
 
-        .video-close:hover,
-        .award-close:hover {
+        .video-close:hover {
             background: #ffffff21;
         }
 
@@ -1470,57 +1394,6 @@
             color: #d1dbeb;
             font-size: 12px;
             line-height: 1.5;
-        }
-
-        .award-dialog {
-            width: min(760px, calc(100% - 28px));
-            max-height: calc(100svh - 28px);
-            padding: 22px;
-            border-radius: 20px;
-            background: #0c1f52;
-        }
-
-        .award-figure {
-            margin: 0;
-        }
-
-        .award-figure img {
-            display: block;
-            width: 100%;
-            height: min(56svh, 460px);
-            object-fit: contain;
-            border-radius: 12px;
-            background: #fff;
-        }
-
-        .award-figure figcaption {
-            margin: 12px 0 0;
-            color: #cfd9ef;
-            font-size: 14px;
-        }
-
-        .award-controls {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 24px;
-            margin-top: 16px;
-        }
-
-        .award-controls button {
-            width: 44px;
-            height: 40px;
-            border: 1px solid #ffffff3d;
-            border-radius: 10px;
-            color: #fff;
-            background: #ffffff10;
-            font-size: 20px;
-        }
-
-        .award-controls span {
-            font-size: 12px;
-            letter-spacing: .1em;
-            color: #b9c6e4;
         }
 
         /* --------------------------------------------------------------- Responsive */
@@ -1669,12 +1542,6 @@
                 height: 7em;
             }
 
-            .float-awards {
-                left: -8%;
-                bottom: 2%;
-                padding: .7em .8em .7em .9em;
-            }
-
             .sparkle.s1 {
                 left: auto;
                 right: -9%;
@@ -1702,28 +1569,6 @@
             .stat .ic {
                 width: 34px;
                 height: 34px;
-            }
-
-            .family-card {
-                padding: 14px 16px;
-            }
-
-            .family-card .smile {
-                width: 42px;
-                height: 42px;
-            }
-
-            .family-card strong {
-                font-size: 16px;
-            }
-
-            .family-card small {
-                font-size: 12.5px;
-            }
-
-            .family-card .pink {
-                width: 38px;
-                height: 38px;
             }
 
             .form-wrap {
@@ -1841,12 +1686,6 @@
             }
         }
 
-        @media (min-width: 720px) and (max-width: 1179px) {
-            .stats {
-                grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
-            }
-        }
-
         @media (min-width: 1180px) and (max-height: 760px) {
             .field {
                 height: 36px;
@@ -1890,6 +1729,210 @@
             to {
                 opacity: 1;
                 transform: none;
+            }
+        }
+        /* ------------------------------------------------ Navbar links position */
+        @media (min-width: 900px) {
+            .site-nav {
+                margin-right: calc(24vw - var(--pad));
+            }
+        }
+
+        /* ------------------------------------------------------- Dropdown fields */
+        select.field,
+        .phone-prefix select {
+            appearance: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+            text-overflow: ellipsis;
+            background-repeat: no-repeat;
+            background-size: 11px 8px;
+        }
+
+        select.field,
+        select.field:focus {
+            padding-right: 30px;
+            background-repeat: no-repeat;
+            background-size: 11px 8px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%235d6784' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E");
+            background-position: right 12px center;
+        }
+
+        select.field {
+            border-color: #e0e5f2;
+            transition: border-color .2s, box-shadow .2s, background-color .2s, background-position .2s;
+        }
+
+        select.field:hover {
+            border-color: #aab6da;
+            background-color: #f5f7fd;
+        }
+
+        select.field:focus,
+        select.field.is-open {
+            border-color: #4a62b0;
+            background-color: #fff;
+            box-shadow: 0 0 0 3px #4a62b033;
+        }
+
+        select.field:focus-visible {
+            outline: 2px solid transparent;
+        }
+
+        select.field.is-open {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%230b1f5c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 6.5 6 2l4.5 4.5'/%3E%3C/svg%3E");
+        }
+
+        .phone-prefix select {
+            padding: 0 14px 0 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%235d6784' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E");
+            background-position: right center;
+        }
+
+        .phone-prefix select.is-open {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%230b1f5c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 6.5 6 2l4.5 4.5'/%3E%3C/svg%3E");
+        }
+
+        select option {
+            color: #1c2d58;
+            background: #fff;
+        }
+
+        .dd-menu {
+            position: fixed;
+            z-index: 1000;
+            margin: 0;
+            padding: 6px;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            list-style: none;
+            border: 1px solid #dfe4f3;
+            border-radius: 13px;
+            background: #fff;
+            box-shadow: 0 18px 40px #0b1f5c2e, 0 3px 10px #0b1f5c14;
+            color: #1c2d58;
+            font-size: 14.5px;
+            opacity: 0;
+            transform: translateY(-6px) scale(.98);
+            transform-origin: top;
+            transition: opacity .18s ease, transform .18s ease;
+        }
+
+        .dd-menu.is-above {
+            transform: translateY(6px) scale(.98);
+            transform-origin: bottom;
+        }
+
+        .dd-menu.is-shown {
+            opacity: 1;
+            transform: none;
+        }
+
+        .dd-menu li {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 11px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color .15s, padding .15s;
+        }
+
+        .dd-menu li.is-active {
+            padding-left: 15px;
+            background: #eef1f9;
+        }
+
+        .dd-menu li[aria-selected="true"] {
+            color: var(--navy);
+            background: #e1e8f6;
+            font-weight: 700;
+        }
+
+        .dd-menu li[aria-selected="true"]::after {
+            content: "✓";
+            color: #8a5d00;
+        }
+
+        /* ------------------------------------------- Mobile number + OTP, one line */
+        .admission-form {
+            container-type: inline-size;
+        }
+
+        .field-row.phone-otp {
+            grid-template-columns: minmax(0, 1fr) 29%;
+        }
+
+        .phone-group {
+            display: grid;
+            grid-template-columns: 64px minmax(0, 1fr);
+            min-width: 0;
+        }
+
+        .phone-group .phone-prefix {
+            border-radius: 11px 0 0 11px;
+            border-right-color: #cdd5e8;
+        }
+
+        .phone-group .field-shell>.field {
+            padding-left: 34px;
+            padding-right: 6px;
+            border-radius: 0 11px 11px 0;
+        }
+
+        .phone-group .field-shell>svg {
+            left: 10px;
+        }
+
+        .phone-otp .otp-shell>.field {
+            padding-left: 36px;
+            padding-right: 8px;
+        }
+
+        .phone-otp .otp-shell>svg {
+            left: 11px;
+        }
+
+        @container (max-width: 400px) {
+            .phone-group {
+                grid-template-columns: 54px minmax(0, 1fr);
+            }
+
+            .phone-group .phone-prefix {
+                padding-inline: 7px;
+            }
+
+            .field-row.phone-otp {
+                grid-template-columns: minmax(0, 1fr) 24%;
+            }
+
+            .phone-group .field-shell>svg,
+            .phone-otp .otp-shell>svg {
+                display: none;
+            }
+
+            .phone-group .field-shell>.field,
+            .phone-otp .otp-shell>.field {
+                padding-inline: 9px;
+            }
+
+            .field-row select.field {
+                padding-left: 9px;
+                padding-right: 22px;
+                background-position: right 8px center;
+                background-size: 9px 7px;
+            }
+
+            @media (hover: hover) and (pointer: fine) {
+                .field-row select.field {
+                    font-size: 13px;
+                }
+            }
+        }
+
+        @container (max-width: 284px) {
+            .field-row.phone-otp {
+                grid-template-columns: minmax(0, 1fr);
             }
         }
     </style>
@@ -1937,12 +1980,6 @@
                 <path d="M14 34v13c0 4 8 9 18 9s18-5 18-9V34L32 44z" fill="#14367d" />
                 <path d="M58 28v18" stroke="#0b1f5c" stroke-width="3" stroke-linecap="round" />
                 <circle cx="58" cy="48" r="3.5" fill="#ffc934" />
-            </symbol>
-
-            <symbol id="i-smile" viewBox="0 0 64 64">
-                <circle cx="32" cy="32" r="30" fill="url(#g-gold)" />
-                <path d="M21 25v5m22-5v5M19 38q13 15 26 0" fill="none" stroke="#0b1f5c" stroke-width="3.6"
-                    stroke-linecap="round" />
             </symbol>
 
             <symbol id="i-star" viewBox="0 0 24 24">
@@ -2012,7 +2049,7 @@
                     <p class="badge"><svg viewBox="0 0 24 24" aria-hidden="true" style="color:#ffc934">
                             <use href="#i-star" />
                         </svg>A new chapter starts here · 2027–2028</p>
-                    <h1 id="hero-title">Your Future.<br>Full of <span class="accent"><span
+                    <h1 id="hero-title"><span class="ln ln1">Your Future.</span><br><span class="ln ln2">Full of</span><br><span class="accent"><span
                                 class="grad-text">Possibilities.</span><svg viewBox="0 0 400 20"
                                 preserveAspectRatio="none" aria-hidden="true">
                                 <path d="M4 14Q200 -4 396 8" />
@@ -2116,17 +2153,6 @@
                                     <use href="#i-cap" />
                                 </svg><span>Academic<br>Excellence</span></div>
                         </div>
-
-                        <button type="button" class="float float-awards" aria-haspopup="dialog"
-                            aria-controls="award-dialog" aria-label="100+ awards and recognitions. View awards">
-                            <svg class="tro" viewBox="0 0 64 64" aria-hidden="true">
-                                <use href="#i-trophy" />
-                            </svg>
-                            <span class="txt"><b>100+</b><small>Awards &amp; Recognitions</small></span>
-                            <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24">
-                                    <use href="#i-arrow" />
-                                </svg></span>
-                        </button>
                     </div>
                 </div>
 
@@ -2148,16 +2174,6 @@
                             <div><b>500+</b><span>Scholarships</span></div>
                         </li>
                     </ul>
-                    <a class="family-card" href="#apply" data-apply-mode="register">
-                        <svg class="smile" viewBox="0 0 64 64" aria-hidden="true">
-                            <use href="#i-smile" />
-                        </svg>
-                        <span><strong>Be a part of TMU Family!</strong><small>Together towards a brighter
-                                tomorrow.</small></span>
-                        <span class="pink" aria-hidden="true"><svg viewBox="0 0 24 24">
-                                <use href="#i-arrow" />
-                            </svg></span>
-                    </a>
                 </div>
             </section>
 
@@ -2202,7 +2218,8 @@
                                 <input class="field" type="email" name="email" autocomplete="email"
                                     placeholder="Email address *" aria-label="Enter email address" required>
                             </div>
-                            <div class="field-row register-only">
+                            <div class="field-row phone-otp register-only">
+                                <div class="phone-group">
                                 <label class="field phone-prefix" aria-label="Country code">
                                     <select name="country-code" aria-label="Country code">
                                         <option>+91</option>
@@ -2219,19 +2236,20 @@
                                     <input class="field" type="tel" name="phone" autocomplete="tel-national"
                                         placeholder="Mobile number *" aria-label="Enter mobile number" required>
                                 </div>
+                                </div>
+                                <div class="field-shell otp-shell">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <rect x="5" y="10" width="14" height="11" rx="3" />
+                                    <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2" />
+                                </svg>
+                                <input class="field" name="otp" inputmode="numeric" placeholder="OTP"
+                                    aria-label="OTP">
+                            </div>
                             </div>
                             <div class="field-row login-only" hidden>
                                 <input class="field" type="tel" name="login-phone" placeholder="Enter Mobile Number *"
                                     aria-label="Enter mobile number">
                                 <button class="field" type="button" id="send-otp">Send OTP</button>
-                            </div>
-                            <div class="field-shell">
-                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                                    <rect x="5" y="10" width="14" height="11" rx="3" />
-                                    <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2" />
-                                </svg>
-                                <input class="field" name="otp" inputmode="numeric" placeholder="Enter OTP"
-                                    aria-label="Enter OTP">
                             </div>
                             <div class="field-row equal register-only">
                                 <select class="field" name="state" aria-label="Select state" required>
@@ -2325,22 +2343,126 @@
         <p class="video-playback-message" role="status" hidden></p>
     </dialog>
 
-    <dialog class="award-dialog" id="award-dialog" aria-labelledby="award-title">
-        <div class="award-heading">
-            <div>
-                <p>Recognised excellence</p>
-                <h2 id="award-title">Awards &amp; Recognitions</h2>
-            </div><button type="button" class="award-close" aria-label="Close awards">×</button>
-        </div>
-        <figure class="award-figure"><img id="award-image" src="assets/awards/qs-ranking.jpg" alt="">
-            <figcaption id="award-caption"></figcaption>
-        </figure>
-        <div class="award-controls"><button type="button" id="award-prev" aria-label="Previous award">←</button><span
-                id="award-count" role="status">01 / 05</span><button type="button" id="award-next"
-                aria-label="Next award">→</button></div>
-    </dialog>
-
     <script>
+        /* ------------------------- Hero headline: "Possibilities." falls from above and assembles */
+        (() => {
+            const word = document.querySelector('.grad-text');
+            if (!word || !word.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const accent = word.parentElement;
+            const text = word.textContent;
+            word.textContent = '';
+            const sr = document.createElement('span');
+            sr.className = 'sr-only';
+            sr.textContent = text;
+            word.appendChild(sr);
+            const letters = [...text].map((ch) => {
+                const s = document.createElement('span');
+                s.className = 'fl';
+                s.setAttribute('aria-hidden', 'true');
+                s.textContent = ch;
+                word.appendChild(s);
+                return s;
+            });
+            word.classList.add('is-split');
+            accent.classList.add('fall-pending');
+
+            const run = () => {
+                const W = word.offsetWidth;
+                let remaining = letters.length;
+                const rnd = (a, b) => a + Math.random() * (b - a);
+                letters.forEach((el, i) => {
+                    /* keep the continuous gradient across the whole word */
+                    el.style.backgroundSize = W + 'px 100%';
+                    el.style.backgroundPosition = (-el.offsetLeft) + 'px 0';
+                    const r = el.getBoundingClientRect();
+                    const D = Math.min(Math.max(r.bottom + 80, 240), 900) * rnd(.85, 1.15);
+                    const dir = Math.random() < .5 ? -1 : 1;
+                    const rot = dir * rnd(8, 20);
+                    const h1 = r.height * rnd(.26, .36);
+                    const h2 = h1 * .3;
+                    const tf = Math.sqrt(D) * 25;      /* fall time */
+                    const ts = tf + 70;                /* squash at impact */
+                    const tp1 = ts + 150;              /* first bounce peak */
+                    const tl1 = tp1 + 140;             /* second landing */
+                    const tp2 = tl1 + 85;              /* small rebound peak */
+                    const tl2 = tp2 + 85;              /* final touch-down */
+                    const end = tl2 + 130;
+                    const accel = 'cubic-bezier(.5,0,.9,.55)';
+                    const decel = 'cubic-bezier(.2,.7,.4,1)';
+                    const k = (t, tr, easing) => ({ offset: t / end, opacity: 1, transform: tr, easing });
+                    const frames = [
+                        k(0, `translateY(${-D}px) rotate(${rot}deg) scale(.94,1.08)`, accel),
+                        k(tf, `translateY(0) rotate(${rot * .12}deg) scale(.96,1.06)`, decel),
+                        k(ts, `translateY(0) rotate(${-rot * .1}deg) scale(1.18,.78)`, decel),
+                        k(tp1, `translateY(${-h1}px) rotate(${rot * .18}deg) scale(.97,1.04)`, accel),
+                        k(tl1, `translateY(0) rotate(${-rot * .05}deg) scale(1.07,.92)`, decel),
+                        k(tp2, `translateY(${-h2}px) rotate(${rot * .04}deg) scale(.99,1.01)`, accel),
+                        k(tl2, 'translateY(0) rotate(0deg) scale(1.02,.98)', 'ease-out'),
+                        k(end, 'translateY(0) rotate(0deg) scale(1,1)')
+                    ];
+                    const anim = el.animate(frames, { duration: end, delay: 1650 + i * 85 + rnd(0, 40), fill: 'both' });
+                    anim.onfinish = () => {
+                        el.classList.add('is-done');
+                        anim.cancel();
+                        if (--remaining === 0) accent.classList.remove('fall-pending');
+                    };
+                });
+            };
+
+            Promise.race([document.fonts && document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]).then(run);
+        })();
+
+        /* ------------- Hero headline lines 1 & 2: per-letter entrances, choreographed before line 3 ------------- */
+        (() => {
+            const lines = [...document.querySelectorAll('#hero-title .ln')];
+            if (!lines.length || !lines[0].animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const split = (el) => {
+                const text = el.textContent;
+                el.textContent = '';
+                const sr = document.createElement('span');
+                sr.className = 'sr-only';
+                sr.textContent = text;
+                el.appendChild(sr);
+                const out = [];
+                text.split(' ').forEach((w, wi) => {
+                    if (wi) el.appendChild(document.createTextNode(' '));
+                    const ws = document.createElement('span');
+                    ws.style.whiteSpace = 'nowrap';
+                    ws.setAttribute('aria-hidden', 'true');
+                    [...w].forEach((ch) => {
+                        const s = document.createElement('span');
+                        s.className = 'lt';
+                        s.textContent = ch;
+                        ws.appendChild(s);
+                        out.push(s);
+                    });
+                    el.appendChild(ws);
+                });
+                return out;
+            };
+            const [a, b] = lines.map(split);
+            const play = (letters, start, gap, dur, frames) => letters.forEach((el, i) => {
+                const anim = el.animate(frames, { duration: dur, delay: start + i * gap, fill: 'both' });
+                anim.onfinish = () => { el.classList.add('is-done'); anim.cancel(); };
+            });
+            const ease = 'cubic-bezier(.2,.7,.2,1)';
+            const run = () => {
+                /* Line 1: dimensional flip-up with blur, left to right */
+                play(a, 250, 60, 850, [
+                    { offset: 0, opacity: 0, transform: 'perspective(600px) translateY(.55em) rotateX(-85deg) scale(.9)', filter: 'blur(7px)', easing: ease },
+                    { offset: .65, opacity: 1, transform: 'perspective(600px) translateY(-.04em) rotateX(9deg) scale(1)', filter: 'blur(0px)', easing: 'ease-out' },
+                    { offset: 1, opacity: 1, transform: 'perspective(600px) translateY(0) rotateX(0deg) scale(1)', filter: 'blur(0px)' }
+                ]);
+                /* Line 2: skewed horizontal glide-in with blur, sweeping in from the right */
+                play(b, 1000, 70, 800, [
+                    { offset: 0, opacity: 0, transform: 'translateX(1.1em) skewX(-24deg)', filter: 'blur(8px)', easing: ease },
+                    { offset: .72, opacity: 1, transform: 'translateX(-.05em) skewX(3deg)', filter: 'blur(0px)', easing: 'ease-out' },
+                    { offset: 1, opacity: 1, transform: 'translateX(0) skewX(0deg)', filter: 'blur(0px)' }
+                ]);
+            };
+            Promise.race([document.fonts && document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]).then(run);
+        })();
+
         /* ---------------------------------------------------------- Mobile navigation */
         (() => {
             const header = document.querySelector('#site-header');
@@ -2490,48 +2612,6 @@
             });
         }
 
-        /* ----------------------------------------------------- Awards & recognitions */
-        (() => {
-            const dialog = document.querySelector('#award-dialog');
-            const opener = document.querySelector('.float-awards');
-            if (!dialog || !opener) return;
-            const awards = [
-                { srcs: ['assets/awards/the-ranking.webp', 'assets/awards/the-ranking.jpeg'], alt: 'TMU in THE World University Rankings 2027', caption: 'THE World University Rankings 2027' },
-                { srcs: ['assets/awards/qs-ranking.jpg'], alt: 'TMU in QS Asia University Rankings 2027', caption: 'QS Asia University Rankings 2027' },
-                { srcs: ['assets/awards/institution-of-happiness.png'], alt: 'TMU QS I-GAUGE Institution of Happiness Award 2025-26', caption: 'IOH Certified · 2025–26 · QS I-GAUGE' },
-                { srcs: ['assets/awards/naac-accreditation.jpg'], alt: 'TMU awarded NAAC A grade accreditation', caption: 'NAAC A Grade accreditation' },
-                { srcs: ['assets/awards/nirf-ranking.jpg'], alt: 'TMU in NIRF Engineering Rankings 2025', caption: 'NIRF Engineering Rankings 2025' }
-            ];
-            const img = dialog.querySelector('#award-image');
-            const caption = dialog.querySelector('#award-caption');
-            const counter = dialog.querySelector('#award-count');
-            let i = 0;
-
-            function show(n) {
-                i = (n + awards.length) % awards.length;
-                const award = awards[i];
-                let attempt = 0;
-                img.onerror = () => { attempt += 1; if (attempt < award.srcs.length) img.src = award.srcs[attempt]; };
-                img.src = award.srcs[0];
-                img.alt = award.alt;
-                caption.textContent = award.caption;
-                counter.textContent = `${String(i + 1).padStart(2, '0')} / ${String(awards.length).padStart(2, '0')}`;
-            }
-
-            opener.addEventListener('click', () => { show(0); dialog.showModal(); document.body.classList.add('dialog-open'); });
-            dialog.querySelector('.award-close').addEventListener('click', () => dialog.close());
-            dialog.querySelector('#award-prev').addEventListener('click', () => show(i - 1));
-            dialog.querySelector('#award-next').addEventListener('click', () => show(i + 1));
-            dialog.addEventListener('keydown', (e) => {
-                if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); show(i + (e.key === 'ArrowLeft' ? -1 : 1)); }
-            });
-            dialog.addEventListener('click', (event) => {
-                const b = dialog.getBoundingClientRect();
-                if (event.target === dialog && (event.clientX < b.left || event.clientX > b.right || event.clientY < b.top || event.clientY > b.bottom)) dialog.close();
-            });
-            dialog.addEventListener('close', () => { document.body.classList.remove('dialog-open'); opener.focus({ preventScroll: true }); });
-        })();
-
         /* ------------------------------------------- Registration / login (unchanged) */
         const modeButtons = document.querySelectorAll('[data-mode]');
         const registerFields = document.querySelectorAll('.register-only');
@@ -2561,6 +2641,10 @@
                 field.hidden = isRegister;
                 field.querySelectorAll('input').forEach((input) => { input.required = !isRegister; });
             });
+            const otpShell = form.querySelector('.otp-shell');
+            if (isRegister) form.querySelector('.phone-otp').append(otpShell);
+            else form.querySelector('.field-row.login-only').after(otpShell);
+            otpShell.querySelector('input').required = false;
             submitButton.querySelector('.submit-label').textContent = isRegister ? 'Create my account' : 'Login to my account';
             message.textContent = '';
         }
@@ -2621,6 +2705,128 @@
             const mode = link.dataset.applyMode;
             returnToApplication(mode, mode === 'login' ? '[name="email"]' : '[name="name"]');
         }));
+    </script>
+    <script>
+        /* Animated dropdown menu for mouse and keyboard. The native <select> keeps the value,
+           validation and events; touch devices keep their own system picker. */
+        (() => {
+            if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+            let open = null;
+
+            function close() {
+                if (!open) return;
+                const { select, menu } = open;
+                open = null;
+                select.classList.remove('is-open');
+                select.setAttribute('aria-expanded', 'false');
+                select.removeAttribute('aria-activedescendant');
+                menu.classList.remove('is-shown');
+                menu.style.pointerEvents = 'none';
+                menu.removeAttribute('id');
+                window.setTimeout(() => menu.remove(), 190);
+            }
+
+            function place() {
+                const { select, menu } = open;
+                const box = (select.closest('.phone-prefix') || select).getBoundingClientRect();
+                const below = window.innerHeight - box.bottom - 14;
+                const above = box.top - 14;
+                const up = below < Math.min(menu.scrollHeight, 220) && above > below;
+                const width = Math.max(box.width, 110);
+                menu.classList.toggle('is-above', up);
+                menu.style.width = width + 'px';
+                menu.style.left = Math.max(8, Math.min(box.left, document.documentElement.clientWidth - width - 8)) + 'px';
+                menu.style.maxHeight = Math.max(80, Math.min(280, up ? above : below)) + 'px';
+                menu.style.top = up ? 'auto' : box.bottom + 6 + 'px';
+                menu.style.bottom = up ? window.innerHeight - box.top + 6 + 'px' : 'auto';
+            }
+
+            function activate(index) {
+                const { select, menu } = open;
+                open.index = Math.max(0, Math.min(index, menu.children.length - 1));
+                [...menu.children].forEach((item, i) => item.classList.toggle('is-active', i === open.index));
+                const item = menu.children[open.index];
+                select.setAttribute('aria-activedescendant', item.id);
+                item.scrollIntoView({ block: 'nearest' });
+            }
+
+            function choose(index) {
+                const { select } = open;
+                const changed = select.selectedIndex !== index;
+                select.selectedIndex = index;
+                close();
+                if (!changed) return;
+                select.dispatchEvent(new Event('input', { bubbles: true }));
+                select.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+
+            function show(select) {
+                close();
+                const menu = document.createElement('ul');
+                menu.className = 'dd-menu';
+                menu.id = 'dd-menu';
+                menu.setAttribute('role', 'listbox');
+                [...select.options].forEach((option, i) => {
+                    const item = document.createElement('li');
+                    item.id = 'dd-option-' + i;
+                    item.setAttribute('role', 'option');
+                    item.setAttribute('aria-selected', String(i === select.selectedIndex));
+                    item.textContent = option.text;
+                    item.addEventListener('pointermove', () => { if (open && open.index !== i) activate(i); });
+                    item.addEventListener('click', () => { if (open) choose(i); });
+                    menu.append(item);
+                });
+                menu.addEventListener('mousedown', (event) => event.preventDefault());
+                document.body.append(menu);
+                open = { select, menu, index: 0 };
+                select.classList.add('is-open');
+                select.setAttribute('aria-expanded', 'true');
+                select.setAttribute('aria-controls', 'dd-menu');
+                place();
+                activate(select.selectedIndex);
+                void menu.offsetHeight;
+                menu.classList.add('is-shown');
+            }
+
+            document.querySelectorAll('#admission-form select').forEach((select) => {
+                const target = select.closest('.phone-prefix') || select;
+                target.addEventListener('mousedown', (event) => {
+                    if (event.button !== 0) return;
+                    event.preventDefault();
+                    select.focus();
+                    if (open && open.select === select) close(); else show(select);
+                });
+                target.addEventListener('click', (event) => event.preventDefault());
+                select.addEventListener('blur', close);
+                select.addEventListener('keydown', (event) => {
+                    const key = event.key;
+                    const isOpen = open && open.select === select;
+                    if (!isOpen) {
+                        if (['Enter', ' ', 'ArrowDown', 'ArrowUp'].includes(key)) { event.preventDefault(); show(select); }
+                        return;
+                    }
+                    if (key === 'Tab') { close(); return; }
+                    event.preventDefault();
+                    if (key === 'Escape') close();
+                    else if (key === 'Enter' || key === ' ') choose(open.index);
+                    else if (key === 'ArrowDown') activate(open.index + 1);
+                    else if (key === 'ArrowUp') activate(open.index - 1);
+                    else if (key === 'Home') activate(0);
+                    else if (key === 'End') activate(select.options.length - 1);
+                    else if (key.length === 1) {
+                        const all = [...select.options];
+                        const found = all.map((_, i) => (open.index + 1 + i) % all.length)
+                            .find((i) => all[i].text.toLowerCase().startsWith(key.toLowerCase()));
+                        if (found !== undefined) activate(found);
+                    }
+                });
+            });
+
+            window.addEventListener('resize', close);
+            window.addEventListener('scroll', (event) => {
+                if (open && event.target !== open.menu) place();
+            }, true);
+        })();
     </script>
 </body>
 
