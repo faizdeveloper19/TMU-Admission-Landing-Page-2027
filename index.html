@@ -20,261 +20,315 @@
 </head>
 
 <body>
-  <header class="site-header">
-    <a class="header-brand" href="#" aria-label="Teerthanker Mahaveer University home"><img src="assets/tmu-logo.webp"
-        alt="Teerthanker Mahaveer University, accredited with NAAC A Grade" width="601" height="216"></a>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+      <defs>
+          <linearGradient id="hdr-gold" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="#ffe9a8" />
+              <stop offset=".55" stop-color="#ffc83a" />
+              <stop offset="1" stop-color="#f5a800" />
+          </linearGradient>
+          <symbol id="i-arrow" viewBox="0 0 24 24">
+              <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4"
+                  stroke-linecap="round" stroke-linejoin="round" />
+          </symbol>
+          <symbol id="i-ne" viewBox="0 0 24 24">
+              <path d="M6 18 18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+          </symbol>
+      </defs>
+  </svg>
+  <header class="site-header" id="site-header">
+      <svg class="header-bg" viewBox="0 0 1440 128" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path fill="url(#hdr-gold)"
+              d="M0 0H1338C1318 36 1286 72 1226 98C1146 132 1010 124 860 124C600 126 300 122 0 128Z" />
+          <path fill="#0b1f5c"
+              d="M0 0H1290C1266 30 1240 56 1190 80C1120 106 1000 106 860 108C600 112 300 110 0 122Z" />
+      </svg>
+      <div class="header-inner">
+          <a class="header-brand" href="#" aria-label="Teerthanker Mahaveer University home"><img
+                  src="assets/tmu-logo.webp" alt="Teerthanker Mahaveer University, accredited with NAAC A Grade"
+                  width="601" height="216"></a>
+      </div>
   </header>
   <main>
-    <div class="admission-page">
-      <section class="story-panel" aria-labelledby="hero-title">
-        <div class="hero-intro">
-          <p class="hero-eyebrow"><span></span> A new chapter starts here · 2027–2028</p>
-          <h1 id="hero-title">Your future.<br>Full of <span class="headline-accent">possibility.<svg
-                viewBox="0 0 410 16" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M4 11 Q200 -4 405 9" />
-              </svg></span><span class="headline-spark" aria-hidden="true">✳</span></h1>
-          <p class="hero-description">Find your passion, meet your people, and make your next<br class="desktop-break">
-            big move at Teerthanker Mahaveer University.</p>
-        </div>
-        <div class="mosaic" id="campus-life">
-          <article class="tile tile-idea" aria-label="TMU photographs and inspirational quotations"
-            aria-roledescription="carousel">
-            <figure class="idea-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 3">
-              <img src="assets/story/campus.webp" alt="TMU Administrative Block surrounded by landscaped gardens"
-                fetchpriority="high">
-              <figcaption class="idea-copy"><span class="idea-eyebrow">Your journey at TMU</span><q>Your future begins
-                  with <strong>one bold step.</strong></q></figcaption>
-            </figure>
-            <figure class="idea-slide" role="group" aria-roledescription="slide" aria-label="2 of 3" aria-hidden="true">
-              <img src="assets/story/innovation.webp" alt="Reception and entrance to the TMU Business Incubation Centre"
-                decoding="async">
-              <figcaption class="idea-copy"><span class="idea-eyebrow">Ideas into possibilities</span><q>Big ideas
-                  deserve <strong>room to grow.</strong></q></figcaption>
-            </figure>
-            <figure class="idea-slide" role="group" aria-roledescription="slide" aria-label="3 of 3" aria-hidden="true">
-              <img src="assets/story/sports.webp" alt="TMU cricket ground and pavilion beneath a pink evening sky"
-                decoding="async">
-              <figcaption class="idea-copy"><span class="idea-eyebrow">Beyond the classroom</span><q>Chase your goals.
-                  <strong>Discover your potential.</strong></q></figcaption>
-            </figure>
-            <div class="idea-controls">
-              <div class="idea-dots" role="group" aria-label="Choose a photograph and quotation">
-                <button type="button" class="idea-dot" aria-label="Show campus photograph and quotation"
-                  aria-current="true" data-slide="0"></button>
-                <button type="button" class="idea-dot" aria-label="Show innovation photograph and quotation"
-                  data-slide="1"></button>
-                <button type="button" class="idea-dot" aria-label="Show sports photograph and quotation"
-                  data-slide="2"></button>
-              </div>
-              <button type="button" class="idea-pause" aria-label="Pause photograph rotation" aria-pressed="false"><span
-                  aria-hidden="true">Ⅱ</span></button>
-            </div>
-          </article>
-          <article class="tile tile-leader">
-            <img src="assets/story/student.webp"
-              alt="TMU students working together on an experiment in a pharmacy laboratory">
-            <span class="tile-number" aria-hidden="true">01 / LEARN</span>
-            <p class="tile-leader-copy"><span>Real-world learning</span>Big dreams.<br><strong>Hands-on starts.</strong>
-            </p>
-          </article>
-          <article class="tile tile-work">
-            <button class="gym-flip-card" type="button" aria-label="Show TMU campus photo" title="Click to flip photo">
-              <span class="gym-flip-inner">
-                <span class="gym-flip-face gym-flip-front">
-                  <img src="assets/story/fitness.webp" alt="The gymnasium at TMU">
-                  <span class="gym-caption"><small>Find your balance</small>Strong minds.<br>Stronger you.</span>
-                </span>
-                <span class="gym-flip-face gym-flip-back" aria-hidden="true">
-                  <img src="assets/story/clock-tower.webp" alt="The clock tower at Teerthanker Mahaveer University">
-                  <span class="gym-caption"><small>A fresh perspective</small>A place to<br>call your own.</span>
-                </span>
-              </span>
-              <span class="gym-flip-hint" aria-hidden="true">↻</span>
-            </button>
-          </article>
-          <article class="tile tile-video">
-            <button type="button" class="tile-gallery-button video-trigger" aria-label="Play the TMU student life video"
-              aria-haspopup="dialog" aria-controls="student-video-dialog">
-              <img src="assets/story/student-life.webp" alt="A TMU student studying in a laboratory">
-              <span class="video-play-button" aria-hidden="true"><svg viewBox="0 0 24 24">
-                  <path d="m9 5 11 7-11 7z" />
-                </svg></span>
-              <span class="video-caption"><small>Watch life at TMU</small>Your story<br>starts here.</span>
-            </button>
-          </article>
-          <article class="tile tile-rank">
-            <span class="rank-label">✦ Recognised excellence</span>
-            <button class="award-flip-card" type="button" aria-label="Show next TMU award image"
-              title="Click to show the next award">
-              <span class="award-flip-inner">
-                <span class="award-flip-face award-flip-front">
-                  <img src="assets/awards/the-ranking.webp" alt="TMU in THE World University Rankings 2027">
-                </span>
-                <span class="award-flip-face award-flip-back" aria-hidden="true">
-                  <img src="assets/awards/qs-ranking.jpg" alt="TMU in QS Asia University Rankings 2027">
-                </span>
-              </span>
-            </button>
-          </article>
-          <article class="tile tile-campus">
-            <span class="campus-orbit" aria-hidden="true"></span>
-            <span class="campus-star" aria-hidden="true">✳</span>
-            <p><small>Space to become</small>One campus.<br><strong>Endless<br>possibilities.</strong></p>
-          </article>
-          <article class="tile tile-award">
-            <svg class="happiness-smile" viewBox="0 0 64 64" aria-hidden="true">
-              <circle cx="32" cy="32" r="30" fill="currentColor" />
-              <g fill="none" stroke="#071d66" stroke-width="3.5" stroke-linecap="round">
-                <path d="M20 25v3m24-3v3M18 37q14 19 28 0" />
-              </g>
-            </svg>
-            <p><small>Good energy. Great beginnings.</small>A happier place<br>to learn.<span>IOH Certified ·
-                2025–26<br>QS I-GAUGE</span></p>
-          </article>
-          <article class="tile tile-campus-photo" aria-label="TMU campus">
-            <button type="button" class="tile-gallery-button" data-gallery="0"
-              aria-label="Open the TMU campus photo gallery">
-              <img src="assets/story/sports.webp" alt="The green cricket ground and campus at TMU">
-              <span class="campus-photo-caption"><small>Life, a little larger.</small>Make yourself at home.</span>
-              <span class="campus-gallery-link">Explore campus <span aria-hidden="true">↗</span></span>
-            </button>
-          </article>
-        </div>
-      </section>
+    <div class="hero">
 
-      <section class="form-panel" id="apply" aria-labelledby="page-title">
-        <div class="form-wrap">
-          <div class="form-card-header">
-            <div class="form-header-meta">
-              <p class="admissions-tag"><span></span> Admissions open</p><span class="admission-year">2027–2028</span>
-            </div>
-            <h2 id="page-title">Your next move.<br><span>Starts at TMU.</span></h2>
-            <span class="form-header-art" aria-hidden="true">↗</span>
-            <p class="form-description">A new beginning, one application away.</p>
-          </div>
-          <div class="form-card-body">
-            <div class="mode-switch" role="group" aria-label="Application mode">
-              <button type="button" data-mode="register" aria-pressed="true"><span aria-hidden="true">01</span> Register
-                <span class="mode-arrow" aria-hidden="true">↗</span></button>
-              <button type="button" data-mode="login" aria-pressed="false"><span aria-hidden="true">02</span> Login
-                <span class="mode-arrow" aria-hidden="true">↗</span></button>
-            </div>
-            <form class="admission-form" id="admission-form">
-              <div class="field-shell register-only">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <circle cx="12" cy="8" r="3.5" />
-                  <path d="M5 21v-2a7 7 0 0 1 14 0v2" />
-                </svg>
-                <input class="field" name="name" autocomplete="name" placeholder="Full name *" aria-label="Enter name"
-                  required>
-              </div>
-              <div class="field-shell">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <rect x="3" y="5" width="18" height="14" rx="3" />
-                  <path d="m4 7 8 6 8-6" />
-                </svg>
-                <input class="field" type="email" name="email" autocomplete="email" placeholder="Email address *"
-                  aria-label="Enter email address" required>
-              </div>
-              <div class="field-row register-only">
-                <label class="field phone-prefix" aria-label="Country code">
-                  <select name="country-code" aria-label="Country code">
-                    <option>+91</option>
-                    <option>+1</option>
-                    <option>+44</option>
-                    <option>+61</option>
-                  </select>
-                </label>
-                <div class="field-shell">
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <rect x="6" y="2" width="12" height="20" rx="3" />
-                    <path d="M10 18h4" />
-                  </svg>
-                  <input class="field" type="tel" name="phone" autocomplete="tel-national" placeholder="Mobile number *"
-                    aria-label="Enter mobile number" required>
+        <!-- ============ LEFT: cinematic student showcase ============ -->
+        <section class="hero-left" aria-labelledby="hero-title">
+            <h1 class="sr-only" id="hero-title">Your future starts here at Teerthanker Mahaveer University</h1>
+            <div class="stage" id="stage">
+
+                <div class="visual">
+                    <div class="photo" role="region" aria-roledescription="carousel"
+                        aria-label="TMU student showcase">
+                        <svg class="deco" viewBox="0 0 400 500" aria-hidden="true" focusable="false">
+                            <defs>
+                                <!-- trail fades in from the tail end toward the plane -->
+                                <linearGradient id="deco-trail-grad" gradientUnits="userSpaceOnUse" x1="268"
+                                    y1="16" x2="342" y2="48">
+                                    <stop offset="0" stop-color="#f7a900" stop-opacity="0" />
+                                    <stop offset=".55" stop-color="#f7a900" stop-opacity=".55" />
+                                    <stop offset="1" stop-color="#f7a900" stop-opacity=".95" />
+                                </linearGradient>
+                            </defs>
+
+                            <!-- top-left corner orbit: centre (-32,-24), radii 44 / 72 / 100 -->
+                            <path class="orbit" d="M12 -24A44 44 0 0 1-32 20" />
+                            <path class="orbit gold" d="M40 -24A72 72 0 0 1-32 48" />
+                            <path class="orbit dotted" d="M68 -24A100 100 0 0 1-32 76" />
+                            <g class="drift-a">
+                                <circle class="bead" cx="18.9" cy="26.9" r="3.8" />
+                                <circle class="bead soft" cx="2.2" cy="70" r="2.4" />
+                            </g>
+
+                            <!-- bottom-right corner orbit: centre (432,532), radii 44 / 72 / 100 -->
+                            <path class="orbit" d="M388 532A44 44 0 0 1 432 488" />
+                            <path class="orbit gold" d="M360 532A72 72 0 0 1 432 460" />
+                            <path class="orbit dotted" d="M332 532A100 100 0 0 1 432 432" />
+                            <g class="drift-b">
+                                <circle class="bead" cx="381.1" cy="481.1" r="3.8" />
+                                <circle class="bead soft" cx="389.7" cy="441.4" r="2.4" />
+                            </g>
+
+                            <!-- dashed flight trail: sweeps along an arc concentric with the student ring -->
+                            <path class="trail"
+                                d="M340 47C326 38 318 30 304 29C292 28 284 20 268 16" />
+
+                            <!-- paper plane -->
+                            <g transform="translate(358 40)">
+                                <g class="fly">
+                                    <g class="plane" transform="rotate(-24) scale(.62)">
+                                        <path d="M36 0L-26-17-10 2Z" fill="#fff" />
+                                        <path d="M36 0L-10 2-20 15Z" fill="#e3e9f8" />
+                                        <path d="M-10 2L-20 15-4 8Z" fill="#c3cfee" />
+                                    </g>
+                                </g>
+                            </g>
+
+                            <!-- single gold sparkle beside the plane -->
+                            <path class="sparkle" transform="translate(379 92)"
+                                d="M0-6C0-1.5 1.5 0 6 0C1.5 0 0 1.5 0 6C0 1.5-1.5 0-6 0C-1.5 0 0-1.5 0-6Z" />
+                        </svg>
+                        <svg class="rings" viewBox="0 0 500 500" aria-hidden="true" focusable="false">
+                            <circle cx="250" cy="250" r="246" fill="none" stroke="#0b1f5c" stroke-opacity=".2"
+                                stroke-width="1" />
+                            <g class="step">
+                                <circle cx="250" cy="250" r="199" fill="none" stroke="#0b1f5c" stroke-opacity=".45"
+                                    stroke-width="1.2" stroke-dasharray="2 9" stroke-linecap="round" />
+                                <circle cx="250" cy="51" r="6.5" fill="#ffc934" />
+                            </g>
+                            <circle cx="250" cy="250" r="178" fill="#0b1f5c" />
+                            <g class="step rev">
+                                <circle cx="250" cy="250" r="158" fill="none" stroke="#ffc934" stroke-width="3"
+                                    stroke-dasharray="210 783" stroke-linecap="round" />
+                            </g>
+                            <circle cx="250" cy="236" r="106" fill="#ffc934" />
+                        </svg>
+
+                        <figure class="student is-active"><img src="assets/1.png" width="800" height="1000"
+                                alt="A smiling TMU student holding notebooks" decoding="async" fetchpriority="high">
+                        </figure>
+                        <figure class="student" aria-hidden="true"><img src="assets/2.png" width="800" height="1000"
+                                alt="A TMU student ready to begin a new chapter" decoding="async"></figure>
+                        <figure class="student" aria-hidden="true"><img src="assets/3.png" width="800" height="1000"
+                                alt="A TMU student discovering their potential" decoding="async"></figure>
+                        <figure class="student" aria-hidden="true"><img src="assets/4.png" width="800" height="1000"
+                                alt="A confident TMU student" decoding="async"></figure>
+                        <figure class="student" aria-hidden="true"><img src="assets/5.png" width="800" height="1000"
+                                alt="A TMU student building their future" decoding="async"></figure>
+                        <figure class="student" aria-hidden="true"><img src="assets/6.png" width="800" height="1000"
+                                alt="A TMU student beginning their journey" decoding="async"></figure>
+                    </div>
+                    <div class="dots" role="group" aria-label="Choose slide">
+                        <button type="button" class="is-on" aria-label="Show slide 1" aria-current="true"></button>
+                        <button type="button" aria-label="Show slide 2"></button>
+                        <button type="button" aria-label="Show slide 3"></button>
+                        <button type="button" aria-label="Show slide 4"></button>
+                        <button type="button" aria-label="Show slide 5"></button>
+                        <button type="button" aria-label="Show slide 6"></button>
+                    </div>
                 </div>
-              </div>
-              <div class="field-row login-only" hidden>
-                <input class="field" type="tel" name="login-phone" placeholder="Enter Mobile Number *"
-                  aria-label="Enter mobile number">
-                <button class="field" type="button" id="send-otp">Send OTP</button>
-              </div>
-              <div class="field-shell">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <rect x="5" y="10" width="14" height="11" rx="3" />
-                  <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2" />
-                </svg>
-                <input class="field" name="otp" inputmode="numeric" placeholder="Enter OTP" aria-label="Enter OTP">
-              </div>
-              <div class="field-row equal register-only">
-                <select class="field" name="state" aria-label="Select state" required>
-                  <option value="">Select State *</option>
-                  <option>Delhi</option>
-                  <option>Haryana</option>
-                  <option>Uttar Pradesh</option>
-                  <option>Uttarakhand</option>
-                  <option>Rajasthan</option>
-                  <option>Punjab</option>
-                  <option>Other</option>
-                </select>
-                <select class="field" name="city" aria-label="Select city" required>
-                  <option value="">Select City *</option>
-                  <option>Moradabad</option>
-                  <option>Delhi</option>
-                  <option>Lucknow</option>
-                  <option>Dehradun</option>
-                  <option>Other</option>
-                </select>
-              </div>
-              <select class="field register-only" name="programme-type" aria-label="Select programme type" required>
-                <option value="">Select Programme Type *</option>
-                <option>Diploma</option>
-                <option>Undergraduate</option>
-                <option>Postgraduate</option>
-                <option>Doctoral</option>
-              </select>
-              <div class="field-row equal register-only">
-                <select class="field" name="stream" aria-label="Select stream" required>
-                  <option value="">Select Stream *</option>
-                  <option>Engineering</option>
-                  <option>Medical</option>
-                  <option>Management</option>
-                  <option>Law</option>
-                  <option>Humanities</option>
-                  <option>Fine Arts</option>
-                  <option>Agriculture</option>
-                  <option>Other</option>
-                </select>
-                <select class="field" name="specialization" aria-label="Select specialization" required>
-                  <option value="">Select Specialization *</option>
-                  <option>Computer Science</option>
-                  <option>Business Administration</option>
-                  <option>Pharmacy</option>
-                  <option>Other</option>
-                </select>
-              </div>
-              <div class="captcha-row register-only">
-                <span class="captcha-code" id="captcha-code" aria-label="Captcha code">1d36ba</span>
-                <button class="refresh-captcha" type="button" id="refresh-captcha" aria-label="Refresh captcha"
-                  title="Refresh captcha">⟳</button>
-                <input class="field" name="captcha" placeholder="Enter Captcha" aria-label="Enter captcha" required>
-              </div>
-              <label class="consent register-only"><input type="checkbox" name="consent" required><span>I agree to
-                  receive information by signing up on Teerthanker Mahaveer University, Moradabad *</span></label>
-              <button class="submit-button" type="submit"><span class="submit-label">Create my account</span><span
-                  class="submit-arrow" aria-hidden="true">↗</span></button>
-              <p class="existing-account register-only">Already have an Account? <button type="button"
-                  data-mode="login">Login</button></p>
-              <p class="existing-account login-only" hidden>New to TMU? <button type="button"
-                  data-mode="register">Register</button></p>
-              <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
-            </form>
-            <div class="form-assurance"><span><span class="assurance-mark" aria-hidden="true">✦</span> NAAC A
-                Accredited</span><span>12-B Status from UGC</span></div>
-          </div>
-        </div>
-      </section>
+
+                <div class="copy-col">
+                    <div class="copy-stack">
+                        <div class="copy is-active">
+                            <p class="hl"><span class="ln"><span>Learn with <mark>Passion.</mark></span></span></p>
+                        </div>
+                        <div class="copy" aria-hidden="true">
+                            <p class="hl"><span class="ln"><span>Your Dreams, <mark>Our Campus.</mark></span></span>
+                            </p>
+                        </div>
+                        <div class="copy" aria-hidden="true">
+                            <p class="hl"><span class="ln"><span>Discover Your <mark>Future at
+                                            TMU.</mark></span></span></p>
+                        </div>
+                        <div class="copy" aria-hidden="true">
+                            <p class="hl"><span class="ln"><span>Make Your Next <mark>Chapter
+                                            Count.</mark></span></span></p>
+                        </div>
+                        <div class="copy" aria-hidden="true">
+                            <p class="hl"><span class="ln"><span>Build Your <mark>Future Here.</mark></span></span>
+                            </p>
+                        </div>
+                        <div class="copy" aria-hidden="true">
+                            <p class="hl"><span class="ln"><span>Your Journey <mark>Starts
+                                            Here.</mark></span></span></p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ============ RIGHT: registration form (unchanged) ============ -->
+        <section class="form-panel" id="apply" aria-labelledby="page-title">
+            <div class="form-wrap">
+                <div class="form-card-header">
+                    <div class="form-header-meta">
+                        <p class="admissions-tag"><span></span> Admissions open</p><span class="admission-year">2027
+                            – 2028</span>
+                    </div>
+                    <h2 id="page-title">Your next move.<br><span>Starts at TMU.</span></h2>
+                    <span class="form-header-art" aria-hidden="true"><svg viewBox="0 0 24 24">
+                            <path d="M6 18 18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="1.6"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg></span>
+                </div>
+                <div class="form-card-body">
+                    <div class="mode-switch" role="group" aria-label="Application mode">
+                        <button type="button" data-mode="register" aria-pressed="true">Register
+                            <svg class="mode-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                                <use href="#i-ne" />
+                            </svg></button>
+                        <button type="button" data-mode="login" aria-pressed="false">Login
+                            <svg class="mode-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                                <use href="#i-ne" />
+                            </svg></button>
+                    </div>
+                    <form class="admission-form" id="admission-form">
+                        <div class="field-shell register-only">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <circle cx="12" cy="8" r="3.5" />
+                                <path d="M5 21v-2a7 7 0 0 1 14 0v2" />
+                            </svg>
+                            <input class="field" name="name" autocomplete="name" placeholder="Full name *"
+                                aria-label="Enter name" required>
+                        </div>
+                        <div class="field-shell">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <rect x="3" y="5" width="18" height="14" rx="3" />
+                                <path d="m4 7 8 6 8-6" />
+                            </svg>
+                            <input class="field" type="email" name="email" autocomplete="email"
+                                placeholder="Email address *" aria-label="Enter email address" required>
+                        </div>
+                        <div class="field-row phone-otp register-only">
+                            <div class="phone-group">
+                                <label class="field phone-prefix" aria-label="Country code">
+                                    <select name="country-code" aria-label="Country code">
+                                        <option>+91</option>
+                                        <option>+1</option>
+                                        <option>+44</option>
+                                        <option>+61</option>
+                                    </select>
+                                </label>
+                                <div class="field-shell">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                        <rect x="6" y="2" width="12" height="20" rx="3" />
+                                        <path d="M10 18h4" />
+                                    </svg>
+                                    <input class="field" type="tel" name="phone" autocomplete="tel-national"
+                                        placeholder="Mobile number *" aria-label="Enter mobile number" required>
+                                </div>
+                            </div>
+                            <div class="field-shell otp-shell">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <rect x="5" y="10" width="14" height="11" rx="3" />
+                                    <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2" />
+                                </svg>
+                                <input class="field" name="otp" inputmode="numeric" placeholder="OTP"
+                                    aria-label="OTP">
+                            </div>
+                        </div>
+                        <div class="field-row login-only" hidden>
+                            <input class="field" type="tel" name="login-phone" placeholder="Enter Mobile Number *"
+                                aria-label="Enter mobile number">
+                            <button class="field" type="button" id="send-otp">Send OTP</button>
+                        </div>
+                        <div class="field-row equal register-only">
+                            <select class="field" name="state" aria-label="Select state" required>
+                                <option value="">Select State *</option>
+                                <option>Delhi</option>
+                                <option>Haryana</option>
+                                <option>Uttar Pradesh</option>
+                                <option>Uttarakhand</option>
+                                <option>Rajasthan</option>
+                                <option>Punjab</option>
+                                <option>Other</option>
+                            </select>
+                            <select class="field" name="city" aria-label="Select city" required>
+                                <option value="">Select City *</option>
+                                <option>Moradabad</option>
+                                <option>Delhi</option>
+                                <option>Lucknow</option>
+                                <option>Dehradun</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <select class="field register-only" name="programme-type" aria-label="Select programme type"
+                            required>
+                            <option value="">Select Programme Type *</option>
+                            <option>Diploma</option>
+                            <option>Undergraduate</option>
+                            <option>Postgraduate</option>
+                            <option>Doctoral</option>
+                        </select>
+                        <div class="field-row equal stack-sm register-only">
+                            <select class="field" name="stream" aria-label="Select stream" required>
+                                <option value="">Select Stream *</option>
+                                <option>Engineering</option>
+                                <option>Medical</option>
+                                <option>Management</option>
+                                <option>Law</option>
+                                <option>Humanities</option>
+                                <option>Fine Arts</option>
+                                <option>Agriculture</option>
+                                <option>Other</option>
+                            </select>
+                            <select class="field" name="specialization" aria-label="Select specialization" required>
+                                <option value="">Select Specialization *</option>
+                                <option>Computer Science</option>
+                                <option>Business Administration</option>
+                                <option>Pharmacy</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="captcha-row register-only">
+                            <span class="captcha-code" id="captcha-code" aria-label="Captcha code">1d36ba</span>
+                            <button class="refresh-captcha" type="button" id="refresh-captcha"
+                                aria-label="Refresh captcha" title="Refresh captcha">⟳</button>
+                            <input class="field" name="captcha" placeholder="Enter Captcha"
+                                aria-label="Enter captcha" required>
+                        </div>
+                        <label class="consent register-only"><input type="checkbox" name="consent" required><span>I
+                                agree to receive information by signing up on Teerthanker Mahaveer University,
+                                Moradabad *</span></label>
+                        <button class="submit-button" type="submit"><span class="submit-label">Create my
+                                account</span><span class="submit-arrow" aria-hidden="true"><svg
+                                    viewBox="0 0 24 24">
+                                    <use href="#i-arrow" />
+                                </svg></span></button>
+                        <p class="existing-account register-only">Already have an Account? <button type="button"
+                                data-mode="login">Login</button></p>
+                        <p class="existing-account login-only" hidden>New to TMU? <button type="button"
+                                data-mode="register">Register</button></p>
+                        <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
+            </div>
+        </section>
     </div>
+
 
 
     <section class="admission-banner content-section" aria-labelledby="banner-title">
@@ -748,35 +802,6 @@
       <p class="footer-copy">© 2026 TMU. All Rights Reserved.</p>
     </div>
   </footer>
-  <dialog class="student-video-dialog" id="student-video-dialog" aria-labelledby="student-video-title">
-    <div class="video-dialog-header">
-      <div>
-        <p>Life at TMU</p>
-        <h2 id="student-video-title">Your story starts here.</h2>
-      </div><button type="button" class="video-close" aria-label="Close video">×</button>
-    </div>
-    <video class="student-video" controls playsinline preload="none" poster="assets/story/student-life.webp">
-      <source src="assets/videos/tmu-student-life.mp4" type="video/mp4">
-      Your browser does not support this video. <a href="assets/videos/tmu-student-life.mp4">Watch the TMU student life
-        video.</a>
-    </video>
-    <p class="video-playback-message" role="status" hidden></p>
-  </dialog>
-  <dialog class="campus-dialog" aria-labelledby="gallery-title">
-    <div class="gallery-heading">
-      <div>
-        <p class="hero-eyebrow">A glimpse of your next chapter</p>
-        <h2 id="gallery-title">This is life at TMU.</h2>
-      </div><button type="button" class="gallery-close" aria-label="Close campus gallery">×</button>
-    </div>
-    <figure class="gallery-figure"><img id="gallery-image" src="assets/story/campus.webp"
-        alt="TMU Administrative Block">
-      <figcaption id="gallery-caption">A place for new beginnings.</figcaption>
-    </figure>
-    <div class="gallery-controls"><button type="button" id="gallery-prev"
-        aria-label="Previous campus photograph">←</button><span id="gallery-count" role="status">01 / 05</span><button
-        type="button" id="gallery-next" aria-label="Next campus photograph">→</button></div>
-  </dialog>
   <dialog class="aw-lb" id="aw-lb" aria-label="Certificate viewer">
     <button type="button" class="aw-c-btn aw-lb-btn aw-lb-prev aw-is-prev" data-step="-1" aria-label="Previous certificate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="aw-lb-frame">

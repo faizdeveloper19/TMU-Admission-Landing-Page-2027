@@ -1,313 +1,323 @@
-const ideaCarousel = document.querySelector('.tile-idea');
+/* ================= LANDING SECTION: image transition ================= */
+(() => {
+    const stage = document.getElementById('stage');
+    if (!stage) return;
 
-if (ideaCarousel) {
-  const slides = [...ideaCarousel.querySelectorAll('.idea-slide')];
-  const dots = [...ideaCarousel.querySelectorAll('.idea-dot')];
-  const pauseButton = ideaCarousel.querySelector('.idea-pause');
-  let currentSlide = 0;
-  let paused = false;
-  let rotationTimer;
+    /* ===== TRANSITION SETTINGS: START (all times in milliseconds) ===== */
+    const SETTINGS = {
+        interval: 4600,   // time each slide stays before auto-advancing
+        direction: 1,      // 1 = new image enters from the right, -1 = from the left
 
-  function showIdeaSlide(index) {
-    currentSlide = index;
-    slides.forEach((slide, slideIndex) => {
-      const active = slideIndex === currentSlide;
-      slide.classList.toggle('is-active', active);
-      slide.setAttribute('aria-hidden', String(!active));
-      if (active) dots[slideIndex].setAttribute('aria-current', 'true');
-      else dots[slideIndex].removeAttribute('aria-current');
-    });
-  }
+        imageIn: 770,  // incoming portrait: movement duration
+        imageInDelay: 200,  // incoming portrait: wait so the outgoing one clears first
+        imageOut: 420,  // outgoing portrait: movement duration
+        shift: '11%', // how far portraits slide (of their own width)
+        scaleIn: 0.94,  // incoming starts at this scale and settles to 1
+        scaleOut: 0.95,  // outgoing shrinks to this scale while leaving
+        easeIn: 'cubic-bezier(.22,1,.36,1)',   // incoming: quick start, soft landing
+        easeOut: 'cubic-bezier(.55,.05,.75,.4)', // outgoing: gentle start, clean exit
 
-  function scheduleIdeaRotation() {
-    window.clearInterval(rotationTimer);
-    if (paused || document.hidden) return;
-    rotationTimer = window.setInterval(() => {
-      showIdeaSlide((currentSlide + 1) % slides.length);
-    }, 9000);
-  }
+        ringTurn: 900,   // circular background: time to turn one step
+        ringEase: 'cubic-bezier(.65,0,.2,1)',
 
-  dots.forEach((dot) => dot.addEventListener('click', () => {
-    showIdeaSlide(Number(dot.dataset.slide));
-    scheduleIdeaRotation();
-  }));
+        textIn: 500,   // headline line rises in
+        textInDelay: 200,
+        textMarkIn: 420,   // gold highlight sweep
+        textMarkDelay: 620,
+        textOut: 300    // old headline exits
+    };
+    /* ===== TRANSITION SETTINGS: END ===== */
 
-  pauseButton.addEventListener('click', () => {
-    paused = !paused;
-    pauseButton.setAttribute('aria-pressed', String(paused));
-    pauseButton.setAttribute('aria-label', paused ? 'Resume photograph rotation' : 'Pause photograph rotation');
-    pauseButton.querySelector('span').textContent = paused ? '▶' : 'Ⅱ';
-    scheduleIdeaRotation();
-  });
+    /* ===== IMAGE TRANSITION JAVASCRIPT: START ===== */
+    const copies = [...stage.querySelectorAll('.copy')];
+    const students = [...stage.querySelectorAll('.student')];
+    const dots = [...stage.querySelectorAll('.dots button')];
+    const N = students.length;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const T = reduced ? { ...SETTINGS, interval: 7000, imageIn: 0, imageInDelay: 0, imageOut: 0, ringTurn: 0, textIn: 0, textInDelay: 0, textMarkIn: 0, textMarkDelay: 0, textOut: 0 } : SETTINGS;
+    const ms = (n) => n + 'ms';
+    let index = 0, turns = 0, busy = false, inView = true, timer = 0, started = false;
 
-  document.addEventListener('visibilitychange', scheduleIdeaRotation);
-  scheduleIdeaRotation();
-}
+    /* Publish settings to CSS */
+    const vars = {
+        '--dur': ms(T.interval), '--tr-dir': T.direction, '--tr-shift': T.shift,
+        '--tr-in': ms(T.imageIn), '--tr-in-delay': ms(T.imageInDelay), '--tr-out': ms(T.imageOut),
+        '--tr-scale-in': T.scaleIn, '--tr-scale-out': T.scaleOut, '--tr-ease-in': T.easeIn, '--tr-ease-out': T.easeOut,
+        '--tr-ring': ms(T.ringTurn), '--tr-ring-ease': T.ringEase,
+        '--tr-text-in': ms(T.textIn), '--tr-text-delay': ms(T.textInDelay),
+        '--tr-mark-in': ms(T.textMarkIn), '--tr-mark-delay': ms(T.textMarkDelay), '--tr-text-out': ms(T.textOut)
+    };
+    Object.entries(vars).forEach(([k, v]) => stage.style.setProperty(k, v));
 
-const gymFlipCard = document.querySelector('.gym-flip-card');
+    const TOTAL = T.imageInDelay + T.imageIn;                              // full image transition
+    const CLEANUP = Math.max(T.imageOut, T.textOut) + 60;                    // drop the 'leaving' state
+    const SETTLE = Math.max(TOTAL, T.textMarkDelay + T.textMarkIn) + 30;    // ignore clicks until done
 
-if (gymFlipCard) {
-  const front = gymFlipCard.querySelector('.gym-flip-front');
-  const back = gymFlipCard.querySelector('.gym-flip-back');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let flipTimer;
-  let pointerInside = false;
-
-  function flipGymCard() {
-    const flipped = gymFlipCard.classList.toggle('is-flipped');
-    front.setAttribute('aria-hidden', String(flipped));
-    back.setAttribute('aria-hidden', String(!flipped));
-    gymFlipCard.setAttribute('aria-label', flipped ? 'Show TMU gym photo' : 'Show TMU campus photo');
-  }
-
-  function scheduleGymFlip() {
-    window.clearTimeout(flipTimer);
-    if (reducedMotion.matches || document.hidden || pointerInside || gymFlipCard.contains(document.activeElement)) return;
-    flipTimer = window.setTimeout(() => {
-      flipGymCard();
-      scheduleGymFlip();
-    }, 6000);
-  }
-
-  gymFlipCard.addEventListener('click', () => {
-    flipGymCard();
-    scheduleGymFlip();
-  });
-  gymFlipCard.addEventListener('pointerenter', (event) => {
-    if (event.pointerType === 'touch') return;
-    pointerInside = true;
-    scheduleGymFlip();
-  });
-  gymFlipCard.addEventListener('pointerleave', () => {
-    pointerInside = false;
-    scheduleGymFlip();
-  });
-  gymFlipCard.addEventListener('focusin', scheduleGymFlip);
-  gymFlipCard.addEventListener('focusout', () => window.setTimeout(scheduleGymFlip, 0));
-  document.addEventListener('visibilitychange', scheduleGymFlip);
-  reducedMotion.addEventListener('change', scheduleGymFlip);
-  scheduleGymFlip();
-}
-
-const awardFlipCard = document.querySelector('.award-flip-card');
-
-if (awardFlipCard) {
-  const awardSlides = [
-    { src: 'assets/awards/the-ranking.jpeg', alt: 'TMU in THE World University Rankings 2027' },
-    { src: 'assets/awards/qs-ranking.jpg', alt: 'TMU in QS Asia University Rankings 2027' },
-    { src: 'assets/awards/institution-of-happiness.png', alt: 'TMU QS I-GAUGE Institution of Happiness Award 2025-26' },
-    { src: 'assets/awards/naac-accreditation.jpg', alt: 'TMU awarded NAAC A grade accreditation' },
-    { src: 'assets/awards/nirf-ranking.jpg', alt: 'TMU in NIRF Engineering Rankings 2025' }
-  ];
-  const faces = [...awardFlipCard.querySelectorAll('.award-flip-face')];
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const preloadedImages = awardSlides.map((slide) => {
-    const image = new Image();
-    image.src = slide.src;
-    return image;
-  });
-  let currentSlide = 0;
-  let showingBack = false;
-  let loadingSlide = false;
-  let pointerInside = false;
-  let awardTimer;
-
-  async function flipAwardCard() {
-    if (loadingSlide) return;
-    loadingSlide = true;
-    const nextSlide = (currentSlide + 1) % awardSlides.length;
-    try {
-      await preloadedImages[nextSlide].decode();
-      const nextFace = faces[showingBack ? 0 : 1];
-      const image = nextFace.querySelector('img');
-      image.src = awardSlides[nextSlide].src;
-      image.alt = awardSlides[nextSlide].alt;
-      showingBack = !showingBack;
-      awardFlipCard.classList.toggle('is-flipped', showingBack);
-      faces[0].setAttribute('aria-hidden', String(showingBack));
-      faces[1].setAttribute('aria-hidden', String(!showingBack));
-      currentSlide = nextSlide;
-    } catch {
-      // Leave the current award visible if the next image cannot load.
-    } finally {
-      loadingSlide = false;
+    function show(to) {
+        const from = index;
+        index = to;
+        turns += 1;
+        stage.style.setProperty('--n', turns);
+        [copies, students].forEach((set) => {
+            const out = set[from], inn = set[to];
+            out.classList.remove('is-active');
+            out.classList.add('is-leaving');
+            out.setAttribute('aria-hidden', 'true');
+            inn.classList.remove('is-leaving');
+            inn.classList.add('is-active');
+            inn.removeAttribute('aria-hidden');
+        });
+        dots.forEach((d, k) => {
+            d.classList.toggle('is-on', k === to);
+            k === to ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current');
+        });
+        window.setTimeout(() => {
+            [copies, students].forEach((set) => set[from].classList.remove('is-leaving'));
+        }, CLEANUP);
+        window.setTimeout(() => { busy = false; }, SETTLE);
     }
-  }
 
-  function scheduleAwardFlip() {
-    window.clearTimeout(awardTimer);
-    if (reducedMotion.matches || document.hidden || pointerInside || awardFlipCard.contains(document.activeElement)) return;
-    awardTimer = window.setTimeout(async () => {
-      await flipAwardCard();
-      scheduleAwardFlip();
-    }, 4000);
-  }
-
-  awardFlipCard.addEventListener('click', async () => {
-    await flipAwardCard();
-    scheduleAwardFlip();
-  });
-  awardFlipCard.addEventListener('pointerenter', (event) => {
-    if (event.pointerType === 'touch') return;
-    pointerInside = true;
-    scheduleAwardFlip();
-  });
-  awardFlipCard.addEventListener('pointerleave', () => {
-    pointerInside = false;
-    scheduleAwardFlip();
-  });
-  awardFlipCard.addEventListener('focusin', scheduleAwardFlip);
-  awardFlipCard.addEventListener('focusout', () => window.setTimeout(scheduleAwardFlip, 0));
-  document.addEventListener('visibilitychange', scheduleAwardFlip);
-  reducedMotion.addEventListener('change', scheduleAwardFlip);
-  scheduleAwardFlip();
-}
-
-const videoTrigger = document.querySelector('.video-trigger');
-const videoDialog = document.querySelector('.student-video-dialog');
-
-if (videoTrigger && videoDialog) {
-  const video = videoDialog.querySelector('video');
-  const playbackMessage = videoDialog.querySelector('.video-playback-message');
-
-  videoTrigger.addEventListener('click', () => {
-    playbackMessage.hidden = true;
-    videoDialog.showModal();
-    document.body.classList.add('video-open');
-    video.play().catch(() => {
-      if (!videoDialog.open) return;
-      playbackMessage.textContent = video.error
-        ? 'The video could not load. Please try again.'
-        : 'Press play in the video controls to start watching.';
-      playbackMessage.hidden = false;
-    });
-  });
-
-  videoDialog.querySelector('.video-close').addEventListener('click', () => videoDialog.close());
-  videoDialog.addEventListener('click', (event) => {
-    const bounds = videoDialog.getBoundingClientRect();
-    if (event.target === videoDialog && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) videoDialog.close();
-  });
-  video.addEventListener('playing', () => { playbackMessage.hidden = true; });
-  video.addEventListener('error', () => {
-    playbackMessage.textContent = 'The video could not load. Please try again.';
-    playbackMessage.hidden = false;
-  });
-  videoDialog.addEventListener('close', () => {
-    video.pause();
-    video.currentTime = 0;
-    document.body.classList.remove('video-open');
-    videoTrigger.focus({ preventScroll: true });
-  });
-}
-
-const campusDialog = document.querySelector('.campus-dialog');
-
-if (campusDialog) {
-  const photographs = [
-    { src: 'assets/story/sports.webp', alt: 'TMU cricket ground and campus at sunset', caption: 'Open spaces. Fresh perspectives. A campus to make your own.' },
-    { src: 'assets/story/campus.webp', alt: 'TMU Administrative Block and landscaped gardens', caption: 'A place for new beginnings — the TMU Administrative Block.' },
-    { src: 'assets/story/innovation.webp', alt: 'TMU Business Incubation Centre reception', caption: 'Room for your next big idea at the Business Incubation Centre.' },
-    { src: 'assets/story/fitness.webp', alt: 'TMU gymnasium and fitness equipment', caption: 'Find your balance, on campus and beyond the classroom.' },
-    { src: 'assets/story/student-life.webp', alt: 'A TMU student learning in a laboratory', caption: 'Curiosity becomes experience. Learning comes to life.' }
-  ];
-  const galleryImage = document.querySelector('#gallery-image');
-  const galleryCaption = document.querySelector('#gallery-caption');
-  const galleryCount = document.querySelector('#gallery-count');
-  let photographIndex = 0;
-  let galleryOpener;
-
-  function showPhotograph(index) {
-    photographIndex = (index + photographs.length) % photographs.length;
-    const photograph = photographs[photographIndex];
-    galleryImage.src = photograph.src;
-    galleryImage.alt = photograph.alt;
-    galleryCaption.textContent = photograph.caption;
-    galleryCount.textContent = `${String(photographIndex + 1).padStart(2, '0')} / ${String(photographs.length).padStart(2, '0')}`;
-  }
-
-  document.querySelectorAll('[data-gallery]').forEach((button) => {
-    button.addEventListener('click', () => {
-      galleryOpener = button;
-      showPhotograph(Number(button.dataset.gallery));
-      campusDialog.showModal();
-      document.body.classList.add('gallery-open');
-    });
-  });
-  campusDialog.querySelector('.gallery-close').addEventListener('click', () => campusDialog.close());
-  document.querySelector('#gallery-prev').addEventListener('click', () => showPhotograph(photographIndex - 1));
-  document.querySelector('#gallery-next').addEventListener('click', () => showPhotograph(photographIndex + 1));
-  campusDialog.addEventListener('keydown', (event) => {
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-      event.preventDefault();
-      showPhotograph(photographIndex + (event.key === 'ArrowLeft' ? -1 : 1));
+    function go(to) {
+        to = (to + N) % N;
+        if (busy || to === index) return;
+        busy = true;
+        show(to);
+        schedule();
     }
-  });
-  campusDialog.addEventListener('click', (event) => {
-    const bounds = campusDialog.getBoundingClientRect();
-    if (event.target === campusDialog && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) campusDialog.close();
-  });
-  campusDialog.addEventListener('close', () => {
-    document.body.classList.remove('gallery-open');
-    galleryOpener?.focus({ preventScroll: true });
-  });
-}
 
+    function schedule() {
+        window.clearTimeout(timer);
+        timer = window.setTimeout(function tick() {
+            if (!inView || document.hidden) { timer = window.setTimeout(tick, 600); return; }
+            go(index + 1);
+        }, T.interval);
+    }
+
+    dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
+
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => { inView = entries.some((e) => e.isIntersecting); }, { threshold: 0.25 }).observe(stage);
+    }
+
+    /* Preload all six portraits before the sequence starts */
+    function start() {
+        if (started) return;
+        started = true;
+        stage.classList.add('ready');
+        schedule();
+    }
+    const loads = students.map((fig) => {
+        const img = fig.querySelector('img');
+        if (img.complete && img.naturalWidth) return Promise.resolve();
+        return new Promise((resolve) => {
+            img.addEventListener('load', resolve, { once: true });
+            img.addEventListener('error', resolve, { once: true });
+            if (img.decode) img.decode().then(resolve, resolve);
+        });
+    });
+    Promise.all(loads).then(start);
+    window.setTimeout(start, 6000);   /* safety net on slow networks */
+    /* ===== IMAGE TRANSITION JAVASCRIPT: END ===== */
+})();
+
+/* ------------------------------------------- Registration / login (unchanged) */
 const modeButtons = document.querySelectorAll('[data-mode]');
-    const registerFields = document.querySelectorAll('.register-only');
-    const loginFields = document.querySelectorAll('.login-only');
-    const submitButton = document.querySelector('.submit-button');
-    const form = document.querySelector('#admission-form');
-    const message = document.querySelector('#form-message');
+const registerFields = document.querySelectorAll('.register-only');
+const loginFields = document.querySelectorAll('.login-only');
+const submitButton = document.querySelector('.submit-button');
+const form = document.querySelector('#admission-form');
+const message = document.querySelector('#form-message');
+let currentMode = 'register';
+let switching = false;
 
-    function setMode(mode) {
-      const isRegister = mode === 'register';
-      document.body.classList.toggle('login-mode', !isRegister);
-      modeButtons.forEach((button) => {
-        if (button.matches('.mode-switch [data-mode]')) {
-          button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
-        }
-      });
-      registerFields.forEach((field) => {
+function setMode(mode) {
+    currentMode = mode;
+    const isRegister = mode === 'register';
+    document.body.classList.toggle('login-mode', !isRegister);
+    modeButtons.forEach((button) => {
+        if (button.matches('.mode-switch [data-mode]')) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+    });
+    registerFields.forEach((field) => {
         field.hidden = !isRegister;
         field.querySelectorAll('input, select').forEach((input) => { input.required = isRegister; });
         if (field.matches('input, select')) field.required = isRegister;
-      });
-      loginFields.forEach((field) => {
+    });
+    loginFields.forEach((field) => {
         field.hidden = isRegister;
         field.querySelectorAll('input').forEach((input) => { input.required = !isRegister; });
-      });
-      submitButton.querySelector('.submit-label').textContent = isRegister ? 'Create my account' : 'Login to my account';
-      message.textContent = '';
-    }
-
-    modeButtons.forEach((button) => button.addEventListener('click', () => setMode(button.dataset.mode)));
-    document.querySelector('#refresh-captcha').addEventListener('click', () => {
-      const letters = 'abcdefghjkmnpqrstuvwxyz23456789';
-      document.querySelector('#captcha-code').textContent = Array.from({ length: 6 }, () => letters[Math.floor(Math.random() * letters.length)]).join('');
     });
-    document.querySelector('#send-otp').addEventListener('click', () => {
-      message.textContent = 'OTP sending requires the admissions service.';
-    });
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      message.textContent = !document.body.classList.contains('login-mode')
-        ? 'Your details are ready. Connect the admissions service to complete registration.'
-        : 'Connect the admissions service to verify your login.';
-    });
-
-function returnToApplication(mode, focusSelector) {
-  setMode(mode);
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelector('#apply').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
-  form.querySelector(focusSelector)?.focus({ preventScroll: true });
+    const otpShell = form.querySelector('.otp-shell');
+    if (isRegister) form.querySelector('.phone-otp').append(otpShell);
+    else form.querySelector('.field-row.login-only').after(otpShell);
+    otpShell.querySelector('input').required = false;
+    submitButton.querySelector('.submit-label').textContent = isRegister ? 'Create my account' : 'Login to my account';
+    message.textContent = '';
 }
 
+function switchMode(mode) {
+    if (mode === currentMode || switching) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setMode(mode); return; }
+    switching = true;
+    const dir = mode === 'login' ? 1 : -1;
+    const from = form.offsetHeight;
+    form.style.setProperty('--dir', dir);
+    form.style.height = from + 'px';
+    form.classList.add('is-animating', 'is-leaving');
+    window.setTimeout(() => {
+        setMode(mode);
+        form.style.height = 'auto';
+        const to = form.offsetHeight;
+        form.style.height = from + 'px';
+        let i = 0;
+        [...form.children].forEach((child) => { if (!child.hidden) child.style.setProperty('--i', i++); });
+        void form.offsetHeight;
+        form.classList.remove('is-leaving');
+        form.classList.add('is-entering');
+        form.style.height = to + 'px';
+        window.setTimeout(() => {
+            form.classList.remove('is-animating', 'is-entering');
+            form.style.height = '';
+            switching = false;
+        }, 460);
+    }, 190);
+}
+
+modeButtons.forEach((button) => button.addEventListener('click', () => switchMode(button.dataset.mode)));
+document.querySelector('#refresh-captcha').addEventListener('click', () => {
+    const letters = 'abcdefghjkmnpqrstuvwxyz23456789';
+    document.querySelector('#captcha-code').textContent = Array.from({ length: 6 }, () => letters[Math.floor(Math.random() * letters.length)]).join('');
+});
+document.querySelector('#send-otp').addEventListener('click', () => {
+    message.textContent = 'OTP sending requires the admissions service.';
+});
+form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    message.textContent = !document.body.classList.contains('login-mode')
+        ? 'Your details are ready. Connect the admissions service to complete registration.'
+        : 'Connect the admissions service to verify your login.';
+});
+
+function returnToApplication(mode, focusSelector) {
+    setMode(mode);
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelector('#apply').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+    form.querySelector(focusSelector)?.focus({ preventScroll: true });
+}
 document.querySelectorAll('[data-apply-mode]').forEach((link) => link.addEventListener('click', (event) => {
-  event.preventDefault();
-  const mode = link.dataset.applyMode;
-  returnToApplication(mode, mode === 'login' ? '[name="email"]' : '[name="name"]');
+    event.preventDefault();
+    const mode = link.dataset.applyMode;
+    returnToApplication(mode, mode === 'login' ? '[name="email"]' : '[name="name"]');
 }));
+
+/* Animated dropdown menu for mouse and keyboard (unchanged). */
+(() => {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    let open = null;
+    function close() {
+        if (!open) return;
+        const { select, menu } = open;
+        open = null;
+        select.classList.remove('is-open');
+        select.setAttribute('aria-expanded', 'false');
+        select.removeAttribute('aria-activedescendant');
+        menu.classList.remove('is-shown');
+        menu.style.pointerEvents = 'none';
+        menu.removeAttribute('id');
+        window.setTimeout(() => menu.remove(), 190);
+    }
+    function place() {
+        const { select, menu } = open;
+        const box = (select.closest('.phone-prefix') || select).getBoundingClientRect();
+        const below = window.innerHeight - box.bottom - 14;
+        const above = box.top - 14;
+        const up = below < Math.min(menu.scrollHeight, 220) && above > below;
+        const width = Math.max(box.width, 110);
+        menu.classList.toggle('is-above', up);
+        menu.style.width = width + 'px';
+        menu.style.left = Math.max(8, Math.min(box.left, document.documentElement.clientWidth - width - 8)) + 'px';
+        menu.style.maxHeight = Math.max(80, Math.min(280, up ? above : below)) + 'px';
+        menu.style.top = up ? 'auto' : box.bottom + 6 + 'px';
+        menu.style.bottom = up ? window.innerHeight - box.top + 6 + 'px' : 'auto';
+    }
+    function activate(index) {
+        const { select, menu } = open;
+        open.index = Math.max(0, Math.min(index, menu.children.length - 1));
+        [...menu.children].forEach((item, i) => item.classList.toggle('is-active', i === open.index));
+        const item = menu.children[open.index];
+        select.setAttribute('aria-activedescendant', item.id);
+        item.scrollIntoView({ block: 'nearest' });
+    }
+    function choose(index) {
+        const { select } = open;
+        const changed = select.selectedIndex !== index;
+        select.selectedIndex = index;
+        close();
+        if (!changed) return;
+        select.dispatchEvent(new Event('input', { bubbles: true }));
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    function show(select) {
+        close();
+        const menu = document.createElement('ul');
+        menu.className = 'dd-menu';
+        menu.id = 'dd-menu';
+        menu.setAttribute('role', 'listbox');
+        [...select.options].forEach((option, i) => {
+            const item = document.createElement('li');
+            item.id = 'dd-option-' + i;
+            item.setAttribute('role', 'option');
+            item.setAttribute('aria-selected', String(i === select.selectedIndex));
+            item.textContent = option.text;
+            item.addEventListener('pointermove', () => { if (open && open.index !== i) activate(i); });
+            item.addEventListener('click', () => { if (open) choose(i); });
+            menu.append(item);
+        });
+        menu.addEventListener('mousedown', (event) => event.preventDefault());
+        document.body.append(menu);
+        open = { select, menu, index: 0 };
+        select.classList.add('is-open');
+        select.setAttribute('aria-expanded', 'true');
+        select.setAttribute('aria-controls', 'dd-menu');
+        place();
+        activate(select.selectedIndex);
+        void menu.offsetHeight;
+        menu.classList.add('is-shown');
+    }
+    document.querySelectorAll('#admission-form select').forEach((select) => {
+        const target = select.closest('.phone-prefix') || select;
+        target.addEventListener('mousedown', (event) => {
+            if (event.button !== 0) return;
+            event.preventDefault();
+            select.focus();
+            if (open && open.select === select) close(); else show(select);
+        });
+        target.addEventListener('click', (event) => event.preventDefault());
+        select.addEventListener('blur', close);
+        select.addEventListener('keydown', (event) => {
+            const key = event.key;
+            const isOpen = open && open.select === select;
+            if (!isOpen) {
+                if (['Enter', ' ', 'ArrowDown', 'ArrowUp'].includes(key)) { event.preventDefault(); show(select); }
+                return;
+            }
+            if (key === 'Tab') { close(); return; }
+            event.preventDefault();
+            if (key === 'Escape') close();
+            else if (key === 'Enter' || key === ' ') choose(open.index);
+            else if (key === 'ArrowDown') activate(open.index + 1);
+            else if (key === 'ArrowUp') activate(open.index - 1);
+            else if (key === 'Home') activate(0);
+            else if (key === 'End') activate(select.options.length - 1);
+            else if (key.length === 1) {
+                const all = [...select.options];
+                const found = all.map((_, i) => (open.index + 1 + i) % all.length).find((i) => all[i].text.toLowerCase().startsWith(key.toLowerCase()));
+                if (found !== undefined) activate(found);
+            }
+        });
+    });
+    window.addEventListener('resize', close);
+    window.addEventListener('scroll', (event) => { if (open && event.target !== open.menu) place(); }, true);
+})();
 
 /* ---------- All Programmes (03): academic-area cards, search, typo-tolerant matching, level filters ----------
    Self-contained: every name lives inside this closure and every DOM hook is prefixed ap- / scoped to #programmes. */
