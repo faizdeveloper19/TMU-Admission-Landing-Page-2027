@@ -120,204 +120,62 @@
     /* ===== IMAGE TRANSITION JAVASCRIPT: END ===== */
 })();
 
-/* ------------------------------------------- Registration / login (unchanged) */
+/* ------------------------------------------- Registration / login (original) */
 const modeButtons = document.querySelectorAll('[data-mode]');
 const registerFields = document.querySelectorAll('.register-only');
 const loginFields = document.querySelectorAll('.login-only');
 const submitButton = document.querySelector('.submit-button');
 const form = document.querySelector('#admission-form');
 const message = document.querySelector('#form-message');
-let currentMode = 'register';
-let switching = false;
 
 function setMode(mode) {
-    currentMode = mode;
-    const isRegister = mode === 'register';
-    document.body.classList.toggle('login-mode', !isRegister);
-    modeButtons.forEach((button) => {
-        if (button.matches('.mode-switch [data-mode]')) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
-    });
-    registerFields.forEach((field) => {
-        field.hidden = !isRegister;
-        field.querySelectorAll('input, select').forEach((input) => { input.required = isRegister; });
-        if (field.matches('input, select')) field.required = isRegister;
-    });
-    loginFields.forEach((field) => {
-        field.hidden = isRegister;
-        field.querySelectorAll('input').forEach((input) => { input.required = !isRegister; });
-    });
-    const otpShell = form.querySelector('.otp-shell');
-    if (isRegister) form.querySelector('.phone-otp').append(otpShell);
-    else form.querySelector('.field-row.login-only').after(otpShell);
-    otpShell.querySelector('input').required = false;
-    submitButton.querySelector('.submit-label').textContent = isRegister ? 'Create my account' : 'Login to my account';
-    message.textContent = '';
+  const isRegister = mode === 'register';
+  document.body.classList.toggle('login-mode', !isRegister);
+  modeButtons.forEach((button) => {
+    if (button.matches('.mode-switch [data-mode]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+    }
+  });
+  registerFields.forEach((field) => {
+    field.hidden = !isRegister;
+    field.querySelectorAll('input, select').forEach((input) => { input.required = isRegister; });
+    if (field.matches('input, select')) field.required = isRegister;
+  });
+  loginFields.forEach((field) => {
+    field.hidden = isRegister;
+    field.querySelectorAll('input').forEach((input) => { input.required = !isRegister; });
+  });
+  submitButton.querySelector('.submit-label').textContent = isRegister ? 'Create my account' : 'Login to my account';
+  message.textContent = '';
 }
 
-function switchMode(mode) {
-    if (mode === currentMode || switching) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setMode(mode); return; }
-    switching = true;
-    const dir = mode === 'login' ? 1 : -1;
-    const from = form.offsetHeight;
-    form.style.setProperty('--dir', dir);
-    form.style.height = from + 'px';
-    form.classList.add('is-animating', 'is-leaving');
-    window.setTimeout(() => {
-        setMode(mode);
-        form.style.height = 'auto';
-        const to = form.offsetHeight;
-        form.style.height = from + 'px';
-        let i = 0;
-        [...form.children].forEach((child) => { if (!child.hidden) child.style.setProperty('--i', i++); });
-        void form.offsetHeight;
-        form.classList.remove('is-leaving');
-        form.classList.add('is-entering');
-        form.style.height = to + 'px';
-        window.setTimeout(() => {
-            form.classList.remove('is-animating', 'is-entering');
-            form.style.height = '';
-            switching = false;
-        }, 460);
-    }, 190);
-}
-
-modeButtons.forEach((button) => button.addEventListener('click', () => switchMode(button.dataset.mode)));
+modeButtons.forEach((button) => button.addEventListener('click', () => setMode(button.dataset.mode)));
 document.querySelector('#refresh-captcha').addEventListener('click', () => {
-    const letters = 'abcdefghjkmnpqrstuvwxyz23456789';
-    document.querySelector('#captcha-code').textContent = Array.from({ length: 6 }, () => letters[Math.floor(Math.random() * letters.length)]).join('');
+  const letters = 'abcdefghjkmnpqrstuvwxyz23456789';
+  document.querySelector('#captcha-code').textContent = Array.from({ length: 6 }, () => letters[Math.floor(Math.random() * letters.length)]).join('');
 });
 document.querySelector('#send-otp').addEventListener('click', () => {
-    message.textContent = 'OTP sending requires the admissions service.';
+  message.textContent = 'OTP sending requires the admissions service.';
 });
 form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    message.textContent = !document.body.classList.contains('login-mode')
-        ? 'Your details are ready. Connect the admissions service to complete registration.'
-        : 'Connect the admissions service to verify your login.';
+  event.preventDefault();
+  message.textContent = !document.body.classList.contains('login-mode')
+    ? 'Your details are ready. Connect the admissions service to complete registration.'
+    : 'Connect the admissions service to verify your login.';
 });
 
 function returnToApplication(mode, focusSelector) {
-    setMode(mode);
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.querySelector('#apply').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
-    form.querySelector(focusSelector)?.focus({ preventScroll: true });
+  setMode(mode);
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelector('#apply').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+  form.querySelector(focusSelector)?.focus({ preventScroll: true });
 }
-document.querySelectorAll('[data-apply-mode]').forEach((link) => link.addEventListener('click', (event) => {
-    event.preventDefault();
-    const mode = link.dataset.applyMode;
-    returnToApplication(mode, mode === 'login' ? '[name="email"]' : '[name="name"]');
-}));
 
-/* Animated dropdown menu for mouse and keyboard (unchanged). */
-(() => {
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    let open = null;
-    function close() {
-        if (!open) return;
-        const { select, menu } = open;
-        open = null;
-        select.classList.remove('is-open');
-        select.setAttribute('aria-expanded', 'false');
-        select.removeAttribute('aria-activedescendant');
-        menu.classList.remove('is-shown');
-        menu.style.pointerEvents = 'none';
-        menu.removeAttribute('id');
-        window.setTimeout(() => menu.remove(), 190);
-    }
-    function place() {
-        const { select, menu } = open;
-        const box = (select.closest('.phone-prefix') || select).getBoundingClientRect();
-        const below = window.innerHeight - box.bottom - 14;
-        const above = box.top - 14;
-        const up = below < Math.min(menu.scrollHeight, 220) && above > below;
-        const width = Math.max(box.width, 110);
-        menu.classList.toggle('is-above', up);
-        menu.style.width = width + 'px';
-        menu.style.left = Math.max(8, Math.min(box.left, document.documentElement.clientWidth - width - 8)) + 'px';
-        menu.style.maxHeight = Math.max(80, Math.min(280, up ? above : below)) + 'px';
-        menu.style.top = up ? 'auto' : box.bottom + 6 + 'px';
-        menu.style.bottom = up ? window.innerHeight - box.top + 6 + 'px' : 'auto';
-    }
-    function activate(index) {
-        const { select, menu } = open;
-        open.index = Math.max(0, Math.min(index, menu.children.length - 1));
-        [...menu.children].forEach((item, i) => item.classList.toggle('is-active', i === open.index));
-        const item = menu.children[open.index];
-        select.setAttribute('aria-activedescendant', item.id);
-        item.scrollIntoView({ block: 'nearest' });
-    }
-    function choose(index) {
-        const { select } = open;
-        const changed = select.selectedIndex !== index;
-        select.selectedIndex = index;
-        close();
-        if (!changed) return;
-        select.dispatchEvent(new Event('input', { bubbles: true }));
-        select.dispatchEvent(new Event('change', { bubbles: true }));
-    }
-    function show(select) {
-        close();
-        const menu = document.createElement('ul');
-        menu.className = 'dd-menu';
-        menu.id = 'dd-menu';
-        menu.setAttribute('role', 'listbox');
-        [...select.options].forEach((option, i) => {
-            const item = document.createElement('li');
-            item.id = 'dd-option-' + i;
-            item.setAttribute('role', 'option');
-            item.setAttribute('aria-selected', String(i === select.selectedIndex));
-            item.textContent = option.text;
-            item.addEventListener('pointermove', () => { if (open && open.index !== i) activate(i); });
-            item.addEventListener('click', () => { if (open) choose(i); });
-            menu.append(item);
-        });
-        menu.addEventListener('mousedown', (event) => event.preventDefault());
-        document.body.append(menu);
-        open = { select, menu, index: 0 };
-        select.classList.add('is-open');
-        select.setAttribute('aria-expanded', 'true');
-        select.setAttribute('aria-controls', 'dd-menu');
-        place();
-        activate(select.selectedIndex);
-        void menu.offsetHeight;
-        menu.classList.add('is-shown');
-    }
-    document.querySelectorAll('#admission-form select').forEach((select) => {
-        const target = select.closest('.phone-prefix') || select;
-        target.addEventListener('mousedown', (event) => {
-            if (event.button !== 0) return;
-            event.preventDefault();
-            select.focus();
-            if (open && open.select === select) close(); else show(select);
-        });
-        target.addEventListener('click', (event) => event.preventDefault());
-        select.addEventListener('blur', close);
-        select.addEventListener('keydown', (event) => {
-            const key = event.key;
-            const isOpen = open && open.select === select;
-            if (!isOpen) {
-                if (['Enter', ' ', 'ArrowDown', 'ArrowUp'].includes(key)) { event.preventDefault(); show(select); }
-                return;
-            }
-            if (key === 'Tab') { close(); return; }
-            event.preventDefault();
-            if (key === 'Escape') close();
-            else if (key === 'Enter' || key === ' ') choose(open.index);
-            else if (key === 'ArrowDown') activate(open.index + 1);
-            else if (key === 'ArrowUp') activate(open.index - 1);
-            else if (key === 'Home') activate(0);
-            else if (key === 'End') activate(select.options.length - 1);
-            else if (key.length === 1) {
-                const all = [...select.options];
-                const found = all.map((_, i) => (open.index + 1 + i) % all.length).find((i) => all[i].text.toLowerCase().startsWith(key.toLowerCase()));
-                if (found !== undefined) activate(found);
-            }
-        });
-    });
-    window.addEventListener('resize', close);
-    window.addEventListener('scroll', (event) => { if (open && event.target !== open.menu) place(); }, true);
-})();
+document.querySelectorAll('[data-apply-mode]').forEach((link) => link.addEventListener('click', (event) => {
+  event.preventDefault();
+  const mode = link.dataset.applyMode;
+  returnToApplication(mode, mode === 'login' ? '[name="email"]' : '[name="name"]');
+}));
 
 /* ---------- All Programmes (03): academic-area cards, search, typo-tolerant matching, level filters ----------
    Self-contained: every name lives inside this closure and every DOM hook is prefixed ap- / scoped to #programmes. */
