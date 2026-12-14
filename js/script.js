@@ -1468,7 +1468,7 @@ if (storiesSection) {
     probeMax: 400
   };
   const CATEGORIES = [
-    { label: 'Infra' }, { label: 'Hostel' }, { label: 'Hospital' }, { label: 'Events' }, { label: 'College Life' }
+    { label: 'Infra' }, { label: 'Hostel' }, { label: 'Hospital' }, { label: 'Events' }, { label: 'College Life' }, { label: 'Sports'}
   ];
   const EASE = 'cubic-bezier(.22,.8,.24,1)';
 

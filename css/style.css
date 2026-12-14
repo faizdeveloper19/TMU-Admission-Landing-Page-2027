@@ -3921,13 +3921,11 @@ html.gl-lock{overflow:hidden}
   .gl-more-btn{height:46px}
 }
 @media (max-width:600px){
-  /* Category filters on phones: 3 + 2, all five visible, no sideways scrolling.
-     Six equal columns, each pill spans two: row 1 = pills 1-3, row 2 = pills 4-5 centred underneath. Same pills, colours, type size. */
+  /* Category filters on phones: 3 x 2 grid, all six visible, no sideways scrolling.
+     Three equal columns; the pills flow in order, so row 1 = pills 1-3 and row 2 = pills 4-6. */
   .gl-filters{width:100%;padding:6px;border-radius:27px;overflow:visible}
-  .gl-track{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px 2px;width:100%;min-width:0}
-  .gl-tab{grid-column:span 2;justify-content:center;min-width:0;padding:0 4px}
-  .gl-tab:nth-of-type(4){grid-column:2 / span 2}
-  .gl-tab:nth-of-type(5){grid-column:4 / span 2}
+  .gl-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;width:100%;min-width:0}
+  .gl-tab{justify-content:center;min-width:0;padding:0 4px}
 }
 @media (prefers-reduced-motion:reduce){
   .gl-grid,.gl-tile-in,.gl-tile-in img,.gl-tile-in .gl-cap,.gl-more,.gl-more-btn,.gl-more-btn .gl-plus,.gl-tab,.gl-tab::before,.gl-lb,.gl-lb-stage,.gl-lb-btn{transition-duration:.01s!important;transition-delay:0s!important}
