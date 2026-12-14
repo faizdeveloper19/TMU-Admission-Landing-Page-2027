@@ -2189,7 +2189,7 @@ mask-position: 0 0;
     transition: opacity .8s ease;
 }
 .rcr-rev .rcr-track { transform: translate3d(0, 0, 0); }
-.rcr-ready .rcr-track { opacity: 1; animation: rcr-run var(--dur) linear infinite; }
+.rcr-ready .rcr-track { opacity: 1; animation: rcr-run var(--dur) linear infinite; animation-duration: calc(var(--dur) * var(--rcr-k, 1)); }
 .rcr-ready .rcr-rev .rcr-track { animation-name: rcr-run-rev; }
 .rcr-off .rcr-track { animation-play-state: paused; }
 @keyframes rcr-run { from { transform: translate3d(-50%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
@@ -2216,6 +2216,12 @@ mask-position: 0 0;
 .rcr-face img {
     display: block; width: 100%; height: 100%; max-width: 100%; max-height: 100%;
     object-fit: contain; object-position: center; pointer-events: none;
+}
+
+/* ---- wider than the 1672px stage: only the logo rows stretch to the screen edges (logo size is unchanged) ---- */
+@media (min-width: 1673px) {
+    .rcr-in { overflow-x: visible; overflow-y: clip; }
+    .rcr-field { left: calc(50% - 50vw); right: calc(50% - 50vw); }
 }
 
 /* ================= Mobile: its own composition (heading, carousel) ================= */
@@ -2248,7 +2254,7 @@ mask-position: 0 0;
 /* Reduced motion: logos keep drifting, but much more slowly; no floating accents or hover zoom */
 @media (prefers-reduced-motion: reduce) {
     .rcr-fl { animation: none; }
-    .rcr-ready .rcr-track { animation-duration: calc(var(--dur) * 4); }
+    .rcr-ready .rcr-track { animation-duration: calc(var(--dur) * var(--rcr-k, 1) * 4); }
     .rcr-track, .rcr-card { transition: none; }
 }
 
@@ -3943,17 +3949,6 @@ html.gl-lock{overflow:hidden}
       --ease: cubic-bezier(.2, .8, .2, 1);
       --faq-h: 470px;
       /* side panel height (unchanged) */
-      --faq-gap: 15px;
-      /* ADJUST HERE: vertical space between adjacent question/answer containers (list height below follows automatically) */
-      --faq-list-h: calc(490px + 6 * var(--faq-gap));
-      /* question list height: 7 rows (+5%) plus one open answer, plus the 6 gaps */
-      /* row grid: [pad][number][gap][title/answer axis][gap][toggle][inset]; inset is equal on top and right */
-      --row: 59px;
-      --pad: 25px;
-      --num: 29px;
-      --gap: 15px;
-      --tog: 38px;
-      --inset: calc((var(--row) - var(--tog)) / 2);
       width: min(calc(100% - 80px), 1280px);
       margin-inline: auto;
       padding-block: clamp(24px, 4.5vh, 48px);
@@ -3968,18 +3963,6 @@ html.gl-lock{overflow:hidden}
       box-sizing: border-box
     }
 
-    .faq-section button {
-      font: inherit;
-      color: inherit;
-      background: none;
-      border: 0;
-      padding: 0;
-      margin: 0;
-      cursor: pointer;
-      text-align: left;
-      -webkit-tap-highlight-color: transparent
-    }
-
     .faq-section h2,
     .faq-section h3,
     .faq-section p,
@@ -3992,7 +3975,6 @@ html.gl-lock{overflow:hidden}
       list-style: none
     }
 
-    .faq-section button:focus-visible,
     .faq-section a:focus-visible {
       outline: 3px solid #9c6c00;
       outline-offset: 4px
@@ -4034,173 +4016,17 @@ html.gl-lock{overflow:hidden}
       display: grid;
       grid-template-columns: minmax(0, 1.55fr) minmax(0, .8fr);
       gap: 56px;
-      height: var(--faq-list-h);
       align-items: start
     }
 
-    .faq-list {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: var(--faq-gap);
-      height: var(--faq-list-h)
-    }
-
-    .faq-list::after {
-      content: "";
-      position: absolute;
-      inset: auto 0 0;
-      height: 1px;
-      background: var(--line);
-      transform-origin: left;
-      transition: opacity .4s
-    }
-
-    .faq-list:has(.faq-item:last-child.is-open)::after {
-      opacity: 0
-    }
-
-    /* ---- Item: rows share the fixed height; opening one gently takes space from the others ---- */
-    .faq-item {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      flex: 1 1 auto;
-      min-height: 0;
-      border-radius: 16px;
-      transition: background .5s var(--ease), box-shadow .5s var(--ease)
-    }
-
-    .faq-item::before {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto;
-      height: 1px;
-      background: var(--line);
-      transform-origin: left;
-      transition: opacity .4s
-    }
-
-    .faq-item:first-child::before {
-      opacity: 0
-    }
-
-    .faq-item.is-open::before,
-    .faq-item.is-open+.faq-item::before {
-      opacity: 0
-    }
-
-    .faq-item.is-open {
-      justify-content: flex-start;
-      background: #fff;
-      box-shadow: 0 24px 48px -28px #071d5040, 0 0 0 1px #e8ecf2
-    }
-
-    .faq-glow {
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity .4s;
-      background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), #ffd0441a, transparent 70%)
-    }
-
-    @media (hover:hover) {
-      .faq-item:hover .faq-glow {
-        opacity: 1
-      }
-
-      .faq-item.is-open .faq-glow {
-        opacity: .5
-      }
-    }
-
+    /* ---- Question rows use the .wc-grid / .wc-item / .wc-card / .wc-name / .wc-go styles of "Why Choose TMU";
+       only the open state and the answer are FAQ-specific ---- */
     .faq-item>h3 {
-      display: flex;
-      flex: 0 0 auto
+      display: flex
     }
 
-    /* .faq-section prefix is required: the button reset above (.faq-section button) would otherwise win on specificity and zero this padding */
-    .faq-section .faq-q {
-      position: relative;
-      display: grid;
-      grid-template-columns: var(--num) minmax(0, 1fr) var(--tog);
-      align-items: center;
-      gap: var(--gap);
-      width: 100%;
-      min-height: var(--row);
-      padding: 0 var(--inset) 0 var(--pad);
-      border-radius: 16px
-    }
-
-    .faq-no {
-      color: #a9751a;
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: .14em;
-      font-variant-numeric: tabular-nums;
-      line-height: 1;
-      transition: color .4s, transform .5s var(--ease)
-    }
-
-    .faq-title {
-      display: block;
-      color: #233e60;
-      font-size: clamp(18.7px, 1.617vw, 22px);
-      font-weight: 480;
-      line-height: 1.3;
-      letter-spacing: -.02em;
-      transition: color .3s ease
-    }
-
-    .faq-q:hover .faq-title {
-      color: var(--navy)
-    }
-
-    .faq-item.is-open .faq-title {
-      color: var(--navy);
-      transform: none
-    }
-
-    .faq-item.is-open .faq-no {
-      color: var(--amber)
-    }
-
-    .faq-icon {
-      position: relative;
-      display: grid;
-      place-items: center;
-      width: var(--tog);
-      height: var(--tog);
-      border: 1px solid #cfd6e1;
-      border-radius: 50%;
-      transition: background .45s var(--ease), border-color .45s, transform .7s var(--ease)
-    }
-
-    .faq-icon::before {
-      content: "\2197";
-      color: var(--navy);
-      font-size: calc(var(--tog) * .45);
-      font-weight: 700;
-      line-height: 1;
-      transition: color .4s
-    }
-
-    .faq-q:hover .faq-icon {
-      background: #f1f3f8;
-      border-color: #b9c3d3
-    }
-
-    .faq-item.is-open .faq-icon {
-      background: var(--navy);
-      border-color: var(--navy);
+    .faq-section .faq-item.is-open .wc-go svg {
       transform: rotate(90deg)
-    }
-
-    .faq-item.is-open .faq-icon::before {
-      color: #fff
     }
 
     /* ---- Answer panel: grid-rows 0fr→1fr (no height measuring, no layout jump) ---- */
@@ -4223,7 +4049,8 @@ html.gl-lock{overflow:hidden}
     }
 
     .faq-a-in {
-      padding: 0 calc(var(--inset) + var(--tog) + var(--gap)) 17px calc(var(--pad) + var(--num) + var(--gap))
+      /* lines the answer up with the question text (same columns as .wc-card) */
+      padding: 0 calc(44px + clamp(13.9px, 1.85vw, 25.3px)) 17px calc(clamp(62.7px, 5.78vw, 83.6px) + clamp(13.9px, 1.85vw, 25.3px))
     }
 
     .faq-a-in::before {
@@ -4513,12 +4340,6 @@ html.gl-lock{overflow:hidden}
       }
     }
 
-    @keyframes faq-draw {
-      from {
-        transform: scaleX(0)
-      }
-    }
-
     @keyframes faq-spin {
       to {
         transform: rotate(360deg)
@@ -4544,23 +4365,11 @@ html.gl-lock{overflow:hidden}
       animation: faq-rise .85s var(--ease) calc(.25s + var(--i)*.075s) backwards
     }
 
-    .is-in .faq-item::before,
-    .is-in .faq-list::after {
-      animation: faq-draw 1s var(--ease) calc(.3s + var(--i, 7)*.075s) backwards
-    }
-
     .is-in .faq-aside {
       animation: faq-rise 1s var(--ease) .35s backwards
     }
 
     /* ---- Responsive ---- */
-    @media (min-width:961px) and (max-width:1200px) {
-      .faq-section {
-        --row: 55px
-      }
-    }
-
-    /* keeps 7 rows + open answer inside the fixed height on smaller desktops */
     @media (max-width:960px) {
       .faq-section {
         width: min(calc(100% - 48px), 680px);
@@ -4573,17 +4382,11 @@ html.gl-lock{overflow:hidden}
 
       .faq-grid {
         grid-template-columns: 1fr;
-        gap: 28px;
-        height: auto
+        gap: 28px
       }
 
-      .faq-list,
       .faq-aside {
         height: auto
-      }
-
-      .faq-item {
-        flex: 0 0 auto
       }
 
       .faq-big {
@@ -4606,22 +4409,6 @@ html.gl-lock{overflow:hidden}
 
       .faq-section .section-eyebrow {
         font-size: 8px
-      }
-
-      .faq-section {
-        --row: 57px;
-        --pad: 15px;
-        --num: 23px;
-        --gap: 11px;
-        --tog: 36px
-      }
-
-      .faq-title {
-        font-size: 18.7px
-      }
-
-      .faq-no {
-        font-size: 10.5px
       }
 
       .faq-a-in>* {
@@ -4659,7 +4446,6 @@ html.gl-lock{overflow:hidden}
       opacity: 1
     }
 
-    .faq-section:not(.faq-js) .faq-grid,
     .faq-section:not(.faq-js) .faq-aside {
       height: auto
     }
@@ -4667,7 +4453,7 @@ html.gl-lock{overflow:hidden}
 /* ==========================================================================
    WHY CHOOSE TMU? (editorial white strips) - all selectors scoped to .wc / .wc-modal
    ========================================================================== */
-.wc,.wc-modal{font-family:var(--sans);-webkit-font-smoothing:antialiased;
+.wc,.wc-modal,.faq-list{font-family:var(--sans);-webkit-font-smoothing:antialiased;
   --navy:#071d50;--navy-deep:#041238;--navy-mid:#0c2a6b;--blue:#103d83;--sky:#a9c3ee;
   --orange:#F6B800;--orange-soft:#F6B800;--ink:#172444;--slate:#5b6a88;--paper:#f7f8fb;
   --line:#071d5024;
@@ -4705,7 +4491,7 @@ html.gl-lock{overflow:hidden}
 .wc-item::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease);pointer-events:none}
 .wc-card{
   position:relative;display:grid;grid-template-columns:clamp(62.7px,5.78vw,83.6px) minmax(0,1fr) 44px;align-items:center;gap:clamp(13.9px,1.85vw,25.3px);
-  width:100%;padding:clamp(10.5px,2.02vh,18.5px) 0;text-align:left;overflow:hidden;color:var(--navy);background:transparent;
+  width:100%;padding:clamp(10.5px,2.02vh,18.5px) 0;text-align:left;overflow:visible;color:var(--navy);background:transparent;
   transition:background .5s;
 }
 .wc-card::before{content:counter(wc,decimal-leading-zero);font-family:var(--sans);font-weight:800;font-size:clamp(30px,3vw,39.3px);line-height:1;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.25px var(--navy);font-variant-numeric:tabular-nums;transition:color .5s,-webkit-text-stroke-color .5s,transform .6s var(--ease)}
@@ -4715,6 +4501,9 @@ html.gl-lock{overflow:hidden}
   position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--orange);color:var(--navy);
   transition:transform .55s var(--ease),box-shadow .4s;
 }
+/* The card no longer clips its own contents, so the arrow button (hover scale + glow shadow) is never cut off at the card edge.
+   Only the click ripple needs clipping, and that lives in its own layer. */
+.wc-clip{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .wc-go svg{width:19.8px;height:19.8px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s var(--ease)}
 
 @media (hover:hover){
@@ -4789,6 +4578,7 @@ html.gl-lock{overflow:hidden}
   .wc-modal{padding:10.8px;align-items:end}
   .wc-dialog{max-height:92vh;border-radius:19.8px}
   .wc-body p{font-size:13.95px;line-height:1.8}
+  .faq-section .faq-a-in{padding-left:66px;padding-right:59.4px}
 }
 @media (prefers-reduced-motion:reduce){
   .wc,.wc *,.wc *::before,.wc *::after,.wc-modal,.wc-modal *,.wc-modal *::before,.wc-modal *::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}

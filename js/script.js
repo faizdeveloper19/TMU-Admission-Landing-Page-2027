@@ -1424,6 +1424,8 @@ if (storiesSection) {
             fill(track, list, repeats);
             const setW = track.offsetWidth / 2, rowW = track.parentElement.clientWidth;
             if (setW > 0 && setW < rowW) { repeats = Math.ceil(rowW / setW) * CONFIG.minPerSet; fill(track, list, repeats); }
+            /* rows wider than the stage need more copies: lengthen the loop to match, so the speed stays the same */
+            track.style.setProperty('--rcr-k', setW > 0 ? repeats / Math.max(1, Math.ceil(scene.clientWidth / setW)) : 1);
         });
     }
     let lastW = 0, rz = 0;
@@ -1434,7 +1436,7 @@ if (storiesSection) {
             if (rows.length && Math.abs(w - lastW) > 1) { lastW = w; layout(); }
         });
     };
-    if (window.ResizeObserver) new ResizeObserver(onResize).observe(scene); else addEventListener('resize', onResize);
+    if (window.ResizeObserver) new ResizeObserver(onResize).observe(tracks[0].parentElement); else addEventListener('resize', onResize);
 
     /* Pause the slide while the section is off-screen */
     if (window.IntersectionObserver) {
@@ -1606,57 +1608,45 @@ if (storiesSection) {
   }
 
   /* =====================================================================
-     LAYOUT ENGINE — justified editorial rows
-     Every row is stretched to the full grid width and every photo keeps its own
-     aspect ratio, so edges align perfectly with no gaps or empty corners.
-     A small dynamic-programming pass picks the row breaks that keep row heights
-     closest to a comfortable target, which mixes portrait / landscape / square
-     photos into a balanced composition.
+     LAYOUT ENGINE — strict alternating rows: 2 photos, 3 photos, 2, 3 …
+     Every row owns fixed "slots": a 2-photo row has two wide slots, a 3-photo row
+     has three narrower slots, and each slot has the same size whether or not it is
+     filled. A last row with fewer photos than slots simply leaves the right-hand
+     slots empty — its photos keep the exact slot size, gap and left alignment of a
+     full row and are never enlarged, stretched or centred. The row pattern keeps
+     alternating across "See More" batches.
      ===================================================================== */
   /* LAYOUT-START */
   function metrics(W) {
     const mobile = W < 560, tablet = W < 900;
-    const target = mobile ? W * 0.62 : tablet ? W * 0.27 : Math.min(300, Math.max(190, W * 0.225));
-    return { g: mobile ? 8 : tablet ? 10 : 12, kmax: mobile ? 2 : 3, target, maxH: target * 1.75, batch: 5, mobile };
+    return { g: mobile ? 8 : tablet ? 10 : 12, ratio: mobile ? 1.25 : 1.5, pattern: [2, 3], batch: 5, mobile };
   }
 
-  function partition(ars, W, m) {
-    const n = ars.length, dp = Array(n + 1).fill(1e9), from = Array(n + 1).fill(1);
-    dp[0] = 0;
-    for (let i = 1; i <= n; i++) {
-      for (let k = 1; k <= Math.min(m.kmax, i); k++) {
-        let sum = 0;
-        for (let j = i - k; j < i; j++) sum += ars[j];
-        const h = (W - m.g * (k - 1)) / sum;
-        let c = Math.pow((h - m.target) / m.target, 2);
-        if (h > m.maxH) c += 2 + (h - m.maxH) / m.target;
-        if (h < m.target * 0.55) c += 1;
-        if (k === 1) c += 0.25;
-        if (dp[i - k] + c < dp[i]) { dp[i] = dp[i - k] + c; from[i] = k; }
-      }
-    }
+  /* Rows for `n` photos, continuing the alternating pattern from row index `start`.
+     cap = slots in the row, k = photos actually in it (k < cap only for the final row). */
+  function rowPlan(n, m, start = 0) {
     const rows = [];
-    for (let i = n; i > 0; i -= from[i]) rows.unshift(from[i]);
+    for (let left = n, r = start; left > 0; r++) {
+      const cap = m.pattern[r % m.pattern.length];
+      rows.push({ cap, k: Math.min(cap, left) });
+      left -= cap;
+    }
     return rows;
   }
 
-  /* batches: array of arrays of {ar}. Earlier batches never move when a new one is appended. */
+  /* batches: array of arrays of photos. Earlier batches never move when a new one is appended. */
   function computeLayout(batches, W) {
     const m = metrics(W), pos = [];
-    let y = 0;
+    let y = 0, r = 0;
     batches.forEach((batch) => {
-      const ars = batch.map((it) => Math.min(2.8, Math.max(0.5, it.ar || 1.5)));
-      let idx = 0;
-      partition(ars, W, m).forEach((k) => {
-        const rs = ars.slice(idx, idx + k), sum = rs.reduce((a, b) => a + b, 0);
-        const fit = (W - m.g * (k - 1)) / sum, h = Math.min(fit, m.maxH), clamped = h < fit - 0.5, hr = Math.round(h);
-        let x = clamped ? (W - (sum * h + m.g * (k - 1))) / 2 : 0;
-        rs.forEach((a, j) => {
-          const xr = Math.round(x), wr = (!clamped && j === k - 1) ? Math.round(W) - xr : Math.round(a * h);
-          pos.push({ x: xr, y, w: wr, h: hr });
-          x += a * h + m.g;
-        });
-        y += hr + m.g; idx += k;
+      rowPlan(batch.length, m, r).forEach(({ cap, k }) => {
+        const slot = (W - m.g * (cap - 1)) / cap, h = Math.round(slot / m.ratio);
+        for (let j = 0; j < k; j++) {
+          const x = Math.round(j * (slot + m.g));
+          const right = j === cap - 1 ? Math.round(W) : Math.round(j * (slot + m.g) + slot);
+          pos.push({ x, y, w: right - x, h });
+        }
+        y += h + m.g; r++;
       });
     });
     return { pos, height: Math.max(0, y - m.g), m };
@@ -1751,7 +1741,7 @@ if (storiesSection) {
   function showSkeleton() {
     if (skTiles.length) return;
     const sm = metrics(gridW());
-    const skAr = sm.mobile ? [1.5, 1.5, 0.8, 0.8] : [1.5, 1.5, 0.8, 1.5, 1.5, 1.2].slice(0, sm.batch);   // phones: 3 rows
+    const skAr = sm.mobile ? [1.5, 1.5, 0.8, 1.5, 1.5, 1.2, 1.5] : [1.5, 1.5, 0.8, 1.5, 1.5, 1.2].slice(0, sm.batch);   // phones: 3 rows (2 + 3 + 2)
     skTiles = skAr.map((ar) => {
       const el = document.createElement('figure');
       el.className = 'gl-tile gl-sk';
@@ -1774,9 +1764,9 @@ if (storiesSection) {
   async function takeBatch(cat) {
     const m = metrics(gridW());
     const firstView = cat.cursor === 0;
-    /* Phones: the first view is probed up to 6 photos (3 rows x 2 max), then trimmed to exactly 3 rows;
-       "See More" then takes every remaining photo. Larger screens keep the original batch of 5. */
-    const size = m.mobile ? (firstView ? 6 : Infinity) : m.batch;
+    /* Phones: the first view is probed up to 7 photos (3 rows: 2 + 3 + 2), then trimmed to exactly 3 rows;
+       "See More" then takes every remaining photo. Larger screens keep the original batch of 5 (2 + 3). */
+    const size = m.mobile ? (firstView ? 7 : Infinity) : m.batch;
     const out = []; let p = cat.cursor;
     while (out.length < size && p < cat.items.length) {
       const slice = cat.items.slice(p, p + (size - out.length));
@@ -1791,7 +1781,7 @@ if (storiesSection) {
     }
     cat.items = cat.items.filter((it) => !it.bad);                        // broken files are skipped, never blank cards
     if (m.mobile && firstView && out.length > 3) {
-      const W = gridW(), rowsOf = (n) => partition(out.slice(0, n).map((it) => Math.min(2.8, Math.max(0.5, it.ar || 1.5))), W, m).length;
+      const rowsOf = (n) => rowPlan(n, m).length;
       let n = out.length;
       while (n > 3 && rowsOf(n) !== 3) n--;                               // largest first view that is exactly 3 rows
       if (rowsOf(n) !== 3) { n = out.length; while (n > 1 && rowsOf(n) > 3) n--; }
@@ -1842,13 +1832,16 @@ if (storiesSection) {
     return 420 + (old.length - 1) * 42;
   }
 
-  /* ---------- See More ---------- */
+  /* ---------- See More / See Less ---------- */
   function updateMore() {
     const cat = cats[active];
     if (!cat) return;
     const total = cat.items.length, left = total - cat.cursor;
-    more.classList.toggle('gl-off', left <= 0);
-    moreBtn.disabled = left <= 0;
+    const less = left <= 0 && batches.length > 1;                        // everything revealed via See More
+    more.classList.toggle('gl-off', left <= 0 && !less);
+    moreBtn.disabled = left <= 0 && !less;
+    moreBtn.querySelector('.gl-lbl').textContent = less ? 'See Less' : 'See More';
+    moreBtn.querySelector('path').setAttribute('d', less ? 'M5 12h14' : 'M12 5v14M5 12h14');
   }
 
   let moreBusy = false;
@@ -1870,7 +1863,30 @@ if (storiesSection) {
     }
     updateMore();
   }
-  moreBtn.addEventListener('click', revealMore);
+
+  /* back to the first view for the current screen size; its tiles stay in place, the rest are removed */
+  async function showLess() {
+    const cat = cats[active];
+    if (moreBusy) return;
+    moreBusy = true;
+    const my = token;
+    cat.cursor = 0;
+    const first = await takeBatch(cat);
+    moreBusy = false;
+    if (my !== token) return;
+    tiles.splice(first.length).forEach((t) => t.el.remove());
+    batches = [first];
+    applyLayout();
+    updateMore();
+    const top = filters.getBoundingClientRect().top;
+    if (top < 0) scrollBy({ top: top - 16, behavior: RM.matches ? 'auto' : 'smooth' });
+    live.textContent = `${cat.label}: showing ${cat.cursor} of ${cat.items.length} photographs.`;
+  }
+  moreBtn.addEventListener('click', () => {
+    const cat = cats[active];
+    if (cat && cat.cursor >= cat.items.length && batches.length > 1) showLess();
+    else revealMore();
+  });
 
   /* ---------- switching categories ---------- */
   async function activate(ci) {
@@ -2166,7 +2182,9 @@ if (storiesSection) {
         rp.className = 'wc-ripple';
         const x = e.clientX ? e.clientX - r.left : r.width / 2, y = e.clientY ? e.clientY - r.top : r.height / 2;
         rp.style.cssText = `width:${s}px;height:${s}px;left:${x - s / 2}px;top:${y - s / 2}px`;
-        card.appendChild(rp); setTimeout(() => rp.remove(), 720);
+        let clip = card.querySelector(':scope > .wc-clip');
+        if (!clip) { clip = document.createElement('span'); clip.className = 'wc-clip'; clip.setAttribute('aria-hidden', 'true'); card.appendChild(clip); }
+        clip.appendChild(rp); setTimeout(() => rp.remove(), 720);
         card.classList.remove('is-pressed'); void card.offsetWidth; card.classList.add('is-pressed');
       }
       openModal(card);
